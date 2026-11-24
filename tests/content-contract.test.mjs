@@ -227,3 +227,19 @@ test('Filadelfia church and seminary are explained as the same returning client'
   assert.match(en.context, /first.*website.*returned.*Seminary/);
   assert.match(ro.quote, /O experiență foarte bună/);
 });
+
+test('Cookie and privacy policies match the implemented consent (version, keys, 12-month renewal)', () => {
+  const consent = loadTs('src/lib/consent.ts');
+  const { A11Y_KEY } = loadTs('src/lib/accessibility.ts');
+  const table = fs.readFileSync('src/components/sections/LegalContent.tsx', 'utf8');
+  assert.equal(consent.CONSENT_MAX_AGE_MS, 365 * 24 * 60 * 60 * 1000);
+  for (const key of ['NEXT_LOCALE', A11Y_KEY, consent.CONSENT_KEY, '__va_attribution', 'Vercel Speed Insights', 'cf_clearance', '__cf_bm']) assert.ok(table.includes(key), key);
+  for (const locale of ['ro', 'en']) {
+    const cookies = LEGAL[locale].cookies.sections.map(section => section.text).join(' ');
+    const privacy = LEGAL[locale].privacy.sections.map(section => section.text).join(' ');
+    for (const text of [cookies, privacy]) assert.ok(text.includes(consent.CONSENT_POLICY_VERSION), locale);
+    for (const key of ['NEXT_LOCALE', A11Y_KEY, consent.CONSENT_KEY, '__va_attribution', 'Speed Insights', 'Web Analytics', '219/2026', '12', 'cf_clearance', '__cf_bm', 'challenge-platform']) assert.ok(cookies.includes(key), `${locale}: ${key}`);
+    assert.match(privacy, /ANSPDCP/);
+    assert.doesNotMatch(cookies, /Doar esențiale|Essential only/);
+  }
+});

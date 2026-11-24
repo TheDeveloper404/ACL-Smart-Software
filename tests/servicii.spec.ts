@@ -110,8 +110,8 @@ for (const prefix of ['', '/en']) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(page.locator('.pkg-compare thead th')).toHaveCount(4);
     await expect(page.locator('.pkg-compare tbody tr')).toHaveCount(7);
-    // User: "in footer trebuie iconitele de la cele doua pagini linkedin si instagram".
-    await expect(page.locator('footer').getByRole('link', { name: 'Instagram' })).toHaveAttribute('href', 'https://www.instagram.com/acl_smartsoftware/');
+    // User (2026-11-24): "scoate linkul de instagram" — în footer rămâne doar LinkedIn.
+    await expect(page.locator('footer').getByRole('link', { name: 'Instagram' })).toHaveCount(0);
     await expect(page.locator('footer').getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/company/acl-smartsoftware/');
   });
 }

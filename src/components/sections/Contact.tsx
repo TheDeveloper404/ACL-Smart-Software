@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from 'react';
 import { useLocale } from 'next-intl';
 import MotionSurface from '@/components/ui/MotionSurface';
+import { Link } from '@/i18n/navigation';
+import GlyphField from '@/components/ui/GlyphField';
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
 
 type FormData = {
@@ -27,6 +29,7 @@ const COPY = {
     budget: 'Buget estimat', budgets: ['1.200–2.500 €', '2.500–5.000 €', '5.000–10.000 €', '10.000+ €', 'Discutăm'],
     message: 'Despre proiect', messagePh: 'Ce vrei să construiești? Care e problema reală?',
     hint: '↵ Răspuns în 24h', submit: 'Trimite mesaj',
+    privacy: <>Folosim datele din formular pentru a-ți răspunde și, dacă ceri, pentru a pregăti o ofertă. Detalii în <Link href="/politica-confidentialitate">Politica de confidențialitate</Link>.</>,
     thanks: (first: string) => `Mulțumim, ${first}!`,
     received: (email: string) => <>Am primit mesajul. Revenim în maxim 24 de ore lucrătoare la <strong>{email}</strong>.</>,
   },
@@ -40,6 +43,7 @@ const COPY = {
     budget: 'Estimated budget', budgets: ['€1,200–2,500', '€2,500–5,000', '€5,000–10,000', '€10,000+', 'Let’s discuss'],
     message: 'About the project', messagePh: 'What do you want to build? What’s the real problem?',
     hint: '↵ Response within 24h', submit: 'Send message',
+    privacy: <>We use the form data to reply to you and, if you ask, to prepare an offer. Details in our <Link href="/politica-confidentialitate">Privacy Policy</Link>.</>,
     thanks: (first: string) => `Thanks, ${first}!`,
     received: (email: string) => <>We’ve received your message. We’ll get back to you within 24 business hours at <strong>{email}</strong>.</>,
   },
@@ -78,6 +82,7 @@ export default function Contact() {
 
   return (
     <section className="section contact-section" id="contact">
+      <GlyphField />
       <div className="wrap">
         <div className="section-head">
           <div className="label-col">
@@ -143,6 +148,7 @@ export default function Contact() {
                   </button>
                 </div>
                 {error && <p className="form-error" role="alert">{error}</p>}
+                <p className="form-privacy">{t.privacy}</p>
               </>
             )}
           <div className="contact-direct"><p>{locale === 'en' ? 'Prefer to contact us directly?' : 'Preferi să ne contactezi direct?'}</p><dl className="contact-info">

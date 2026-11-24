@@ -8,6 +8,7 @@ import FaqAccordion from './FaqAccordion';
 import AuditCoverage from '@/components/sections/AuditCoverage';
 import { FlowStrip, IntegrationCatalog, StackCatalog, type FlowStep } from '@/components/sections/Integrations';
 import MotionSurface from '@/components/ui/MotionSurface';
+import GlyphField from '@/components/ui/GlyphField';
 import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check';
 import JsonLd from '@/components/seo/JsonLd';
 import { BASE, ORG_ID, ORGANIZATION_NODE, breadcrumbJsonLd, localeAlternates, localePath, socialMetadata } from '@/lib/seo';
@@ -196,6 +197,7 @@ export default async function ServiceDetailPage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <header className={`svc-detail-hero${slug === 'consultanta' ? ' audit-hero' : ''}`}>
         <div className="grid-bg" aria-hidden="true" />
+        <GlyphField />
         <div className="wrap">
           <Link href={`/servicii#solution-${svc.slug}`} className="svc-back">{copy.back}</Link>
           <div className="svc-hero-grid">

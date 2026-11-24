@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import GlyphField from '@/components/ui/GlyphField';
 
 interface PageHeroProps {
   idx: string;
@@ -18,6 +19,7 @@ export default function PageHero({ idx, title, sub, centered }: PageHeroProps) {
       <div className="grid-bg" aria-hidden="true" />
       <div className="hero-beam" aria-hidden="true" />
       <pre className="hero-glyphs" aria-hidden="true">{GLYPHS}</pre>
+      <GlyphField />
       <div className="wrap">
         <div className="page-hero-idx">{idx}</div>
         <h1>{title}</h1>

@@ -68,52 +68,21 @@ async function page(route) {
     for (const [, , slug, id] of offerLinks) {
       assert.ok(texts.get('/servicii/' + slug).includes('id="' + id + '"'), 'Missing offer destination: ' + slug + '#' + id);
     }
-    // User: "https://www.instagram.com/acl_smartsoftware/" and "https://www.linkedin.com/company/acl-smartsoftware/?viewAsMember=true".
-    for (const url of ['https://www.instagram.com/acl_smartsoftware/', 'https://www.linkedin.com/company/acl-smartsoftware/']) {
+    // User: "https://www.linkedin.com/company/acl-smartsoftware/?viewAsMember=true"; Instagram scos la cererea din 2026-11-24.
+    assert.doesNotMatch(solutions, /instagram\.com/);
+    for (const url of ['https://www.linkedin.com/company/acl-smartsoftware/']) {
       assert.ok(solutions.includes('href="' + url + '" target="_blank" rel="noopener noreferrer"'));
     }
     assert.doesNotMatch(solutions, /solutions-context|Nu știi încă|Not sure/);
     const home = texts.get('');
     assert.match(home, /hero-connected/);
-    const heroNodes = Array.from(home.matchAll(/<button\b[^>]*class="flow-node flow-node-[^" ]+(?: is-active)?"[^>]*>/g), match => match[0]);
-    assert.equal(heroNodes.length, 6);
-    assert.equal(heroNodes.filter(node => node.includes('aria-pressed="true"')).length, 1);
-    assert.match(home, /flow-wire-base/);
-    assert.match(home, /flow-packet/);
-    // Regression: connector endpoints must meet node borders in the actual mobile grid.
-    const css = fs.readFileSync('src/app/rebrand.css', 'utf8');
-    const grid = css.match(/\.connected-process \.flow-canvas \{([^}]+)\}/)[1];
-    const height = Number(grid.match(/height: (\d+)px/)[1]);
-    const rows = grid.match(/grid-template-rows: repeat\((\d+), (\d+)px\)/);
-    const gaps = grid.match(/gap: (\d+)px (\d+)%/);
-    const rowCount = Number(rows[1]), rowHeight = Number(rows[2]);
-    const rowGap = Number(gaps[1]), columnGap = Number(gaps[2]);
-    assert.equal(height, rowCount * rowHeight + (rowCount - 1) * rowGap);
-    const mobileSvg = home.match(/<svg\b[^>]*class="flow-connections-mobile"[^>]*>([\s\S]*?)<\/svg>/)[1];
-    const edges = Array.from(mobileSvg.matchAll(/<g\b[^>]*data-from="(\d+)"[^>]*data-to="(\d+)"[^>]*>([\s\S]*?)<\/g>/g));
-    assert.equal(edges.length, 6);
-    const nodeWidth = (100 - columnGap) / 2;
-    const box = index => ({ x: (index % 2) * (nodeWidth + columnGap), y: Math.floor(index / 2) * (rowHeight + rowGap), width: nodeWidth, height: rowHeight });
-    const border = ([x, y], node) => {
-      const within = x >= node.x && x <= node.x + node.width && y >= node.y && y <= node.y + node.height;
-      return within && (x === node.x || x === node.x + node.width || y === node.y || y === node.y + node.height);
-    };
-    for (const edge of edges) {
-      const wire = edge[3].match(/<path\b[^>]*class="flow-wire-base"[^>]*>/)[0];
-      const commands = wire.match(/d="([^"]+)"/)[1].match(/[MHV]|-?\d+(?:\.\d+)?/g);
-      let x = 0, y = 0, first;
-      while (commands.length) {
-        const command = commands.shift();
-        if (command === 'M') { x = Number(commands.shift()); y = Number(commands.shift()); first = [x, y]; }
-        else if (command === 'H') x = Number(commands.shift());
-        else if (command === 'V') y = Number(commands.shift());
-        else throw new Error('Unexpected mobile connector command');
-        assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= height, 'Connector must stay within canvas');
-      }
-      assert.ok(border(first, box(Number(edge[1]))), 'Connector must start on its source node');
-      assert.ok(border([x, y], box(Number(edge[2]))), 'Connector must end on its destination node');
-      assert.match(wire, /vector-effect="non-scaling-stroke"/);
-    }
+    // Hero Acasă: „Cod → aplicație” randat pe server în starea finală (10 rânduri, 4 părți ale aplicației), plus câmpul 0/1.
+    assert.equal(Array.from(home.matchAll(/class="ctp-line is-done"/g)).length, 10);
+    assert.equal(Array.from(home.matchAll(/class="ctp-part [^"]* is-shown"/g)).length, 4);
+    assert.match(home, /Exemplu ilustrativ|Illustrative example/);
+    assert.match(home, /class="glyph-field glyph-field-hero"[^>]*aria-hidden="true"/);
+    assert.match(home, /class="glyph-field glyph-field-footer"/);
+    assert.doesNotMatch(home, /flow-node|flow-connections/);
 
     assert.match(home, /contact-terminal/);
     assert.doesNotMatch(home, /og-image\.png/);

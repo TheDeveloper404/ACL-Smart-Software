@@ -10,32 +10,40 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
           "text": "ACL Smart Software SRL, cu sediul în Str. Horea 2/31, Petroșani, Hunedoara, CUI 51219715, J2025007081009 — denumit în continuare „ACL”, „noi” sau „compania”. Ne poți contacta la office@acl-smartsoftware.ro."
         },
         {
-          "title": "2. Ce date colectăm",
-          "text": "Prin formularul de contact colectăm: nume, adresă de email, denumire companie (opțional), buget estimat și descrierea proiectului. Nu solicităm date sensibile sau date ale minorilor."
+          "title": "2. Ce date prelucrăm",
+          "text": "Prin formularul de contact: nume, adresă de email și descrierea proiectului (obligatorii), denumirea companiei și bugetul estimat (opționale). Când ne scrii pe email, ne suni sau ne contactezi pe WhatsApp: datele pe care alegi să ni le transmiți. La fiecare accesare a site-ului, furnizorii de găzduire și livrare (Vercel și Cloudflare) prelucrează date tehnice — adresa IP, data și ora, pagina cerută și informații despre browser, inclusiv semnalele analizate de scriptul Cloudflare de detecție a roboților — necesare pentru afișarea paginilor și pentru securitate. Numai cu acordul tău: statistici de utilizare și de performanță, descrise în Politica Cookies. Nu solicităm date sensibile sau date ale minorilor."
         },
         {
-          "title": "3. De ce le colectăm",
-          "text": "Datele transmise prin formular sunt folosite pentru a răspunde solicitării tale și pentru a stabili o discuție despre proiect. Nu folosim datele pentru marketing automat fără acordul tău explicit."
+          "title": "3. Scopuri și temei juridic",
+          "text": "Răspunsul la solicitarea ta și pregătirea unei oferte: demersuri făcute la cererea ta înainte de încheierea unui contract (art. 6 alin. (1) lit. b) GDPR) sau, pentru alte întrebări, interesul nostru legitim de a răspunde mesajelor primite (art. 6 alin. (1) lit. f) GDPR). Livrarea și securitatea site-ului, inclusiv limitarea numărului de mesaje trimise prin formular de la aceeași adresă IP: interesul legitim de a funcționa în siguranță și de a preveni abuzurile (art. 6 alin. (1) lit. f) GDPR). Statistici de utilizare și de performanță: consimțământul tău (art. 6 alin. (1) lit. a) GDPR și art. 4 alin. (5) din Legea nr. 506/2004). Executarea contractelor și obligațiile legale financiar-contabile: art. 6 alin. (1) lit. b) și c) GDPR. Nu folosim datele pentru marketing automat fără acordul tău explicit."
         },
         {
-          "title": "4. Temeiul juridic",
-          "text": "Prelucrarea se bazează pe interesul legitim (GDPR Art. 6(1)(f)) de a răspunde solicitărilor primite și, acolo unde este cazul, pe consimțământul tău explicit."
+          "title": "4. Cine primește datele",
+          "text": "Folosim furnizori care prelucrează datele în numele nostru: Vercel Inc. (găzduirea site-ului, rularea formularului de contact și, cu acordul tău, statisticile), Cloudflare Inc. (DNS, livrarea paginilor și protecție împotriva abuzurilor), Resend (transmiterea mesajelor din formular către căsuța noastră de email) și Zoho (găzduirea căsuței office@acl-smartsoftware.ro, într-un centru de date din Uniunea Europeană). Alertele tehnice interne despre erorile formularului nu conțin datele tale. Dacă folosești butonul WhatsApp, conversația are loc în aplicația WhatsApp, potrivit politicii acesteia."
         },
         {
-          "title": "5. Cât timp păstrăm datele",
-          "text": "Datele de contact se păstrează maxim 24 de luni de la ultima comunicare, după care sunt șterse. Datele din contracte se păstrează conform obligațiilor legale (10 ani)."
+          "title": "5. Transferuri în afara SEE",
+          "text": "Vercel, Cloudflare și Resend sunt furnizori din Statele Unite. Formularul de contact rulează în prezent pe infrastructura Vercel din estul SUA, așa că datele trimise prin formular ajung în afara Spațiului Economic European. Pentru informații despre garanțiile aplicate acestor transferuri (art. 44–46 GDPR), ne poți scrie la office@acl-smartsoftware.ro."
         },
         {
-          "title": "6. Drepturile tale",
-          "text": "Conform GDPR ai dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție. Pentru solicitări, scrie-ne la office@acl-smartsoftware.ro. Ai și dreptul de a depune plângere la ANSPDCP, pe dataprotection.ro."
+          "title": "6. Cât timp păstrăm datele",
+          "text": "Mesajele primite prin formular sau pe email: maximum 24 de luni de la ultima comunicare, apoi sunt șterse, cu excepția celor care devin parte dintr-un contract. Documentele contractuale și financiar-contabile: pe durata impusă de legislația financiar-contabilă și fiscală aplicabilă. Pentru limitarea mesajelor, adresa IP este ținută doar în memoria temporară a serverului, fără a fi salvată într-o bază de date. Alegerea privind cookie-urile este păstrată în browserul tău și este valabilă 12 luni."
         },
         {
-          "title": "7. Preferințe și măsurarea utilizării",
-          "text": "Site-ul reține preferința de limbă, setările de accesibilitate și alegerea din bannerul de cookie-uri. Include Vercel Web Analytics și Speed Insights pentru statistici de utilizare și performanță. Detalii în Politica Cookies."
+          "title": "7. Drepturile tale",
+          "text": "Ai dreptul de acces, rectificare, ștergere, restricționare, portabilitate și dreptul de a te opune prelucrărilor bazate pe interesul legitim. Îți poți retrage oricând consimțământul din „Setări cookies”, în subsolul oricărei pagini, fără a afecta prelucrarea făcută înainte de retragere. Pentru solicitări, scrie-ne la office@acl-smartsoftware.ro; răspundem în cel mult o lună. Ai și dreptul de a depune plângere la ANSPDCP, pe dataprotection.ro."
         },
         {
-          "title": "8. Modificări",
-          "text": "Această politică poate fi actualizată. Ultima revizuire: octombrie 2026."
+          "title": "8. Date obligatorii și decizii automate",
+          "text": "Numele, emailul și descrierea proiectului sunt necesare pentru a-ți putea răspunde; fără ele nu putem procesa solicitarea. Compania și bugetul sunt opționale. Nu luăm decizii bazate exclusiv pe prelucrare automată și nu creăm profiluri."
+        },
+        {
+          "title": "9. Preferințe și măsurarea utilizării",
+          "text": "Site-ul reține preferința de limbă, setările de accesibilitate și alegerea ta privind cookie-urile. Vercel Web Analytics și Speed Insights pornesc numai cu acordul tău. Detalii în Politica Cookies."
+        },
+        {
+          "title": "10. Modificări",
+          "text": "Această politică poate fi actualizată. Versiunea 2026-11-24, ultima actualizare: 24 noiembrie 2026."
         }
       ]
     },
@@ -79,23 +87,35 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
     },
     "cookies": {
       "title": "Politică Cookies",
-      "sub": "Ce preferințe păstrăm în browser și ce instrumente de măsurare folosim.",
+      "sub": "Ce păstrăm în browser, ce pornește doar cu acordul tău și cum îți schimbi alegerea.",
       "sections": [
         {
-          "title": "Ce sunt cookie-urile",
-          "text": "Cookie-urile sunt fișiere text mici păstrate de browser când vizitezi un site. Local Storage este un mecanism separat, prin care site-ul poate reține setări în browser."
+          "title": "Ce sunt cookie-urile și tehnologiile similare",
+          "text": "Cookie-urile sunt fișiere text mici păstrate de browser când vizitezi un site. Tehnologiile similare includ Local Storage și scripturile care citesc sau trimit informații de pe dispozitivul tău. Potrivit art. 4 alin. (5) din Legea nr. 506/2004, stocarea sau accesarea acestor informații necesită acordul tău, cu excepția celor strict necesare pentru un serviciu pe care îl ceri explicit."
         },
         {
-          "title": "Preferințele salvate",
-          "text": "Reținem limba aleasă într-un cookie tehnic. Setările de accesibilitate și alegerea din banner se păstrează local în browser. Aceste preferințe nu includ conținutul mesajului trimis prin formular."
+          "title": "Ce folosim fără acord (strict necesare)",
+          "text": "NEXT_LOCALE: cookie propriu, setat de server pentru a reține limba în care este afișat site-ul (detectată din browser sau aleasă de tine); expiră la închiderea browserului. acl-a11y-v1: Local Storage, creat doar când schimbi o setare din panoul de accesibilitate; rămâne până îl ștergi. acl-cookie-consent: Local Storage, păstrează alegerea ta, versiunea politicii și momentul alegerii; alegerea este valabilă 12 luni. Nu conțin date de identificare și nu sunt folosite pentru măsurare. Protecție împotriva roboților (Cloudflare Inc., SUA): pe fiecare pagină, Cloudflare inserează un script (/cdn-cgi/challenge-platform/) care analizează semnale tehnice din browser pentru a deosebi vizitatorii de roboți și poate seta cookie-urile cf_clearance (rezultatul verificării, valabil circa 15 minute) și __cf_bm (expiră după 30 de minute de inactivitate), conform documentației Cloudflare. Le folosim doar pentru securitatea site-ului, nu pentru măsurare sau marketing."
         },
         {
-          "title": "Statistici și performanță",
-          "text": "Cu acordul tău din banner, site-ul încarcă Vercel Web Analytics și Speed Insights pentru a măsura utilizarea și performanța paginilor. Alegerea „Doar esențiale” păstrează aceste instrumente oprite. Vercel documentează aceste instrumente ca fiind fără cookie-uri de identificare și oferă statistici agregate."
+          "title": "Ce folosim doar cu acordul tău",
+          "text": "Statistici de utilizare (Vercel Web Analytics): adresa și ruta paginii, pagina de proveniență, parametrii filtrați ai adresei, țara, regiunea și orașul, sistemul de operare, browserul și tipul de dispozitiv. Potrivit Vercel, instrumentul nu folosește cookie-uri, vizitatorul este recunoscut printr-un hash calculat din cerere, iar sesiunea este ștearsă după 24 de ore. Scriptul citește cheia __va_attribution din Local Storage, pe care site-ul nu o creează. Performanță (Vercel Speed Insights): valorile Core Web Vitals, ruta paginii, tipul de dispozitiv, browserul, țara și viteza rețelei. Ambele trimit datele către adrese /_vercel/ de pe domeniul nostru, prelucrate de Vercel Inc. (SUA). Până la acordul tău, scripturile nu se încarcă și nu se trimite nimic."
         },
         {
-          "title": "Cum controlezi preferințele",
-          "text": "Poți șterge cookie-urile și datele locale ale site-ului din setările browserului. Setările de accesibilitate pot fi schimbate și din panoul dedicat. Ștergerea datelor locale resetează preferințele și afișează din nou bannerul."
+          "title": "Cum îți dai, modifici sau retragi acordul",
+          "text": "La prima vizită, bannerul îți oferă la același nivel „Acceptă toate” și „Refuză toate”, iar „Configurează preferințele” îți permite să alegi separat fiecare categorie. Oricând ulterior, butonul „Setări cookies” din subsolul fiecărei pagini (și cel de mai jos) redeschide aceleași opțiuni. Retragerea are efect imediat: evenimentele nu mai sunt trimise, pagina se reîncarcă dacă scripturile erau pornite, iar cheia __va_attribution este ștearsă. Un refuz este respectat: nu îți cerem din nou acordul până la expirarea alegerii. Poți șterge oricând datele salvate de site și din setările browserului."
+        },
+        {
+          "title": "Cât timp păstrăm alegerea",
+          "text": "Alegerea este valabilă 12 luni de la ultima modificare. După acest termen, sau dacă schimbăm material scopurile din această politică (o versiune nouă), îți cerem din nou acordul; până atunci, nimic opțional nu pornește. Acordurile salvate de versiunea anterioară a bannerului nu aveau data alegerii, așa că le cerem din nou; refuzurile sunt păstrate."
+        },
+        {
+          "title": "Cadrul legal",
+          "text": "Legea nr. 506/2004, art. 4, modificată prin Legea nr. 219/2026; Directiva 2002/58/CE (ePrivacy); Regulamentul (UE) 2016/679 (GDPR). Prelucrarea datelor personale este descrisă în Politica de confidențialitate."
+        },
+        {
+          "title": "Versiune",
+          "text": "Versiunea 2026-11-24, ultima actualizare: 24 noiembrie 2026."
         },
         {
           "title": "Contact",
@@ -114,32 +134,40 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
           "text": "ACL Smart Software SRL, registered at Str. Horea 2/31, Petroșani, Hunedoara, Romania, company tax ID 51219715, registration J2025007081009 — referred to as “ACL”, “we” or “the company”. Contact us at office@acl-smartsoftware.ro."
         },
         {
-          "title": "2. Data we collect",
-          "text": "Through the contact form we collect your name, email address, company name (optional), estimated budget and project description. We do not request sensitive data or data about minors."
+          "title": "2. Data we process",
+          "text": "Through the contact form: your name, email address and project description (required), company name and estimated budget (optional). When you email, call or contact us on WhatsApp: the information you choose to share. Each time the site is accessed, our hosting and delivery providers (Vercel and Cloudflare) process technical data — IP address, date and time, the requested page and browser information, including the signals analysed by Cloudflare's bot-detection script — needed to serve pages and keep the site secure. Only with your consent: usage and performance statistics, described in the Cookie Policy. We do not request sensitive data or data about minors."
         },
         {
-          "title": "3. Why we collect it",
-          "text": "Information submitted through the form is used to respond to your request and arrange a discussion about the project. We do not use it for automated marketing without your explicit consent."
+          "title": "3. Purposes and legal bases",
+          "text": "Responding to your request and preparing an offer: steps taken at your request before entering into a contract (GDPR Article 6(1)(b)) or, for other questions, our legitimate interest in answering messages we receive (GDPR Article 6(1)(f)). Delivering and securing the site, including limiting how many messages the same IP address can send through the form: our legitimate interest in operating securely and preventing abuse (GDPR Article 6(1)(f)). Usage and performance statistics: your consent (GDPR Article 6(1)(a) and Article 4(5) of Romanian Law No. 506/2004). Performing contracts and meeting accounting obligations: GDPR Article 6(1)(b) and (c). We do not use the data for automated marketing without your explicit consent."
         },
         {
-          "title": "4. Legal basis",
-          "text": "Processing is based on our legitimate interest (GDPR Article 6(1)(f)) in responding to requests and, where applicable, on your explicit consent."
+          "title": "4. Who receives the data",
+          "text": "We use providers that process data on our behalf: Vercel Inc. (site hosting, running the contact form and, with your consent, statistics), Cloudflare Inc. (DNS, page delivery and abuse protection), Resend (delivering form messages to our mailbox) and Zoho (hosting the office@acl-smartsoftware.ro mailbox in a European Union data centre). Internal technical alerts about form errors do not contain your data. If you use the WhatsApp button, the conversation takes place in the WhatsApp app under its own policy."
         },
         {
-          "title": "5. Data retention",
-          "text": "Contact data is retained for a maximum of 24 months after the last communication and then deleted. Contract data is retained according to legal obligations (10 years)."
+          "title": "5. Transfers outside the EEA",
+          "text": "Vercel, Cloudflare and Resend are United States providers. The contact form currently runs on Vercel infrastructure in the eastern United States, so data submitted through the form leaves the European Economic Area. For information about the safeguards applied to these transfers (GDPR Articles 44–46), email office@acl-smartsoftware.ro."
         },
         {
-          "title": "6. Your rights",
-          "text": "Under GDPR you have rights of access, rectification, erasure, restriction, portability and objection. Send requests to office@acl-smartsoftware.ro. You may also complain to the Romanian supervisory authority, ANSPDCP, at dataprotection.ro."
+          "title": "6. Data retention",
+          "text": "Messages received through the form or by email: a maximum of 24 months after the last communication, then deleted, unless they become part of a contract. Contract and accounting records: for the period required by applicable accounting and tax law. For message limiting, the IP address is held only in the server's temporary memory and is not saved to a database. Your cookie choice is kept in your browser and is valid for 12 months."
         },
         {
-          "title": "7. Preferences and usage measurement",
-          "text": "The site remembers your language preference, accessibility settings and cookie-banner choice. It includes Vercel Web Analytics and Speed Insights for usage and performance statistics. See the Cookie Policy for details."
+          "title": "7. Your rights",
+          "text": "You have the rights of access, rectification, erasure, restriction and portability, and the right to object to processing based on legitimate interest. You can withdraw consent at any time from “Cookie settings” in the footer of any page, without affecting processing carried out before withdrawal. Send requests to office@acl-smartsoftware.ro; we reply within one month at the latest. You may also complain to the Romanian supervisory authority, ANSPDCP, at dataprotection.ro."
         },
         {
-          "title": "8. Changes",
-          "text": "This policy may be updated. Last revised: October 2026."
+          "title": "8. Required data and automated decisions",
+          "text": "Your name, email and project description are needed so we can reply; without them we cannot handle the request. Company and budget are optional. We do not take decisions based solely on automated processing and do not create profiles."
+        },
+        {
+          "title": "9. Preferences and usage measurement",
+          "text": "The site remembers your language preference, accessibility settings and cookie choice. Vercel Web Analytics and Speed Insights start only with your consent. See the Cookie Policy for details."
+        },
+        {
+          "title": "10. Changes",
+          "text": "This policy may be updated. Version 2026-11-24, last updated 24 November 2026."
         }
       ]
     },
@@ -183,23 +211,35 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
     },
     "cookies": {
       "title": "Cookie policy",
-      "sub": "The preferences stored in your browser and the measurement tools we use.",
+      "sub": "What we keep in your browser, what starts only with your consent and how to change your choice.",
       "sections": [
         {
-          "title": "What cookies are",
-          "text": "Cookies are small text files kept by your browser when you visit a site. Local Storage is a separate mechanism that allows a site to remember settings in your browser."
+          "title": "What cookies and similar technologies are",
+          "text": "Cookies are small text files kept by your browser when you visit a site. Similar technologies include Local Storage and scripts that read or send information from your device. Under Article 4(5) of Romanian Law No. 506/2004, storing or accessing such information requires your consent, except where it is strictly necessary for a service you explicitly request."
         },
         {
-          "title": "Stored preferences",
-          "text": "We remember your selected language in a technical cookie. Accessibility settings and your banner choice are stored locally in your browser. These preferences do not contain the message you submit through the contact form."
+          "title": "What we use without consent (strictly necessary)",
+          "text": "NEXT_LOCALE: first-party cookie set by the server to remember the language the site is shown in (detected from your browser or selected by you); it expires when you close the browser. acl-a11y-v1: Local Storage, created only when you change a setting in the accessibility panel; it remains until you delete it. acl-cookie-consent: Local Storage, keeps your choice, the policy version and when you made the choice; the choice is valid for 12 months. They contain no identifying data and are not used for measurement. Bot protection (Cloudflare Inc., USA): on every page, Cloudflare inserts a script (/cdn-cgi/challenge-platform/) that analyses technical browser signals to tell visitors from bots and may set the cf_clearance cookie (the check result, valid for about 15 minutes) and the __cf_bm cookie (expires after 30 minutes of inactivity), according to Cloudflare's documentation. We use them only to keep the site secure, not for measurement or marketing."
         },
         {
-          "title": "Usage and performance statistics",
-          "text": "With your agreement in the banner, the site loads Vercel Web Analytics and Speed Insights to measure page usage and performance. Choosing “Essential only” keeps these tools disabled. Vercel documents these tools as not using identification cookies and providing aggregated statistics."
+          "title": "What we use only with your consent",
+          "text": "Usage statistics (Vercel Web Analytics): page address and route, referring page, filtered address parameters, country, region and city, operating system, browser and device type. According to Vercel, the tool does not use cookies, visitors are recognised through a hash calculated from the request, and the session is discarded after 24 hours. The script reads the __va_attribution key from Local Storage, which this site does not create. Performance (Vercel Speed Insights): Core Web Vitals values, page route, device type, browser, country and network speed. Both send data to /_vercel/ addresses on our domain, processed by Vercel Inc. (USA). Until you consent, the scripts are not loaded and nothing is sent."
         },
         {
-          "title": "Controlling preferences",
-          "text": "You can remove the site's cookies and local data through your browser settings. Accessibility settings can also be changed in the dedicated panel. Clearing local data resets preferences and displays the banner again."
+          "title": "How to give, change or withdraw consent",
+          "text": "On your first visit, the banner offers “Accept all” and “Reject all” at the same level, and “Customize preferences” lets you choose each category separately. At any time afterwards, the “Cookie settings” button in the footer of every page (and the one below) reopens the same options. Withdrawal takes effect immediately: events stop being sent, the page reloads if the scripts were running, and the __va_attribution key is deleted. A refusal is respected: we do not ask again until your choice expires. You can also delete the site's stored data from your browser settings at any time."
+        },
+        {
+          "title": "How long we keep your choice",
+          "text": "Your choice is valid for 12 months from the last change. After that, or if we materially change the purposes in this policy (a new version), we ask for your consent again; until then nothing optional starts. Consents saved by the previous version of the banner did not record when the choice was made, so we ask again; refusals are kept."
+        },
+        {
+          "title": "Legal framework",
+          "text": "Romanian Law No. 506/2004, Article 4, as amended by Law No. 219/2026; Directive 2002/58/EC (ePrivacy); Regulation (EU) 2016/679 (GDPR). Processing of personal data is described in the Privacy Policy."
+        },
+        {
+          "title": "Version",
+          "text": "Version 2026-11-24, last updated 24 November 2026."
         },
         {
           "title": "Contact",

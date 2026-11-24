@@ -104,23 +104,17 @@ test.describe('Proces bento RO/EN', () => {
 test.describe('Hero și footer mobil RO/EN', () => {
   test.use({ viewport: { width: 390, height: 844 } });
   for (const locale of ['ro', 'en']) {
-    test('traseele rămân în canvas, iar footerul este centrat (' + locale + ')', async ({ page }) => {
+    test('„Cod → aplicație” încape în ecran, iar footerul este centrat (' + locale + ')', async ({ page }) => {
       await page.goto(locale === 'en' ? '/en' : '/');
       await page.evaluate(() => document.fonts.ready);
-      const canvas = page.locator('.flow-canvas');
-      const nodes = page.locator('.flow-node');
-      const canvasBox = await canvas.boundingBox();
-      expect(canvasBox).not.toBeNull();
-      for (let index = 0; index < 6; index++) {
-        const box = await nodes.nth(index).boundingBox();
-        expect(box).not.toBeNull();
-        expect(box!.x).toBeGreaterThanOrEqual(canvasBox!.x - 1);
-        expect(box!.x + box!.width).toBeLessThanOrEqual(canvasBox!.x + canvasBox!.width + 1);
-        expect(box!.y + box!.height).toBeLessThanOrEqual(canvasBox!.y + canvasBox!.height + 1);
-        await nodes.nth(index).click();
-        await expect(nodes.nth(index)).toHaveAttribute('aria-pressed', 'true');
-      }
-      await expect(page.locator('.flow-connections-mobile')).toBeVisible();
+      const flow = page.locator('.code-to-app');
+      await expect(flow.locator('.ctp-line')).toHaveCount(10);
+      await expect(flow.locator('.ctp-app')).toBeVisible();
+      const box = await flow.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
       await expect(page.locator('.home-bento-fact--accent')).toHaveCount(0);
       const brand = await page.locator('.footer-brand').boundingBox();
       const columns = page.locator('.footer-col');

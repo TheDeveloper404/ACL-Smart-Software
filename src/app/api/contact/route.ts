@@ -184,7 +184,8 @@ export async function POST(request: Request) {
     // Resend nu aruncă la eroare — o întoarce în `error`. Fără verificarea asta,
     // un mesaj respins (ex. destinatar pe suppression list) trecea drept trimis.
     if (error) {
-      console.error('Resend send failed:', error);
+      // Doar numele erorii: mesajul Resend poate conține adresa vizitatorului (replyTo).
+      console.error('Resend send failed:', error.name);
       await notifySlack('contact-failed', `formularul de contact nu a putut trimite emailul (Resend: ${error.name})`);
       return NextResponse.json({ error: 'Mesajul nu a putut fi trimis.' }, { status: 502 });
     }
@@ -196,7 +197,7 @@ export async function POST(request: Request) {
     if (err instanceof ContactInputError) {
       return NextResponse.json({ error: err.status === 413 ? 'Mesaj prea mare.' : 'Date invalide.' }, { status: err.status });
     }
-    console.error('Resend error:', err);
+    console.error('Resend error:', err instanceof Error ? err.name : 'UNKNOWN');
     await notifySlack('contact-error', `formularul de contact a dat eroare de server (${err instanceof Error ? err.name : 'UNKNOWN'})`);
     return NextResponse.json({ error: 'Eroare server.' }, { status: 500 });
   }

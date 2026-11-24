@@ -32,17 +32,15 @@ test('oferta RO/EN este coerentă, fără pachetul mobil și cu audit OWASP', ()
 
 for (const locale of ['ro', 'en']) {
   const prefix = locale === 'en' ? '/en' : '';
-  test(`homepage: proiecte reale și diagramă interactivă (${locale})`, async ({ page }) => {
+  test(`homepage: proiecte reale și „Cod → aplicație” (${locale})`, async ({ page }) => {
     await page.goto(prefix || '/');
     await expect(page.locator('.featured-project')).toHaveCount(3);
     await expect(page.locator('.featured-project').first()).toHaveAttribute('href', prefix + '/portofoliu#proiect-detalia');
     const detalia = page.locator('.featured-project').first().getByRole('img', { name: locale === 'en' ? 'Community platform for construction execution details' : 'Platformă comunitară pentru detalii de execuție în construcții', exact: true });
     await expect(detalia).toHaveAttribute('src', /detalia-current/);
     await expect.poll(() => detalia.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-    const ai = page.getByRole('button', { name: locale === 'en' ? 'AI automation' : 'Automatizare AI', exact: true });
-    await ai.click();
-    await expect(ai).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#flow-description')).toContainText(locale === 'en' ? 'human verification' : 'validare umană');
+    await page.locator('.code-to-app').scrollIntoViewIfNeeded();
+    await expect(page.locator('.ctp-app-bar.is-shown')).toContainText(locale === 'en' ? 'Appointments' : 'Programări', { timeout: 15_000 });
   });
 
   test(`servicii: explorare și acces la audit (${locale})`, async ({ page }) => {
@@ -95,11 +93,13 @@ test('contact: eroare de transport, păstrarea datelor și retry confirmat', asy
 test('animația respectă preferința sistemului și setarea persistentă', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('.flow-trace').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.ctp-line.is-done')).toHaveCount(10);
+  await expect(page.locator('.ctp-toggle')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.getByRole('button', { name: 'Setări de accesibilitate', exact: true }).click();
   await page.getByRole('switch', { name: 'Fără animații', exact: true }).click();
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-reduce-motion', 'true');
-  await expect(page.locator('.flow-trace').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.ctp-toggle')).toHaveCount(0);
+  await expect(page.locator('.ctp-line.is-done')).toHaveCount(10);
 });

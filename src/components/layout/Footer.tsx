@@ -3,7 +3,8 @@
 import { Link } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
 import { LinkedinLogoIcon } from '@phosphor-icons/react/dist/ssr/LinkedinLogo';
-import { InstagramLogoIcon } from '@phosphor-icons/react/dist/ssr/InstagramLogo';
+import CookieSettingsButton from './CookieSettingsButton';
+import GlyphField from '@/components/ui/GlyphField';
 
 export default function Footer() {
   const en = useLocale() === 'en';
@@ -18,7 +19,7 @@ export default function Footer() {
     { href: '/servicii/produse', label: en ? 'Websites, portals and SaaS' : 'Site-uri, portaluri și SaaS' },
     { href: '/servicii/consultanta', label: en ? 'Consultation, audit and maintenance' : 'Consultanță, audit și mentenanță' },
   ];
-  return <footer className="footer footer-compact" id="footer"><div className="wrap">
+  return <footer className="footer footer-compact" id="footer"><GlyphField variant="footer" /><div className="wrap">
     <div className="footer-grid">
       <div className="footer-brand">
         <Link href="/" className="brand" aria-label={en ? 'ACL Smart Software — home' : 'ACL Smart Software — acasă'}>
@@ -36,7 +37,6 @@ export default function Footer() {
       </ul></div>
       <div className="footer-col footer-social"><h2>{en ? 'Follow us' : 'Urmărește-ne'}</h2><ul className="footer-socials">
         <li><a href="https://www.linkedin.com/company/acl-smartsoftware/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinLogoIcon size={22} aria-hidden="true" /></a></li>
-        <li><a href="https://www.instagram.com/acl_smartsoftware/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><InstagramLogoIcon size={22} aria-hidden="true" /></a></li>
       </ul></div>
     </div>
     <div className="footer-bottom">
@@ -45,6 +45,7 @@ export default function Footer() {
         <Link href="/politica-confidentialitate">{en ? 'Privacy policy' : 'Confidențialitate'}</Link>
         <Link href="/termeni">{en ? 'Terms and conditions' : 'Termeni și condiții'}</Link>
         <Link href="/cookies">{en ? 'Cookie policy' : 'Politică Cookies'}</Link>
+        <CookieSettingsButton />
         <a href="https://anpc.ro" target="_blank" rel="noopener noreferrer">ANPC</a>
       </div>
     </div>
