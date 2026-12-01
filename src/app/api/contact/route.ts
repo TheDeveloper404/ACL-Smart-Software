@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { clientIp } from '@/lib/client-ip';
 import { ContactInputError, readContactJson, validateContactInput } from '@/lib/contact-validation';
 import { notifySlack } from '@/lib/slack-alert';
 
@@ -22,13 +23,6 @@ function checkRate(ip: string): boolean {
   return true;
 }
 
-function getIp(req: Request): string {
-  const cf = req.headers.get('cf-connecting-ip');
-  if (cf) return cf;
-  const xff = req.headers.get('x-forwarded-for');
-  if (xff) return xff.split(',')[0].trim();
-  return 'unknown';
-}
 
 /** Escapare pentru context HTML text ȘI atribut (dublă/simplă ghilimea incluse). */
 function esc(s: string): string {
@@ -156,7 +150,7 @@ function emailTemplate(raw: {
 
 export async function POST(request: Request) {
   try {
-    const ip = getIp(request);
+    const ip = clientIp(request);
 
     if (!checkRate(ip)) {
       return NextResponse.json({ error: 'Prea multe cereri. Încearcă din nou în câteva minute.' }, { status: 429 });

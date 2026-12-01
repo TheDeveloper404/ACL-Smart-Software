@@ -54,11 +54,6 @@ export interface ProcessStep {
   deliver: string[];
 }
 
-export interface TechCategory {
-  name: string;
-  items: string[];
-}
-
 export type Palette = 'lime' | 'blue' | 'orange' | 'violet';
 export type Mode = 'dark' | 'light';
 export type FontPair = 'grotesk' | 'geist' | 'serif' | 'plex';

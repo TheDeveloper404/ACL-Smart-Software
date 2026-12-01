@@ -1,4 +1,4 @@
-import type { Service, Case, ProcessStep, TechCategory } from '@/types';
+import type { Service, Case, ProcessStep } from '@/types';
 import { SERVICES } from './services';
 import { SERVICES_EN } from './services.en';
 import { CASES_EN } from './portfolio.en';
@@ -156,16 +156,4 @@ export const STEPS: ProcessStep[] = [
       "Plan separat pentru dezvoltări noi"
     ]
   }
-];
-
-export const TECH_ITEMS: string[] = [
-  'TypeScript', 'React', 'Next.js', 'Node.js', 'Java', 'PostgreSQL', 'PHP',
-  'Docker', 'AWS', 'Kubernetes', 'Spring Boot', 'Tailwind', 'GraphQL', 'Redis',
-];
-
-export const TECH_CATEGORIES: TechCategory[] = [
-  { name: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'HTML / CSS'] },
-  { name: 'Backend', items: ['Node.js', 'Java (Spring)', 'PHP (Laravel)', 'GraphQL', 'REST'] },
-  { name: 'Securitate', items: ['OWASP ASVS', 'OWASP Top 10', 'Audit web & API'] },
-  { name: 'Cloud & DevOps', items: ['Docker', 'AWS', 'Kubernetes', 'PostgreSQL', 'Redis'] },
 ];
