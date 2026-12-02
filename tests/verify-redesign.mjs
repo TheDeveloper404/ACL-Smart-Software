@@ -192,7 +192,7 @@ async function page(route) {
       assert.equal((detail.match(/class="flow-strip"/g) || []).length, 3, slug);
     }
     assert.match(texts.get('/servicii/produse'), /id="stack-title"/);
-    assert.equal((combined.match(/class="integration-group"/g) || []).length, 6);
+    assert.match(combined, /class="integration-chips"/);
     assert.equal((combined.match(/class="flow-strip"/g) || []).length, 3);
     assert.match(combined, locale === 'en' ? /API integrations and automation/ : /Integrări API și automatizări/);
     assert.match(combined, locale === 'en' ? /AI assistants/ : /Asistenți AI/);

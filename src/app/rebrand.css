@@ -996,3 +996,60 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
  .ctp-window { padding: 0 12px 12px; }
  .ctp-editor { font-size: 10.5px; }
 }
+
+/* Pagini de serviciu și landing-uri RO: același limbaj vizual, densitate mai mare —
+   mai mult conținut pe ecran, mai puțin scroll. */
+.svc-compact .svc-section { padding: clamp(40px, 5vw, 64px) 0; }
+.svc-compact .svc-section-head { grid-template-columns: 1fr; margin-bottom: 28px; padding-bottom: 14px; }
+.svc-compact .svc-section-head .idx { display: none; }
+.svc-compact .faq-item { padding: 16px 0; }
+.svc-compact .solution-preview { padding-top: 20px; padding-bottom: 20px; gap: 10px; }
+.svc-compact .solution-preview-link { padding-top: 8px; }
+.svc-compact .pkg-card { gap: 10px; padding: 24px; }
+.svc-compact .svc-section-head h2, .landing-subhead { font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+.landing-subhead { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
+.landing-subhead em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--accent); }
+.landing-problems { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.landing-problems article { padding: 20px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-soft); }
+.landing-problems h3 { font-size: 17px; line-height: 1.3; margin-bottom: 10px; }
+.landing-problems p { font-size: 14px; line-height: 1.6; color: var(--fg-muted); }
+.landing-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); }
+.landing-scenarios { display: grid; gap: 16px; }
+.landing-scenarios dt { font-weight: 500; font-size: 16px; margin-bottom: 4px; }
+.landing-scenarios dd { font-size: 14px; line-height: 1.6; color: var(--fg-muted); }
+.landing-deliverables { display: grid; gap: 12px; }
+.landing-deliverables li { font-size: 15px; line-height: 1.5; }
+.landing-offers { display: grid; border-top: 1px solid var(--hairline); }
+.landing-offer { display: grid; grid-template-columns: minmax(0, 1fr) 200px auto; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--hairline); }
+.landing-offer h3 { font-size: 18px; line-height: 1.3; margin-bottom: 6px; }
+.landing-offer h3 a:hover { color: var(--accent); }
+.landing-offer p { font-size: 14px; line-height: 1.6; color: var(--fg-muted); }
+.landing-offer-price { font-size: 22px; font-weight: 500; color: var(--accent); }
+.landing-offer-price .pkg-from { font-size: 12px; color: var(--fg-muted); margin-right: 4px; }
+.landing-offer-price small { display: block; font-size: 12px; font-weight: 400; color: var(--fg-muted); margin-top: 4px; }
+.landing-offer .pkg-cta { white-space: nowrap; }
+.landing-cases { margin-top: 32px; }
+.landing-cases .eyebrow { margin-bottom: 8px; }
+.landing-cases ul { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+.landing-case-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--accent); }
+@media (max-width: 1000px) {
+  .landing-problems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .landing-offer { grid-template-columns: minmax(0, 1fr) auto; }
+  .landing-offer .pkg-cta { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .landing-problems, .landing-split { grid-template-columns: 1fr; }
+  .landing-offer { grid-template-columns: 1fr; gap: 12px; }
+  .landing-offer .pkg-cta { white-space: normal; }
+}
+
+/* Exemple de flux pe taburi (un flux vizibil) și catalogul de aplicații într-un singur rând. */
+.flow-tabs-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.flow-tab { min-height: 44px; padding: 8px 16px; border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--fg-muted); font-size: 15px; transition: color .2s, border-color .2s, background .2s; }
+.flow-tab:hover { color: var(--fg); }
+.flow-tab.is-active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.flow-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.integration-chips ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.integration-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #c8f17750; border-radius: 999px; color: var(--fg); font-size: 15px; line-height: 1.3; }
+.integration-chips li .brand-icon { color: var(--accent); }
+.svc-compact .integration-examples { margin-top: 32px; }

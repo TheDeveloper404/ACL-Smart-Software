@@ -243,3 +243,67 @@ test('Cookie and privacy policies match the implemented consent (version, keys, 
     assert.doesNotMatch(cookies, /Doar esențiale|Essential only/);
   }
 });
+
+const { LANDINGS, RELATED } = loadTs('src/data/landings.ts');
+const read = file => fs.readFileSync(file, 'utf8');
+
+test('RO landing pages reuse existing offers and real portfolio projects, without their own prices', () => {
+  assert.deepEqual(Array.from(LANDINGS, l => l.slug).sort(), ['integrari-api', 'mentenanta-suport', 'software-custom']);
+  for (const landing of LANDINGS) {
+    assert.equal(getServiceBySlug('ro', landing.slug), undefined, 'landing slug must not shadow a service');
+    assert.ok(getServiceBySlug('ro', landing.hub), landing.slug + ' hub');
+    for (const { service, pkg } of landing.offers) assert.ok(getServiceBySlug('ro', service).packages.some(p => p.id === pkg), `${service}#${pkg}`);
+    for (const slug of landing.cases) assert.ok(CASES.some(c => c.slug === slug), slug);
+    assert.ok(landing.problems.length && landing.scenarios.length && landing.deliverables.length && landing.faq.length);
+    assert.ok(!('price' in landing) && !('packages' in landing));
+  }
+});
+
+test('SEO titles and descriptions are unique across service and landing pages', () => {
+  const pages = [...SERVICES, ...SERVICES_EN, ...LANDINGS];
+  for (const field of ['title', 'description']) {
+    const values = pages.map(p => p.seo[field]);
+    assert.equal(new Set(values).size, values.length, field);
+    assert.ok(values.every(v => v.length > 20 && v.length <= (field === 'title' ? 60 : 160)), field + ' length');
+  }
+});
+
+test('Related service links point to pages that exist in that language', () => {
+  const landingSlugs = LANDINGS.map(l => l.slug);
+  for (const [locale, map] of Object.entries(RELATED)) {
+    for (const [from, targets] of Object.entries(map)) {
+      assert.equal(targets.length, 2, from);
+      assert.ok(!targets.includes(from), from);
+      for (const target of targets) assert.ok(getServiceBySlug(locale, target) || (locale === 'ro' && landingSlugs.includes(target)), `${locale}:${from}->${target}`);
+    }
+  }
+});
+
+test('Landing slugs are served in RO, redirected in EN, and other historical redirects stay', () => {
+  const config = read('next.config.ts');
+  for (const slug of ['software-custom', 'integrari-api', 'mentenanta-suport']) {
+    assert.ok(!config.includes(`source: '/servicii/${slug}'`), slug + ' must not redirect in RO');
+  }
+  assert.match(config, /\{ from: 'integrari-api', to: 'ai' \}[\s\S]*source: `\/en\/servicii\/\$\{from\}`/);
+  assert.match(config, /source: '\/servicii\/aplicatii-web', destination: '\/servicii\/software-custom'/);
+  for (const old of ['aplicatii-mobile', 'ai-ml', 'cloud-devops', 'consultanta-it']) assert.ok(config.includes(`from: '${old}'`), old);
+  assert.match(config, /source: '\/ro\/:path\*', destination: '\/:path\*', permanent: true/);
+  const sitemap = read('src/app/sitemap.ts');
+  assert.match(sitemap, /LANDINGS\.map/);
+});
+
+test('Structured data no longer emits FAQPage and home declares one ProfessionalService', () => {
+  assert.ok(!read('src/app/[locale]/servicii/[slug]/page.tsx').includes('FAQPage'));
+  const home = read('src/app/[locale]/page.tsx');
+  assert.ok(home.includes("'@type': 'ProfessionalService'") && !home.includes("'@type': 'LocalBusiness'"));
+  assert.ok(home.includes('linkedin.com/company/acl-smartsoftware'));
+});
+
+test('Contact form offers a small-budget option and analytics events carry no form data', () => {
+  const contact = read('src/components/sections/Contact.tsx');
+  assert.ok(contact.includes("'Sub 1.200 €'") && contact.includes("'Under €1,200'"));
+  assert.match(contact, /track\('contact_success', \{ locale \}\)/);
+  const clicks = read('src/components/layout/TrackContactClicks.tsx');
+  assert.ok(!/track\([^)]*href/.test(clicks), 'href must not be sent');
+  assert.ok(read('src/components/layout/ConsentAnalytics.tsx').includes("allowed.includes('analytics') && <><Analytics"));
+});

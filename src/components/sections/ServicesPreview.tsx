@@ -9,7 +9,7 @@ export default async function ServicesPreview() {
   const locale = await getLocale();
   const en = locale === 'en';
   const needs = en ? ['Connect my applications or assist my customers', 'Build a website or product', 'Plan, assess or maintain my application']
-    : ['Vreau aplicatii conectate sau ajutor pentru clienti', 'Vreau un site sau un produs', 'Vreau un plan, un audit sau mentenanță'];
+    : ['Vreau aplicații conectate sau ajutor pentru clienți', 'Vreau un site sau un produs', 'Vreau un plan, un audit sau mentenanță'];
   return <section className="section services-preview" id="servicii"><div className="wrap">
     <div className="section-heading"><div><p className="eyebrow">{en ? 'Solutions' : 'Soluții'}</p><h2>{en ? 'Start with what' : 'Pornim de la ce'}<br /><em>{en ? 'you need.' : 'ai nevoie.'}</em></h2></div>
       <p>{en ? 'AI, automation and digital products. Choose the direction that matches your situation.' : 'AI, automatizări și produse digitale. Alege direcția care se potrivește situației tale.'}</p></div>

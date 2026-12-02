@@ -39,8 +39,13 @@ test.describe('Pagini detaliu servicii', () => {
     // User: "poti face si cele 2 pagini neatinse" — exemple concrete (fluxuri) in locul textului general.
     test(`/servicii/${slug} — arata trei fluxuri concrete`, async ({ page }) => {
       await page.goto(`/servicii/${slug}`);
-      await expect(page.locator('.integration-example .flow-strip')).toHaveCount(3);
-      await expect(page.locator('.integration-example .flow-strip').first().locator('li')).toHaveCount(3);
+      // User: „un singur flux vizibil, celelalte pe taburi”.
+      await expect(page.locator('.flow-tabs .flow-strip')).toHaveCount(3);
+      await expect(page.locator('.flow-tabs .flow-strip:visible')).toHaveCount(1);
+      await expect(page.locator('.flow-tabs .flow-strip').first().locator('li')).toHaveCount(3);
+      await page.locator('.flow-tab').nth(1).click();
+      await expect(page.locator('.flow-tab').nth(1)).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('.flow-tabs .flow-strip').nth(1)).toBeVisible();
       await expect(page.locator('.wtb-layout, .audience-list')).toHaveCount(0);
     });
 
@@ -77,8 +82,8 @@ for (const prefix of ['', '/en']) {
     await page.locator('#solution-ai .service-detail-link').click();
     await expect(page).toHaveURL(prefix + '/servicii/ai');
     await expect(page.locator('h1')).toContainText(prefix ? 'API integrations' : 'Integrări API');
-    await expect(page.locator('.integration-group')).toHaveCount(6);
-    await expect(page.locator('.integration-example .flow-strip')).toHaveCount(3);
+    await expect(page.locator('.integration-chips li')).toHaveCount(18);
+    await expect(page.locator('.flow-tabs .flow-strip')).toHaveCount(3);
     // User: "Carduri de pret + tabel comparativ" -> grupurile AI devin etichete pe card.
     await expect(page.locator('.pkg-card')).toHaveCount(3);
     await expect(page.locator('#integration .pkg-model')).toHaveText(prefix ? 'API integrations and automation' : 'Integrări API și automatizări');

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SERVICES } from '@/data';
+import { LANDINGS } from '@/data/landings';
 import { BASE } from '@/lib/seo';
 
 const SITE_LAUNCH = new Date('2026-10-20');
@@ -31,6 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SERVICES.flatMap((s) => bilingualEntry(`/servicii/${s.slug}`, { changeFrequency: 'monthly', priority: 0.85 })),
   ];
 
+  // Landing-urile există doar în RO: fără `alternates`, ca să nu promitem o variantă EN.
+  const roOnlyRoutes: MetadataRoute.Sitemap = LANDINGS.map(l => ({
+    url: `${BASE}/servicii/${l.slug}`, lastModified: new Date('2026-12-02'), changeFrequency: 'monthly', priority: 0.85,
+  }));
+
   const legalRoutes = ['/politica-confidentialitate', '/termeni', '/cookies'].flatMap(path => bilingualEntry(path, { changeFrequency: 'yearly', priority: 0.2 }));
-  return [...bilingualRoutes, ...legalRoutes];
+  return [...bilingualRoutes, ...roOnlyRoutes, ...legalRoutes];
 }

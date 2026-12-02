@@ -5,9 +5,13 @@ import type { ReactNode } from 'react';
 import { SERVICES, getCases, getServiceBySlug } from '@/data';
 import ContactStrip from '@/components/sections/ContactStrip';
 import FaqAccordion from './FaqAccordion';
+import LandingPage from './LandingPage';
+import RelatedServices from '@/components/sections/RelatedServices';
+import { LANDINGS, LANDING_BY_SLUG } from '@/data/landings';
 import AuditCoverage from '@/components/sections/AuditCoverage';
 import { FlowStrip, IntegrationCatalog, StackCatalog, type FlowStep } from '@/components/sections/Integrations';
 import MotionSurface from '@/components/ui/MotionSurface';
+import FlowTabs from '@/components/ui/FlowTabs';
 import GlyphField from '@/components/ui/GlyphField';
 import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check';
 import JsonLd from '@/components/seo/JsonLd';
@@ -113,26 +117,35 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
+  return [...SERVICES, ...LANDINGS].map((s) => ({ slug: s.slug }));
 }
 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
+  const landing = locale === 'ro' ? LANDING_BY_SLUG[slug] : undefined;
+  if (landing) return {
+    title: { absolute: `${landing.seo.title} | ACL Smart Software` },
+    description: landing.seo.description,
+    alternates: localeAlternates(`/servicii/${slug}`, locale, { enAvailable: false }),
+    ...socialMetadata(locale, `${landing.seo.title} — ACL Smart Software`, landing.seo.description, `/servicii/${slug}`),
+  };
   const svc = getServiceBySlug(locale, slug);
   if (!svc) return {};
-  const suffix = locale === 'en' ? ' — Software Solutions | ACL Smart Software' : ' — Soluții Software | ACL Smart Software';
   return {
-    title: { absolute: `${svc.title}${suffix}` },
-    description: svc.short,
+    title: { absolute: `${svc.seo.title} | ACL Smart Software` },
+    description: svc.seo.description,
     alternates: localeAlternates(`/servicii/${slug}`, locale),
-    ...socialMetadata(locale, `${svc.title} — ACL Smart Software`, svc.short, `/servicii/${slug}`),
+    ...socialMetadata(locale, `${svc.seo.title} — ACL Smart Software`, svc.seo.description, `/servicii/${slug}`),
   };
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  // Landing-urile sunt doar RO; /en/servicii/<landing> e redirecționat în next.config.ts.
+  const landing = locale === 'ro' ? LANDING_BY_SLUG[slug] : undefined;
+  if (landing) return <LandingPage landing={landing} />;
   const svc = getServiceBySlug(locale, slug);
   if (!svc) notFound();
   const copy = COPY[locale as keyof typeof COPY] ?? COPY.ro;
@@ -173,17 +186,6 @@ export default async function ServiceDetailPage({ params }: Props) {
           })),
         },
       },
-      // FAQ-ul e conținut real, deja afișat pe pagină de FaqAccordion — îl expunem
-      // și structurat, ca să poată apărea ca rich result în SERP.
-      {
-        '@type': 'FAQPage',
-        '@id': `${url}#faq`,
-        mainEntity: svc.faq.map((item) => ({
-          '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: { '@type': 'Answer', text: item.a },
-        })),
-      },
       breadcrumbJsonLd([
         { name: locale === 'en' ? 'Home' : 'Acasă', path: localePath(locale, '/') },
         { name: locale === 'en' ? 'Solutions' : 'Soluții', path: localePath(locale, '/servicii') },
@@ -193,7 +195,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   };
 
   return (
-    <div className="service-detail-page">
+    <div className="service-detail-page svc-compact">
       <JsonLd data={jsonLd} />
       <header className={`svc-detail-hero${slug === 'consultanta' ? ' audit-hero' : ''}`}>
         <div className="grid-bg" aria-hidden="true" />
@@ -225,7 +227,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   <span className="v">{slug === 'consultanta' ? (locale === 'en' ? 'Agreed scope' : 'Perimetru agreat') : svc.pricing.duration}</span>
                 </div>
               </div>}
-              <Link href="/#contact" className="cta">
+              <Link href="/#contact" className="cta" data-track="service_cta" data-service={slug}>
                 {copy.cta}
               </Link>
               <p className="svc-price-note">{slug === 'ai' ? copy.quoteNote : en ? 'Indicative starting price. Final scope and recurring costs are agreed separately.' : 'Preț de pornire orientativ. Scopul final și costurile recurente se stabilesc separat.'}</p>
@@ -257,7 +259,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   ? <ul className="pkg-includes pkg-compare-list">{compareRows.filter(row => row.values[column]).map(row => <li key={row.label}>{row.label}</li>)}</ul>
                   : <ul className="pkg-includes">{pkg.includes.map((it) => <li key={it}>{it}</li>)}</ul>}
                 {!compareRows && <p className="pkg-price-scope">{pkg.priceNote}</p>}
-                <Link href="/#contact" className="pkg-cta">{offerPrice(pkg.from) ? copy.pkgCta : copy.quoteCta} <span aria-hidden="true">→</span></Link>
+                <Link href="/#contact" className="pkg-cta" data-track="service_cta" data-service={slug}>{offerPrice(pkg.from) ? copy.pkgCta : copy.quoteCta} <span aria-hidden="true">→</span></Link>
               </article>;
             })}
           </div>
@@ -287,9 +289,9 @@ export default async function ServiceDetailPage({ params }: Props) {
       {slug === 'ai' && <section className="svc-section integration-explainer" aria-labelledby="integration-explainer-title"><div className="wrap">
         <div className="svc-section-head"><div className="idx">02</div><h2 id="integration-explainer-title">{en ? 'What we' : 'Cu ce'} <em>{en ? 'connect' : 'ne integrăm'}</em></h2></div>
         <IntegrationCatalog locale={locale} />
-        <MotionSurface className="integration-examples">{flows.map(flow => <div className="integration-example" key={flow.title}>
-          <h3>{flow.title}</h3><FlowStrip steps={flow.steps} />
-        </div>)}</MotionSurface>
+        <MotionSurface className="integration-examples"><FlowTabs titles={flows.map(flow => flow.title)} label={en ? 'Examples' : 'Exemple'}>
+          {flows.map(flow => <FlowStrip key={flow.title} steps={flow.steps} label={flow.title} />)}
+        </FlowTabs></MotionSurface>
       </div></section>}
 
       {slug === 'produse' && <section className="svc-section" aria-labelledby="stack-title"><div className="wrap">
@@ -299,9 +301,9 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       {slug !== 'ai' && <section className="svc-section" aria-labelledby="flows-title"><div className="wrap">
         <div className="svc-section-head"><div className="idx">{slug === 'produse' ? '03' : '02'}</div><h2 id="flows-title">{copy.flows} <em>{copy.flowsEm}</em></h2></div>
-        <MotionSurface className="integration-examples">{flows.map(flow => <div className="integration-example" key={flow.title}>
-          <h3>{flow.title}</h3><FlowStrip steps={flow.steps} />
-        </div>)}</MotionSurface>
+        <MotionSurface className="integration-examples"><FlowTabs titles={flows.map(flow => flow.title)} label={en ? 'Examples' : 'Exemple'}>
+          {flows.map(flow => <FlowStrip key={flow.title} steps={flow.steps} label={flow.title} />)}
+        </FlowTabs></MotionSurface>
       </div></section>}
 
       {slug === 'ai' && <section className="svc-section" aria-labelledby="integration-projects-title"><div className="wrap">
@@ -322,6 +324,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         </div>
       </section>
 
+      <RelatedServices locale={locale} slug={slug} />
       <ContactStrip />
     </div>
   );

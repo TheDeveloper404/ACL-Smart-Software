@@ -32,6 +32,8 @@ export interface Service {
   pricing: { from: string; duration: string; model: string };
   timeline: string;
   faq: { q: string; a: string }[];
+  /** Titlu (fără sufixul de brand) și descriere pentru <title>/meta, scrise pe intenția de căutare. */
+  seo: { title: string; description: string };
 }
 
 export interface Case {
@@ -64,4 +66,30 @@ export interface Theme {
   mode: Mode;
   fontPair: FontPair;
   density: Density;
+}
+
+/**
+ * Pagină de serviciu dedicată unei intenții de căutare (doar RO), pe un slug istoric
+ * `/servicii/<slug>`. Ofertele NU au prețuri proprii: trimit la pachetele existente din
+ * `Service.packages` (`service` + `pkg`), ca prețul să rămână într-un singur loc.
+ */
+export interface Landing {
+  slug: string;
+  /** Aria-hub din SERVICES (link „înapoi” și breadcrumb). */
+  hub: string;
+  /** Nume scurt, folosit în breadcrumbs și în linkurile „Servicii conexe”. */
+  title: string;
+  short: string;
+  seo: { title: string; description: string };
+  eyebrow: string;
+  h1: string;
+  h1Em: string;
+  intro: string;
+  problems: { title: string; text: string }[];
+  scenarios: { title: string; text: string }[];
+  deliverables: string[];
+  offers: { service: string; pkg: string }[];
+  /** Slug-uri din CASES, afișate ca „Din portofoliu”. */
+  cases: string[];
+  faq: { q: string; a: string }[];
 }

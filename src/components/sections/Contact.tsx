@@ -6,6 +6,7 @@ import MotionSurface from '@/components/ui/MotionSurface';
 import { Link } from '@/i18n/navigation';
 import GlyphField from '@/components/ui/GlyphField';
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
+import { track } from '@vercel/analytics';
 
 type FormData = {
   name: string;
@@ -26,7 +27,7 @@ const COPY = {
     email: 'Email', phone: 'Telefon',
     name: 'Nume', namePh: 'Andrei Popescu', emailPh: 'andrei@firma.ro',
     company: 'Companie', companyPh: 'Numele firmei (opțional)',
-    budget: 'Buget estimat', budgets: ['1.200–2.500 €', '2.500–5.000 €', '5.000–10.000 €', '10.000+ €', 'Discutăm'],
+    budget: 'Buget estimat', budgets: ['Sub 1.200 €', '1.200–2.500 €', '2.500–5.000 €', '5.000–10.000 €', '10.000+ €', 'Discutăm'],
     message: 'Despre proiect', messagePh: 'Ce vrei să construiești? Care e problema reală?',
     hint: '↵ Răspuns în 24h', submit: 'Trimite mesaj',
     privacy: <>Folosim datele din formular pentru a-ți răspunde și, dacă ceri, pentru a pregăti o ofertă. Detalii în <Link href="/politica-confidentialitate">Politica de confidențialitate</Link>.</>,
@@ -40,7 +41,7 @@ const COPY = {
     email: 'Email', phone: 'Phone',
     name: 'Name', namePh: 'John Smith', emailPh: 'john@company.com',
     company: 'Company', companyPh: 'Company name (optional)',
-    budget: 'Estimated budget', budgets: ['€1,200–2,500', '€2,500–5,000', '€5,000–10,000', '€10,000+', 'Let’s discuss'],
+    budget: 'Estimated budget', budgets: ['Under €1,200', '€1,200–2,500', '€2,500–5,000', '€5,000–10,000', '€10,000+', 'Let’s discuss'],
     message: 'About the project', messagePh: 'What do you want to build? What’s the real problem?',
     hint: '↵ Response within 24h', submit: 'Send message',
     privacy: <>We use the form data to reply to you and, if you ask, to prepare an offer. Details in our <Link href="/politica-confidentialitate">Privacy Policy</Link>.</>,
@@ -75,6 +76,8 @@ export default function Contact() {
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error('contact-failed');
       setSent(true);
+      // Fără date din formular: doar faptul că trimiterea a reușit. `track` e no-op fără consimțământ.
+      track('contact_success', { locale });
     } catch {
       setError(locale === 'en' ? 'Your message could not be sent. Please try again or contact us by email.' : 'Mesajul nu a putut fi trimis. Încearcă din nou sau contactează-ne pe email.');
     } finally { setSending(false); }

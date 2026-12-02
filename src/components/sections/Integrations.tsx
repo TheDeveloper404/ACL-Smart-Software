@@ -116,23 +116,22 @@ export function IntegrationMarquee({ locale }: { locale: string }) {
   </MotionSurface>;
 }
 
-export function BrandCatalog({ groups, note }: { groups: { title: string; tools: string[] }[]; note?: string }) {
-  return <div className="integration-catalog">
-    {groups.map(group => <div className="integration-group" key={group.title}>
-      <h3>{group.title}</h3>
-      <ul>{group.tools.map(tool => <li key={tool}><BrandIcon name={tool} size={18} />{tool}</li>)}</ul>
-    </div>)}
+/** Toate aplicațiile într-un singur rând de etichete (se rupe pe rânduri doar când nu încap). */
+export function BrandCatalog({ groups, note, label }: { groups: { title: string; tools: string[] }[]; note?: string; label: string }) {
+  const tools = [...new Set(groups.flatMap(group => group.tools))];
+  return <div className="integration-chips">
+    <ul aria-label={label}>{tools.map(tool => <li key={tool}><BrandIcon name={tool} size={18} />{tool}</li>)}</ul>
     {note && <p className="integration-catalog-note">{note}</p>}
   </div>;
 }
 
 export function IntegrationCatalog({ locale }: { locale: string }) {
   const en = locale === 'en';
-  return <BrandCatalog groups={en ? CATALOG.en : CATALOG.ro} note={en ? 'Using another application? If it has an API or a connector, we check it and connect it.' : 'Folosești altă aplicație? Dacă are API sau un conector, o verificăm și o conectăm.'} />;
+  return <BrandCatalog groups={en ? CATALOG.en : CATALOG.ro} label={en ? 'Applications we connect' : 'Aplicații pe care le conectăm'} note={en ? 'Using another application? If it has an API or a connector, we check it and connect it.' : 'Folosești altă aplicație? Dacă are API sau un conector, o verificăm și o conectăm.'} />;
 }
 
 export function StackCatalog({ locale }: { locale: string }) {
-  return <BrandCatalog groups={locale === 'en' ? STACK.en : STACK.ro} />;
+  return <BrandCatalog groups={locale === 'en' ? STACK.en : STACK.ro} label={locale === 'en' ? 'Technologies we use' : 'Tehnologii folosite'} />;
 }
 
 export function FlowStrip({ steps, label }: { steps: FlowStep[]; label?: string }) {

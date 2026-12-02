@@ -19,26 +19,21 @@ function buildJsonLd(locale: string) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
+      // O singură entitate: firma ca ProfessionalService (subtip de Organization/LocalBusiness),
+      // același @id pe care îl referă celelalte pagini prin ORGANIZATION_NODE.
       {
-        '@type': 'Organization',
+        '@type': 'ProfessionalService',
         '@id': `${BASE}/#organization`,
         name: 'ACL Smart Software SRL',
         url: BASE,
         logo: `${BASE}/icon.svg`,
+        image: `${BASE}/icon.svg`,
         email: 'office@acl-smartsoftware.ro',
         telephone: '+40758154490',
         description: isEn
           ? 'Software company based in Romania. We build custom software, web apps, AI features, automation and security audits.'
           : 'Firmă de software din Petroșani. Construim software la comandă, aplicații web, AI, automatizări și audituri de securitate.',
-        sameAs: [],
-      },
-      {
-        '@type': 'LocalBusiness',
-        '@id': `${BASE}/#localbusiness`,
-        name: 'ACL Smart Software SRL',
-        url: BASE,
-        telephone: '+40758154490',
-        email: 'office@acl-smartsoftware.ro',
+        sameAs: ['https://www.linkedin.com/company/acl-smartsoftware/'],
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Str. Horea 2/31',
@@ -47,6 +42,7 @@ function buildJsonLd(locale: string) {
           addressCountry: 'RO',
         },
         geo: { '@type': 'GeoCoordinates', latitude: 45.4103, longitude: 23.3700 },
+        areaServed: { '@type': 'Country', name: isEn ? 'Romania' : 'România' },
         priceRange: '€€',
         openingHours: 'Mo-Fr 09:00-18:00',
         currenciesAccepted: 'RON, EUR',

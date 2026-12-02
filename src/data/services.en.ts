@@ -83,7 +83,11 @@ export const SERVICES_EN: Service[] = [
         "q": "What costs remain after implementation?",
         "a": "The assistant platform, AI usage, WhatsApp, hosting or other services may have recurring costs. We identify these in the quote. Any subsequent support is agreed separately."
       }
-    ]
+    ],
+    "seo": {
+      "title": "AI assistants and API integrations for businesses",
+      "description": "AI assistants for enquiries, appointments and online stores, connected to the apps you already use: payments, invoicing, calendar, CRM."
+    }
   },
   {
     "slug": "produse",
@@ -181,7 +185,11 @@ export const SERVICES_EN: Service[] = [
         "q": "How does an MVP differ from a SaaS product?",
         "a": "An MVP is a first version for testing an idea and its main workflow. A SaaS product also includes subscription-related features such as account and payment management. We agree on the features for each project."
       }
-    ]
+    ],
+    "seo": {
+      "title": "Company websites, web portals and SaaS development",
+      "description": "Company website from €1,200, web app or portal from €3,500, SaaS product from €4,500. Demos about every two weeks, and the code is yours."
+    }
   },
   {
     "slug": "consultanta",
@@ -261,6 +269,10 @@ export const SERVICES_EN: Service[] = [
         "q": "What does maintenance include?",
         "a": "Activities, allocated time and availability are defined in the project quote and contract based on the application."
       }
-    ]
+    ],
+    "seo": {
+      "title": "Web security audit, maintenance and IT consulting",
+      "description": "Web and API security audit based on OWASP from €1,500, monthly maintenance from €500 and consulting for new projects or existing applications."
+    }
   }
 ];

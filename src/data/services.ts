@@ -59,32 +59,36 @@ export const SERVICES: Service[] = [
     ],
     "pricing": {
       "from": "Cere ofertă",
-      "duration": "Dupa verificarea aplicatiilor si a fluxului",
+      "duration": "După verificarea aplicațiilor și a fluxului",
       "model": "Implementare cu scop stabilit"
     },
-    "timeline": "Stabilita dupa definirea fluxului",
+    "timeline": "Stabilită după definirea fluxului",
     "faq": [
       {
-        "q": "Ce primesc in plus fata de un abonament AI sau un MCP?",
-        "a": "Instrumentele pot acoperi deja o parte sau tot fluxul. Verificam intai aceasta varianta. Serviciul nostru acopera alegerea si configurarea solutiei, conectarea la aplicatiile tale, adaptarile necesare si testarea fluxului complet. Daca instrumentul existent iti rezolva cerinta fara implementare, iti spunem."
+        "q": "Ce primesc în plus față de un abonament AI sau un MCP?",
+        "a": "Instrumentele pot acoperi deja o parte sau tot fluxul. Verificăm întâi această variantă. Serviciul nostru acoperă alegerea și configurarea soluției, conectarea la aplicațiile tale, adaptările necesare și testarea fluxului complet. Dacă instrumentul existent îți rezolvă cerința fără implementare, îți spunem."
       },
       {
-        "q": "Aveti nevoie de AI pentru orice integrare?",
-        "a": "Nu. Transferul datelor si pasii cu reguli stabilite pot functiona prin API si automatizari. Folosim AI pentru interpretarea solicitarilor si conversatiile cu clientii, unde este util."
+        "q": "Aveți nevoie de AI pentru orice integrare?",
+        "a": "Nu. Transferul datelor și pașii cu reguli stabilite pot funcționa prin API și automatizări. Folosim AI pentru interpretarea solicitărilor și conversațiile cu clienții, unde este util."
       },
       {
-        "q": "Construiti totul de la zero?",
-        "a": "Folosim platforme si conectori existenti cand acopera cerinta. Dezvoltarea personalizata este pentru legaturile sau comportamentul care lipsesc, dupa verificarea alternativelor."
+        "q": "Construiți totul de la zero?",
+        "a": "Folosim platforme și conectori existenți când acoperă cerința. Dezvoltarea personalizată este pentru legăturile sau comportamentul care lipsesc, după verificarea alternativelor."
       },
       {
-        "q": "Puteti conecta orice aplicatie?",
-        "a": "Depinde de accesul oferit de fiecare aplicatie si de actiunile disponibile. Verificam API-urile, conectorii si permisiunile inainte sa confirmam ce putem livra."
+        "q": "Puteți conecta orice aplicație?",
+        "a": "Depinde de accesul oferit de fiecare aplicație și de acțiunile disponibile. Verificăm API-urile, conectorii și permisiunile înainte să confirmăm ce putem livra."
       },
       {
-        "q": "Ce costuri raman dupa implementare?",
-        "a": "Platforma asistentului, consumul AI, WhatsApp, gazduirea sau alte servicii pot avea costuri recurente. Le identificam in oferta. Eventualul suport ulterior se stabileste separat."
+        "q": "Ce costuri rămân după implementare?",
+        "a": "Platforma asistentului, consumul AI, WhatsApp, găzduirea sau alte servicii pot avea costuri recurente. Le identificăm în ofertă. Eventualul suport ulterior se stabilește separat."
       }
-    ]
+    ],
+    "seo": {
+      "title": "Asistenți AI și integrări API pentru firme",
+      "description": "Asistenți AI pentru cereri, programări și magazine online, conectați la aplicațiile pe care le folosești deja: plăți, facturare, calendar, CRM."
+    }
   },
   {
     "slug": "produse",
@@ -182,7 +186,11 @@ export const SERVICES: Service[] = [
         "q": "Cum diferă un MVP de un produs SaaS?",
         "a": "MVP-ul este prima versiune cu care testezi o idee și fluxul principal. Un SaaS include și elementele necesare unui produs oferit prin abonament, precum gestionarea conturilor și a plăților. Stabilim funcțiile pentru fiecare proiect."
       }
-    ]
+    ],
+    "seo": {
+      "title": "Realizare site de prezentare, portal și aplicație SaaS",
+      "description": "Site de prezentare de la €1.200, aplicație web sau portal de la €3.500, produs SaaS de la €4.500. Demo la aproximativ două săptămâni, codul îți rămâne."
+    }
   },
   {
     "slug": "consultanta",
@@ -262,6 +270,10 @@ export const SERVICES: Service[] = [
         "q": "Ce include mentenanța?",
         "a": "Activitățile, timpul alocat și disponibilitatea sunt definite în oferta și contractul proiectului, în funcție de aplicație."
       }
-    ]
+    ],
+    "seo": {
+      "title": "Audit de securitate web, mentenanță și consultanță IT",
+      "description": "Audit de securitate web și API după OWASP de la €1.500, mentenanță lunară de la €500 și consultanță pentru proiecte noi sau aplicații existente."
+    }
   }
 ];

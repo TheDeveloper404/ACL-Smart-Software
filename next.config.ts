@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
         destination: 'https://acl-smartsoftware.ro/:path*',
         permanent: true,
       },
+      // RO e neprefixat (`localePrefix: 'as-needed'`); next-intl redirecționa `/ro/*` cu 307
+      // (temporar). Redirect permanent, ca Google să consolideze semnalele pe URL-ul fără prefix.
+      { source: '/ro', destination: '/', permanent: true },
+      { source: '/ro/:path*', destination: '/:path*', permanent: true },
       // Pagini scoase din site, dar rămase în indexul Google (raportate ca 404).
       // Le trimitem spre cel mai apropiat conținut relevant ca să nu pierdem semnalele.
       {
@@ -58,18 +62,24 @@ const nextConfig: NextConfig = {
       // Vechile slug-uri rămân în indexul Google; le pliem 301 spre aria corespunzătoare
       // (RO neprefixat + varianta /en).
       ...[
-        { from: 'software-custom', to: 'produse' },
-        { from: 'aplicatii-web', to: 'produse' },
         { from: 'aplicatii-mobile', to: 'produse' },
         { from: 'ai-ml', to: 'ai' },
         { from: 'cloud-devops', to: 'ai' },
-        { from: 'integrari-api', to: 'ai' },
         { from: 'consultanta-it', to: 'consultanta' },
-        { from: 'mentenanta-suport', to: 'consultanta' },
       ].flatMap(({ from, to }) => [
         { source: `/servicii/${from}`, destination: `/servicii/${to}`, permanent: true },
         { source: `/en/servicii/${from}`, destination: `/en/servicii/${to}`, permanent: true },
       ]),
+      // Slug-uri istorice redevenite pagini RO dedicate (src/data/landings.ts). `aplicatii-web`
+      // are aceeași intenție ca `software-custom`. Landing-urile sunt doar RO: variantele /en
+      // rămân pliate pe aria EN corespunzătoare.
+      { source: '/servicii/aplicatii-web', destination: '/servicii/software-custom', permanent: true },
+      ...[
+        { from: 'software-custom', to: 'produse' },
+        { from: 'aplicatii-web', to: 'produse' },
+        { from: 'integrari-api', to: 'ai' },
+        { from: 'mentenanta-suport', to: 'consultanta' },
+      ].map(({ from, to }) => ({ source: `/en/servicii/${from}`, destination: `/en/servicii/${to}`, permanent: true })),
     ];
   },
 };
