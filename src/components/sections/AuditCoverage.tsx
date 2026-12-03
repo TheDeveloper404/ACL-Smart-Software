@@ -39,9 +39,10 @@ export default function AuditCoverage({ locale }: { locale: string }) {
   const t = locale === 'en' ? COPY.en : COPY.ro;
   const [active, setActive] = useState(0);
   const item = t.items[active];
-  return <section className="section audit-coverage" aria-label={t.heading}><div className="wrap">
+  return <section className="section audit-coverage" aria-labelledby="audit-coverage-title"><div className="wrap">
+    <h2 className="audit-title" id="audit-coverage-title">{t.heading}</h2>
     <div className="audit-panel"><div className="audit-controls" role="group" aria-label={t.heading}>{t.items.map((entry, i) => { const Icon = ICONS[i]; return <button type="button" key={entry.title} aria-pressed={active === i} aria-controls="audit-domain" className={active === i ? 'is-active' : ''} onClick={() => setActive(i)}><Icon size={24} aria-hidden="true" /><span>{entry.title}</span></button>; })}</div>
-      <div className="audit-domain" id="audit-domain" aria-live="polite"><h2>{item.title}</h2><p>{item.description}</p><ul>{item.checks.map(check => <li key={check}>{check}</li>)}</ul></div><div className="audit-art"><Image src="/audit-security.png" alt="" fill sizes="(max-width: 880px) 1px, (max-width: 1100px) 220px, 400px" /></div></div>
+      <div className="audit-domain" id="audit-domain" aria-live="polite"><h3>{item.title}</h3><p>{item.description}</p><ul>{item.checks.map(check => <li key={check}>{check}</li>)}</ul></div><div className="audit-art"><Image src="/audit-security.png" alt="" fill sizes="(max-width: 880px) 1px, (max-width: 1100px) 220px, 400px" /></div></div>
     <p className="audit-scope-note">{t.note}</p><h3 className="audit-process-title">{t.process}</h3><ol className="audit-steps">{t.steps.map((step, i) => <li key={step}><span className="eyebrow">0{i + 1}</span><h4>{step}</h4><p>{t.descriptions[i]}</p></li>)}</ol>
   </div></section>;
 }

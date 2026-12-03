@@ -32,7 +32,8 @@ export default function ServicesExplorer({ services, locale }: { services: Servi
         <Link href={'/servicii/' + service.slug} className="text-link service-detail-link">{en ? 'Explore this service' : 'Vezi detaliile'} <ArrowRightIcon size={20} aria-hidden="true" /></Link>
       </div>
       {flows[service.slug] && <FlowStrip steps={flows[service.slug]} label={en ? 'Example' : 'Exemplu'} />}
-      <ul className="solution-packages">{service.packages.map(pkg => <li key={pkg.id}><Link href={'/servicii/' + service.slug + '#' + pkg.id}>
+      {/* Pachetele cu preț duc la cardul lor (evidențiat); cele „Cere ofertă” direct la formular. */}
+      <ul className="solution-packages">{service.packages.map(pkg => <li key={pkg.id}><Link href={offerPrice(pkg.from) ? '/servicii/' + service.slug + '#' + pkg.id : '/#contact'}>
         <span className="solution-package-name">{pkg.name}</span>
         <span className="solution-package-price">{offerPrice(pkg.from) ? <>{en ? 'from ' : 'de la '}<strong>{pkg.from}</strong></> : <><strong>{pkg.from}</strong><small>{en ? 'based on complexity' : 'în funcție de complexitate'}</small></>}</span>
         <ArrowRightIcon size={20} aria-hidden="true" />

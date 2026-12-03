@@ -357,8 +357,8 @@ body[data-reduce-motion="true"] .logo-marquee-track li[aria-hidden="true"] { dis
 .service-detail-page .pkg-grid[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .service-detail-page .pkg-card { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 20px; transition: box-shadow .3s; }
 .service-detail-page .pkg-card::before { content: ''; position: absolute; inset: -1px; z-index: -1; padding: 1px; border-radius: inherit; background: conic-gradient(from var(--pkg-angle), transparent 0 65%, var(--accent) 85%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; }
-.service-detail-page .pkg-card:hover::before, .service-detail-page .pkg-card:focus-within::before { opacity: 1; animation: pkg-orbit 3s linear infinite; }
-.service-detail-page .pkg-card:hover, .service-detail-page .pkg-card:focus-within { box-shadow: 0 24px 48px -24px #000, 0 0 36px -14px var(--accent); }
+.service-detail-page .pkg-card:hover::before, .service-detail-page .pkg-card:focus-within::before, .service-detail-page .pkg-card.is-targeted::before { opacity: 1; animation: pkg-orbit 3s linear infinite; }
+.service-detail-page .pkg-card:hover, .service-detail-page .pkg-card:focus-within, .service-detail-page .pkg-card.is-targeted { box-shadow: 0 24px 48px -24px #000, 0 0 36px -14px var(--accent); }
 @keyframes pkg-orbit { to { --pkg-angle: 360deg; } }
 .service-detail-page .pkg-model { color: var(--fg-faint); font-size: 12px; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
 .service-detail-page .pkg-card h3 { font-size: 21px; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
@@ -570,7 +570,7 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 
 /* Datacore-inspired floating surfaces: original lime, readable controls, real content. */
 .featured-grid { align-items: start; padding-bottom: 12px; }
-.featured-project, .solution-offer, .pkg-card, .contact-form, .story-work {
+.featured-project, .solution-offer, .pkg-card, .contact-form, .story-work, .audit-panel {
  background: radial-gradient(ellipse at top left, rgba(194, 239, 107, .065), transparent 65%), linear-gradient(145deg, #1b1f1b, #111411 80%);
  border: 1px solid rgba(222, 236, 214, .16);
  box-shadow: 0 20px 44px -24px #000e, inset 0 1px 0 #ffffff0c;
@@ -1053,3 +1053,56 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .integration-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #c8f17750; border-radius: 999px; color: var(--fg); font-size: 15px; line-height: 1.3; }
 .integration-chips li .brand-icon { color: var(--accent); }
 .svc-compact .integration-examples { margin-top: 32px; }
+
+/* Proiecte din portofoliu: trei coloane când sunt trei proiecte (/servicii/produse). */
+.integration-projects[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+@media (max-width: 1000px) { .integration-projects[data-count="3"] { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* Întrebări frecvente: două coloane, întrebări în carduri numerotate. */
+.faq-layout { display: grid; grid-template-columns: minmax(240px, 360px) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); align-items: start; }
+.faq-intro { position: sticky; top: 120px; display: grid; gap: 16px; justify-items: start; }
+.faq-intro h2 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+.faq-intro p { color: var(--fg-muted); font-size: 16px; line-height: 1.6; }
+.faq-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 500; transition: background .2s, color .2s; }
+.faq-cta:hover { background: var(--accent); color: var(--bg); }
+.faq-layout .faq-list { gap: 10px; border-top: 0; }
+.faq-layout .faq-item { padding: 0; border: 1px solid var(--hairline); border-radius: 14px; background: var(--bg-soft); transition: border-color .2s, background .2s; }
+.faq-layout .faq-item:hover { border-color: var(--hairline-strong); }
+.faq-layout .faq-item[data-open="true"] { border-color: var(--accent); background: var(--bg-card); }
+.faq-layout .faq-q button { display: flex; width: 100%; align-items: center; gap: 16px; min-height: 64px; padding: 14px 20px; font-size: 17px; line-height: 1.4; text-align: left; cursor: pointer; }
+.faq-num { flex: none; color: var(--fg-faint); font-size: 12px; letter-spacing: .1em; }
+.faq-item[data-open="true"] .faq-num { color: var(--accent); }
+.faq-layout .faq-q .toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin-left: auto; border: 1px solid var(--hairline-strong); border-radius: 50%; }
+.faq-layout .faq-a { margin: 0; padding: 0 20px 20px 52px; font-size: 16px; line-height: 1.7; }
+@media (max-width: 880px) { .faq-layout { grid-template-columns: minmax(0, 1fr); } .faq-intro { position: static; } }
+@media (max-width: 480px) { .faq-layout .faq-a { padding-left: 20px; } }
+
+/* Audit: domenii în stânga, verificări 2x2 în centru, imagine în dreapta; procesul pe un rând. */
+.audit-title { margin-bottom: 28px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+.audit-panel { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr) minmax(200px, 340px); gap: clamp(20px, 3vw, 40px); padding: clamp(20px, 2.5vw, 32px); border-radius: 20px; }
+.audit-controls { display: grid; gap: 8px; align-content: start; }
+.audit-controls button { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border: 1px solid var(--hairline); border-radius: 12px; background: transparent; color: var(--fg-muted); font-size: 15px; text-align: left; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.audit-controls button:hover { border-color: var(--hairline-strong); color: var(--fg); }
+.audit-controls button.is-active { border-color: var(--accent); background: rgba(194, 239, 107, .06); color: var(--fg); }
+.audit-controls button.is-active svg { color: var(--accent); }
+.audit-domain h3 { margin-bottom: 12px; font-size: clamp(22px, 2vw, 28px); font-weight: 500; line-height: 1.2; }
+.audit-domain > p { max-width: 62ch; margin-bottom: 20px; color: var(--fg-muted); font-size: 16px; line-height: 1.7; }
+.audit-domain ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.audit-domain li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--hairline); border-radius: 10px; font-size: 15px; line-height: 1.4; }
+.audit-domain li::before { content: '✓'; flex: none; color: var(--accent); font-weight: 600; }
+.audit-art { position: relative; min-height: 260px; overflow: hidden; border-radius: 14px; background: var(--bg-soft); }
+.audit-art img { object-fit: contain; }
+.audit-scope-note { margin: 20px 0 48px; padding: 14px 18px; border: 1px solid var(--hairline); border-radius: 12px; color: var(--fg-faint); font-size: 14px; line-height: 1.6; }
+.audit-process-title { margin-bottom: 24px; font-size: clamp(22px, 2vw, 28px); font-weight: 500; }
+.audit-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.audit-steps li { display: grid; gap: 6px; align-content: start; padding-top: 18px; border-top: 2px solid var(--accent); }
+.audit-steps .eyebrow { color: var(--accent); }
+.audit-steps .eyebrow::before { display: none; }
+.audit-steps h4 { font-size: 18px; font-weight: 500; }
+.audit-steps p { color: var(--fg-muted); font-size: 15px; line-height: 1.6; }
+@media (max-width: 880px) {
+  .audit-panel { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .audit-art { display: none; }
+  .audit-controls, .audit-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) { .audit-domain ul, .audit-steps { grid-template-columns: minmax(0, 1fr); } }

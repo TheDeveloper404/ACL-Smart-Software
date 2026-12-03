@@ -24,6 +24,7 @@ export default function FaqAccordion({ items }: Props) {
         >
           <dt className="faq-q">
             <button type="button" aria-expanded={open === i} aria-controls={`faq-answer-${i}`} onClick={() => setOpen(open === i ? null : i)}>
+            <span className="faq-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             {item.q}
             <span className="toggle" aria-hidden="true">+</span>
             </button>

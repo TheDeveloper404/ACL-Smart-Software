@@ -7,7 +7,7 @@ import RelatedServices from '@/components/sections/RelatedServices';
 import GlyphField from '@/components/ui/GlyphField';
 import JsonLd from '@/components/seo/JsonLd';
 import { BASE, ORG_ID, ORGANIZATION_NODE, breadcrumbJsonLd } from '@/lib/seo';
-import FaqAccordion from './FaqAccordion';
+import FaqSection from './FaqSection';
 
 /**
  * Pagină RO dedicată unei intenții de căutare. Aceleași clase ca pagina de arie
@@ -107,10 +107,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
         </div>}
       </div></section>}
 
-      <section className="svc-section" aria-labelledby="faq-title"><div className="wrap">
-        <div className="svc-section-head"><h2 id="faq-title">Întrebări <em>frecvente</em></h2></div>
-        <FaqAccordion items={landing.faq} />
-      </div></section>
+      <FaqSection items={landing.faq} locale="ro" />
 
       <RelatedServices locale="ro" slug={landing.slug} />
       <ContactStrip />
