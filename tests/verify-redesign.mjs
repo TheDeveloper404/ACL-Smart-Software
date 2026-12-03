@@ -220,7 +220,8 @@ async function page(route) {
   const sitemap = await fetch(base + '/sitemap.xml');
   assert.equal(sitemap.status, 200);
   const xml = await sitemap.text();
-  for (const route of ['/cookies', '/termeni', '/politica-confidentialitate']) assert.ok(xml.includes('https://acl-smartsoftware.ro/en' + route));
+  // Paginile legale au noindex (2026-12-03), deci lipsesc din sitemap.
+  for (const route of ['/cookies', '/termeni', '/politica-confidentialitate']) assert.ok(!xml.includes('https://acl-smartsoftware.ro/en' + route + '<'));
   assert.ok(xml.includes('https://acl-smartsoftware.ro/portofoliu'));
   assert.ok(xml.includes('https://acl-smartsoftware.ro/en/portofoliu'));
   assert.ok(!xml.includes('/servicii/infrastructura'));

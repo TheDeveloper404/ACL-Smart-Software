@@ -305,6 +305,20 @@ test('Package links: integration goes to ACL Connect, priced to its card, quotes
   assert.equal(packageHref('produse', { id: 'app-web', from: '€3.500' }), '/servicii/produse#app-web');
 });
 
+test('Legal pages are noindex and left out of the sitemap; home snippet fits Google limits', () => {
+  for (const page of ['cookies', 'termeni', 'politica-confidentialitate']) {
+    assert.ok(read(`src/app/[locale]/${page}/page.tsx`).includes('robots: LEGAL_ROBOTS'), page);
+  }
+  assert.match(read('src/lib/seo.ts'), /LEGAL_ROBOTS[^=]*= \{ index: false, follow: true \}/);
+  const sitemap = read('src/app/sitemap.ts');
+  for (const path of ['/cookies', '/termeni', '/politica-confidentialitate']) assert.ok(!sitemap.includes(`'${path}'`), path);
+  const home = read('src/app/[locale]/page.tsx');
+  for (const [, field, value] of home.matchAll(/(title|description): '([^']+)',\n/g)) {
+    assert.ok(value.length <= (field === 'title' ? 60 : 160), `${field}: ${value.length}`);
+  }
+  assert.ok(home.includes('https://maps.google.com/?cid=8923279300927910444'));
+});
+
 test('Footer links to every RO landing page', () => {
   const footer = read('src/components/layout/Footer.tsx');
   for (const landing of LANDINGS) assert.ok(footer.includes(`'/servicii/${landing.slug}'`), landing.slug);

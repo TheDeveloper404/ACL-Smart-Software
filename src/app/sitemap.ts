@@ -42,6 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${BASE}/servicii/${l.slug}`, lastModified: SOLUTIONS_UPDATE, changeFrequency: 'monthly', priority: 0.85,
   }));
 
-  const legalRoutes = ['/politica-confidentialitate', '/termeni', '/cookies'].flatMap(path => bilingualEntry(path, { changeFrequency: 'yearly', priority: 0.2 }));
-  return [...bilingualRoutes, ...roOnlyRoutes, ...legalRoutes];
+  // Paginile legale au `noindex` (LEGAL_ROBOTS), deci nu intră în sitemap.
+  return [...bilingualRoutes, ...roOnlyRoutes];
 }

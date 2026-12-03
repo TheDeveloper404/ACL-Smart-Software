@@ -20,6 +20,9 @@ export const ORGANIZATION_NODE = {
   logo: `${BASE}/icon.svg`,
 } as const;
 
+/** Paginile legale rămân accesibile, dar nu apar în Google (lasă locul paginilor de servicii). */
+export const LEGAL_ROBOTS: Metadata['robots'] = { index: false, follow: true };
+
 export interface Crumb {
   name: string;
   path: string;

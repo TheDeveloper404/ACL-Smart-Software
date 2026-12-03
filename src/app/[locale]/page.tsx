@@ -8,11 +8,29 @@ import Contact from '@/components/sections/Contact';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import JsonLd from '@/components/seo/JsonLd';
 import type { Metadata } from 'next';
-import { BASE, localeAlternates } from '@/lib/seo';
+import { BASE, localeAlternates, socialMetadata } from '@/lib/seo';
+
+// Snippet-ul din Google pentru Acasă: ce facem și unde, cu ACL Connect (≤60 / ≤160 caractere).
+const HOME_META = {
+  ro: {
+    title: 'ACL Smart Software: aplicații web și automatizări, Petroșani',
+    description: 'Firmă de software din Petroșani: conectăm aplicațiile firmei tale cu ACL Connect, construim site-uri, portaluri și SaaS și facem audit de securitate.',
+  },
+  en: {
+    title: 'ACL Smart Software: web apps and process automation',
+    description: 'Software company in Romania: we connect your business applications with ACL Connect, build websites, portals and SaaS, and run security audits.',
+  },
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { alternates: localeAlternates('', locale) };
+  const meta = locale === 'en' ? HOME_META.en : HOME_META.ro;
+  return {
+    title: { absolute: meta.title },
+    description: meta.description,
+    alternates: localeAlternates('', locale),
+    ...socialMetadata(locale, meta.title, meta.description),
+  };
 }
 
 function buildJsonLd(locale: string) {
@@ -34,7 +52,8 @@ function buildJsonLd(locale: string) {
         description: isEn
           ? 'Software company based in Romania. We build custom software, web apps, AI features, automation and security audits.'
           : 'Firmă de software din Petroșani. Construim software la comandă, aplicații web, AI, automatizări și audituri de securitate.',
-        sameAs: ['https://www.linkedin.com/company/acl-smartsoftware/'],
+        // Profilul Google (Maps CID, din fișa „ACL Smart Software S.R.L.”) — URL stabil, fără parametri de sesiune.
+        sameAs: ['https://www.linkedin.com/company/acl-smartsoftware/', 'https://maps.google.com/?cid=8923279300927910444'],
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Str. Horea 2/31',
