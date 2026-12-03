@@ -244,7 +244,7 @@ test('Cookie and privacy policies match the implemented consent (version, keys, 
   }
 });
 
-const { LANDINGS, RELATED } = loadTs('src/data/landings.ts');
+const { LANDINGS, RECOMMENDED } = loadTs('src/data/landings.ts');
 const read = file => fs.readFileSync(file, 'utf8');
 
 test('RO landing pages reuse existing offers and real portfolio projects, without their own prices', () => {
@@ -268,15 +268,22 @@ test('SEO titles and descriptions are unique across service and landing pages', 
   }
 });
 
-test('Related service links point to pages that exist in that language', () => {
-  const landingSlugs = LANDINGS.map(l => l.slug);
-  for (const [locale, map] of Object.entries(RELATED)) {
-    for (const [from, targets] of Object.entries(map)) {
-      assert.equal(targets.length, 2, from);
-      assert.ok(!targets.includes(from), from);
-      for (const target of targets) assert.ok(getServiceBySlug(locale, target) || (locale === 'ro' && landingSlugs.includes(target)), `${locale}:${from}->${target}`);
+test('Recommended packages exist in that language and point to another service', () => {
+  for (const [locale, map] of Object.entries(RECOMMENDED)) {
+    for (const [from, items] of Object.entries(map)) {
+      assert.equal(items.length, 3, from);
+      for (const { service, pkg, tag, reason } of items) {
+        assert.notEqual(service, from, from);
+        assert.ok(getServiceBySlug(locale, service)?.packages.some(p => p.id === pkg), `${locale}:${from}->${service}#${pkg}`);
+        assert.ok(tag && reason, `${locale}:${from}->${pkg} copy`);
+      }
     }
   }
+});
+
+test('Footer links to every RO landing page', () => {
+  const footer = read('src/components/layout/Footer.tsx');
+  for (const landing of LANDINGS) assert.ok(footer.includes(`'/servicii/${landing.slug}'`), landing.slug);
 });
 
 test('Landing slugs are served in RO, redirected in EN, and other historical redirects stay', () => {

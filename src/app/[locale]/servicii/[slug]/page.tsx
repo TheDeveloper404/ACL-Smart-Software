@@ -2,12 +2,12 @@ import { notFound } from 'next/navigation';
 import { offerPrice } from '@/lib/offer';
 import { Link } from '@/i18n/navigation';
 import type { ReactNode } from 'react';
-import { SERVICES, getCases, getServiceBySlug } from '@/data';
+import { SERVICES, getCases, getServiceBySlug, getSteps } from '@/data';
 import ContactStrip from '@/components/sections/ContactStrip';
 import FaqSection from './FaqSection';
 import PackageHighlight from './PackageHighlight';
 import LandingPage from './LandingPage';
-import RelatedServices from '@/components/sections/RelatedServices';
+import RecommendedPackages from '@/components/sections/RecommendedPackages';
 import { LANDINGS, LANDING_BY_SLUG } from '@/data/landings';
 import AuditCoverage from '@/components/sections/AuditCoverage';
 import { FlowStrip, IntegrationCatalog, StackCatalog, type FlowStep } from '@/components/sections/Integrations';
@@ -290,19 +290,22 @@ export default async function ServiceDetailPage({ params }: Props) {
         <StackCatalog locale={locale} />
       </div></section>}
 
-      {slug === 'produse' && <section className="svc-section" aria-labelledby="delivered-projects-title"><div className="wrap">
-        <div className="svc-section-head"><div className="idx">03</div><h2 id="delivered-projects-title">{en ? 'Delivered' : 'Proiecte'} <em>{en ? 'projects' : 'livrate'}</em></h2></div>
-        <PortfolioProjects locale={locale} slugs={['meridian-transconstruct', 'detalia', 'seminarul-teologic-filadelfia']} />
-      </div></section>}
-
       {slug === 'ai' && <section className="svc-section" aria-labelledby="integration-projects-title"><div className="wrap">
         <div className="svc-section-head"><div className="idx">03</div><h2 id="integration-projects-title">{en ? 'Integrations from' : 'Integrări din'} <em>{en ? 'our portfolio' : 'portofoliul nostru'}</em></h2></div>
         <PortfolioProjects locale={locale} slugs={['flotapro', 'itcustom']} />
       </div></section>}
 
+      {slug === 'produse' && <section className="svc-section" aria-labelledby="work-steps-title"><div className="wrap">
+        <div className="svc-section-head"><div className="idx">03</div><h2 id="work-steps-title">{en ? 'How we' : 'Cum'} <em>{en ? 'work' : 'lucrăm'}</em></h2></div>
+        {/* Aceleași etape ca pe Acasă, condensate: titlu + primul livrabil. */}
+        <ol className="work-steps">{getSteps(locale).map(step => <li key={step.n}>
+          <span className="work-step-n">{step.n}</span><h3>{step.title}</h3><p>{step.deliver[0]}</p>
+        </li>)}</ol>
+      </div></section>}
+
       <FaqSection items={svc.faq} locale={locale} />
 
-      <RelatedServices locale={locale} slug={slug} />
+      <RecommendedPackages locale={locale} slug={slug} />
       <ContactStrip />
     </div>
   );

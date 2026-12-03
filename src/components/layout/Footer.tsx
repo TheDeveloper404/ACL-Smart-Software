@@ -18,6 +18,13 @@ export default function Footer() {
     { href: '/servicii/ai', label: en ? 'API integrations and AI assistants' : 'Integrări API și asistenți AI' },
     { href: '/servicii/produse', label: en ? 'Websites, portals and SaaS' : 'Site-uri, portaluri și SaaS' },
     { href: '/servicii/consultanta', label: en ? 'Consultation, audit and maintenance' : 'Consultanță, audit și mentenanță' },
+    // Landing-urile există doar în RO; aici primesc link intern de pe fiecare pagină.
+    // Scrise direct, ca footerul (componentă client) să nu încarce datele din landings.ts.
+    ...(en ? [] : [
+      { href: '/servicii/software-custom', label: 'Dezvoltare software la comandă' },
+      { href: '/servicii/integrari-api', label: 'Integrări API și automatizări' },
+      { href: '/servicii/mentenanta-suport', label: 'Mentenanță și preluare aplicații web' },
+    ]),
   ];
   return <footer className="footer footer-compact" id="footer"><GlyphField variant="footer" /><div className="wrap">
     <div className="footer-grid">

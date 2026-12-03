@@ -26,7 +26,8 @@ import { CloudIcon } from '@phosphor-icons/react/dist/ssr/Cloud';
 import {
   siN8n, siMake, siZapier, siStripe, siWhatsapp, siGmail, siGooglecalendar, siCalendly, siHubspot,
   siWoocommerce, siShopify, siClaude, siNextdotjs, siReact, siTypescript, siNodedotjs, siPostgresql,
-  siTailwindcss, siDocker, siCloudflare, siGoogle, siOwasp, type SimpleIcon,
+  siTailwindcss, siDocker, siCloudflare, siGoogle, siOwasp, siGooglecloud, siJavascript, siAngular, siNestjs,
+  siExpress, siMysql, siRedis, type SimpleIcon,
 } from 'simple-icons';
 
 // Logo-urile vin din simple-icons; OpenAI și Slack lipsesc de acolo și vin din Phosphor.
@@ -36,15 +37,16 @@ const BRANDS: Record<string, SimpleIcon | Icon> = {
   'Google Calendar': siGooglecalendar, 'Calendly': siCalendly, 'HubSpot': siHubspot, 'WooCommerce': siWoocommerce,
   'Shopify': siShopify, 'OpenAI': OpenAiLogoIcon, 'Claude': siClaude, 'Google': siGoogle, 'OWASP': siOwasp,
   'Next.js': siNextdotjs, 'React': siReact, 'TypeScript': siTypescript, 'Node.js': siNodedotjs, 'PostgreSQL': siPostgresql,
-  'Tailwind CSS': siTailwindcss, 'Docker': siDocker, 'Cloudflare': siCloudflare,
+  'Tailwind CSS': siTailwindcss, 'Docker': siDocker, 'Cloudflare': siCloudflare, 'Google Cloud': siGooglecloud,
+  'JavaScript': siJavascript, 'Angular': siAngular, 'NestJS': siNestjs, 'Express': siExpress, 'MySQL': siMysql, 'Redis': siRedis,
 };
 
-// Pictograme generice: aplicații fără logo într-o librărie (SmartBill, curieri) și pașii din fluxuri.
+// Pictograme generice: aplicații fără logo într-o librărie (SmartBill, curieri, AWS) și pașii din fluxuri.
 const GENERIC: Record<string, Icon> = {
   'SmartBill': ReceiptIcon, 'Oblio': ReceiptIcon, 'Fan Courier': TruckIcon, 'Sameday': TruckIcon,
   'Email': EnvelopeSimpleIcon, 'AI': SparkleIcon, 'Răspuns': ChatCircleTextIcon, 'Reply': ChatCircleTextIcon,
   'Site': BrowserIcon, 'Website': BrowserIcon, 'Formular': EnvelopeSimpleIcon, 'Form': EnvelopeSimpleIcon,
-  'Portal': SquaresFourIcon, 'SaaS': CloudIcon, 'Cont': UserCircleIcon, 'Account': UserCircleIcon,
+  'Portal': SquaresFourIcon, 'SaaS': CloudIcon, 'AWS': CloudIcon, 'Cont': UserCircleIcon, 'Account': UserCircleIcon,
   'Cerere': FileTextIcon, 'Request': FileTextIcon, 'Admin': GaugeIcon, 'Înregistrare': UserPlusIcon, 'Sign-up': UserPlusIcon,
   'Acces': LockOpenIcon, 'Access': LockOpenIcon, 'Audit': ShieldCheckIcon, 'Perimetru': TargetIcon, 'Scope': TargetIcon,
   'Raport': FileTextIcon, 'Report': FileTextIcon, 'Mentenanță': WrenchIcon, 'Maintenance': WrenchIcon,
@@ -80,14 +82,14 @@ const CATALOG = {
 
 const STACK = {
   ro: [
-    { title: 'Interfață', tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
-    { title: 'Server și date', tools: ['Node.js', 'PostgreSQL'] },
-    { title: 'Plăți și infrastructură', tools: ['Stripe', 'Docker', 'Cloudflare'] },
+    { title: 'Interfață', tools: ['Next.js', 'React', 'Angular', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
+    { title: 'Server și date', tools: ['Node.js', 'NestJS', 'Express', 'PostgreSQL', 'MySQL', 'Redis'] },
+    { title: 'Plăți și infrastructură', tools: ['Stripe', 'Docker', 'AWS', 'Google Cloud', 'Cloudflare'] },
   ],
   en: [
-    { title: 'Interface', tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
-    { title: 'Server and data', tools: ['Node.js', 'PostgreSQL'] },
-    { title: 'Payments and infrastructure', tools: ['Stripe', 'Docker', 'Cloudflare'] },
+    { title: 'Interface', tools: ['Next.js', 'React', 'Angular', 'TypeScript', 'JavaScript', 'Tailwind CSS'] },
+    { title: 'Server and data', tools: ['Node.js', 'NestJS', 'Express', 'PostgreSQL', 'MySQL', 'Redis'] },
+    { title: 'Payments and infrastructure', tools: ['Stripe', 'Docker', 'AWS', 'Google Cloud', 'Cloudflare'] },
   ],
 };
 

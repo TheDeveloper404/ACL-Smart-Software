@@ -3,7 +3,7 @@ import type { Service } from '@/types';
 import ServiceIcon from '@/components/ui/ServiceIcon';
 import MotionSurface from '@/components/ui/MotionSurface';
 import { FlowStrip, type FlowStep } from '@/components/sections/Integrations';
-import { offerPrice } from '@/lib/offer';
+import { offerPrice, packageHref } from '@/lib/offer';
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 
 // Un exemplu concret per categorie, în locul descrierilor generale.
@@ -32,8 +32,7 @@ export default function ServicesExplorer({ services, locale }: { services: Servi
         <Link href={'/servicii/' + service.slug} className="text-link service-detail-link">{en ? 'Explore this service' : 'Vezi detaliile'} <ArrowRightIcon size={20} aria-hidden="true" /></Link>
       </div>
       {flows[service.slug] && <FlowStrip steps={flows[service.slug]} label={en ? 'Example' : 'Exemplu'} />}
-      {/* Pachetele cu preț duc la cardul lor (evidențiat); cele „Cere ofertă” direct la formular. */}
-      <ul className="solution-packages">{service.packages.map(pkg => <li key={pkg.id}><Link href={offerPrice(pkg.from) ? '/servicii/' + service.slug + '#' + pkg.id : '/#contact'}>
+      <ul className="solution-packages">{service.packages.map(pkg => <li key={pkg.id}><Link href={packageHref(service.slug, pkg)}>
         <span className="solution-package-name">{pkg.name}</span>
         <span className="solution-package-price">{offerPrice(pkg.from) ? <>{en ? 'from ' : 'de la '}<strong>{pkg.from}</strong></> : <><strong>{pkg.from}</strong><small>{en ? 'based on complexity' : 'în funcție de complexitate'}</small></>}</span>
         <ArrowRightIcon size={20} aria-hidden="true" />

@@ -3,7 +3,7 @@ import { getCases, getServiceBySlug } from '@/data';
 import { offerPrice } from '@/lib/offer';
 import type { Landing, ServicePackage } from '@/types';
 import ContactStrip from '@/components/sections/ContactStrip';
-import RelatedServices from '@/components/sections/RelatedServices';
+import RecommendedPackages from '@/components/sections/RecommendedPackages';
 import GlyphField from '@/components/ui/GlyphField';
 import JsonLd from '@/components/seo/JsonLd';
 import { BASE, ORG_ID, ORGANIZATION_NODE, breadcrumbJsonLd } from '@/lib/seo';
@@ -109,7 +109,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
 
       <FaqSection items={landing.faq} locale="ro" />
 
-      <RelatedServices locale="ro" slug={landing.slug} />
+      <RecommendedPackages locale="ro" slug={landing.slug} />
       <ContactStrip />
     </div>
   );
