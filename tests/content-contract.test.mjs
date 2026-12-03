@@ -245,6 +245,7 @@ test('Cookie and privacy policies match the implemented consent (version, keys, 
 });
 
 const { LANDINGS, RECOMMENDED } = loadTs('src/data/landings.ts');
+const { CONNECT, CONNECT_SLUG } = loadTs('src/data/connect.ts');
 const read = file => fs.readFileSync(file, 'utf8');
 
 test('RO landing pages reuse existing offers and real portfolio projects, without their own prices', () => {
@@ -260,7 +261,7 @@ test('RO landing pages reuse existing offers and real portfolio projects, withou
 });
 
 test('SEO titles and descriptions are unique across service and landing pages', () => {
-  const pages = [...SERVICES, ...SERVICES_EN, ...LANDINGS];
+  const pages = [...SERVICES, ...SERVICES_EN, ...LANDINGS, CONNECT.ro, CONNECT.en];
   for (const field of ['title', 'description']) {
     const values = pages.map(p => p.seo[field]);
     assert.equal(new Set(values).size, values.length, field);
@@ -279,6 +280,29 @@ test('Recommended packages exist in that language and point to another service',
       }
     }
   }
+});
+
+test('ACL Connect keeps the owner decisions and matches between RO and EN', () => {
+  assert.equal(CONNECT_SLUG, 'connect');
+  assert.ok(!SERVICES.some(service => service.slug === CONNECT_SLUG), 'Connect stays outside the 3 categories');
+  for (const key of ['processes', 'includes', 'excludes', 'steps', 'faq']) assert.equal(CONNECT.ro[key].length, CONNECT.en[key].length, key);
+  assert.equal(CONNECT.ro.processes.length, 4);
+  for (const c of [CONNECT.ro, CONNECT.en]) {
+    assert.doesNotMatch(c.price, /€|\d/, 'no amount shown');
+    assert.match(c.term, /^3-4 /);
+    assert.match(c.limit, /\b3\b/);
+    for (const process of c.processes) assert.equal(process.steps.length, 3, process.title);
+  }
+  assert.ok(read('src/app/sitemap.ts').includes('bilingualEntry(`/servicii/${CONNECT_SLUG}`'));
+  assert.ok(read('src/components/layout/Footer.tsx').includes("'/servicii/connect'"));
+});
+
+test('Package links: integration goes to ACL Connect, priced to its card, quotes to the form', () => {
+  const { packageHref } = loadTs('src/lib/offer.ts');
+  const ai = getServiceBySlug('ro', 'ai').packages;
+  assert.equal(packageHref('ai', ai.find(p => p.id === 'integration')), '/servicii/connect');
+  assert.equal(packageHref('ai', ai.find(p => p.id === 'customer-assistant')), '/#contact');
+  assert.equal(packageHref('produse', { id: 'app-web', from: '€3.500' }), '/servicii/produse#app-web');
 });
 
 test('Footer links to every RO landing page', () => {

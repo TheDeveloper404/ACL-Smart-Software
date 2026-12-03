@@ -143,6 +143,11 @@ export interface Recommendation { service: string; pkg: string; tag: string; rea
  */
 export const RECOMMENDED: Record<'ro' | 'en', Record<string, Recommendation[]>> = {
   ro: {
+    connect: [
+      { service: 'ai', pkg: 'customer-assistant', tag: 'Mesaje repetitive', reason: 'Asistentul AI preia cererile și programările clienților.' },
+      { service: 'produse', pkg: 'app-web', tag: 'Cereri de la clienți', reason: 'Un portal în care clienții își fac cont și trimit cereri.' },
+      { service: 'consultanta', pkg: 'maintenance', tag: 'După primul an', reason: 'Procesul și aplicațiile rămân actualizate lunar.' },
+    ],
     ai: [
       { service: 'produse', pkg: 'website', tag: 'Fără site încă', reason: 'Un site de prezentare pe care poți adăuga apoi asistentul AI.' },
       { service: 'produse', pkg: 'app-web', tag: 'Cereri de la clienți', reason: 'Un portal în care clienții își fac cont și trimit cereri.' },
@@ -175,6 +180,11 @@ export const RECOMMENDED: Record<'ro' | 'en', Record<string, Recommendation[]>> 
     ],
   },
   en: {
+    connect: [
+      { service: 'ai', pkg: 'customer-assistant', tag: 'Repetitive messages', reason: 'The AI assistant handles customer requests and appointments.' },
+      { service: 'produse', pkg: 'app-web', tag: 'Customer requests', reason: 'A portal where customers sign up and send requests.' },
+      { service: 'consultanta', pkg: 'maintenance', tag: 'After the first year', reason: 'The process and applications stay updated monthly.' },
+    ],
     ai: [
       { service: 'produse', pkg: 'website', tag: 'No website yet', reason: 'A company website you can later add the AI assistant to.' },
       { service: 'produse', pkg: 'app-web', tag: 'Customer requests', reason: 'A portal where customers sign up and send requests.' },

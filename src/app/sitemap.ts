@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SERVICES } from '@/data';
 import { LANDINGS } from '@/data/landings';
+import { CONNECT_SLUG } from '@/data/connect';
 import { BASE } from '@/lib/seo';
 
 const SITE_LAUNCH = new Date('2026-10-20');
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingualEntry('/despre-noi', { changeFrequency: 'monthly', priority: 0.7 }),
     ...bilingualEntry('/servicii', { changeFrequency: 'monthly', priority: 0.9 }),
     ...bilingualEntry('/portofoliu', { changeFrequency: 'monthly', priority: 0.8 }),
+    ...bilingualEntry(`/servicii/${CONNECT_SLUG}`, { changeFrequency: 'monthly', priority: 0.9 }),
     ...SERVICES.flatMap((s) => bilingualEntry(`/servicii/${s.slug}`, { changeFrequency: 'monthly', priority: 0.85 })),
   ];
 

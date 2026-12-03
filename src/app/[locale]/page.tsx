@@ -2,6 +2,7 @@ import { setRequestLocale } from 'next-intl/server';
 import FeaturedProjects from '@/components/sections/FeaturedProjects';
 import Hero from '@/components/sections/Hero';
 import ServicesPreview from '@/components/sections/ServicesPreview';
+import ConnectFeature from '@/components/sections/ConnectFeature';
 import Process from '@/components/sections/Process';
 import Contact from '@/components/sections/Contact';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
@@ -69,6 +70,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <JsonLd data={buildJsonLd(locale)} />
       <Hero />
       <FeaturedProjects />
+      <RevealOnScroll>
+        <ConnectFeature locale={locale} />
+      </RevealOnScroll>
       <RevealOnScroll>
         <ServicesPreview />
       </RevealOnScroll>

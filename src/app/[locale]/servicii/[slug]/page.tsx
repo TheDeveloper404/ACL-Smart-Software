@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { offerPrice } from '@/lib/offer';
+import { offerPrice, packagePage } from '@/lib/offer';
 import { Link } from '@/i18n/navigation';
 import type { ReactNode } from 'react';
 import { SERVICES, getCases, getServiceBySlug, getSteps } from '@/data';
@@ -7,6 +7,8 @@ import ContactStrip from '@/components/sections/ContactStrip';
 import FaqSection from './FaqSection';
 import PackageHighlight from './PackageHighlight';
 import LandingPage from './LandingPage';
+import ConnectPage from './ConnectPage';
+import { CONNECT, CONNECT_SLUG } from '@/data/connect';
 import RecommendedPackages from '@/components/sections/RecommendedPackages';
 import { LANDINGS, LANDING_BY_SLUG } from '@/data/landings';
 import AuditCoverage from '@/components/sections/AuditCoverage';
@@ -107,12 +109,21 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return [...SERVICES, ...LANDINGS].map((s) => ({ slug: s.slug }));
+  return [...SERVICES, ...LANDINGS, { slug: CONNECT_SLUG }].map((s) => ({ slug: s.slug }));
 }
 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
+  if (slug === CONNECT_SLUG) {
+    const { seo } = locale === 'en' ? CONNECT.en : CONNECT.ro;
+    return {
+      title: { absolute: `${seo.title} | ACL Smart Software` },
+      description: seo.description,
+      alternates: localeAlternates(`/servicii/${slug}`, locale),
+      ...socialMetadata(locale, `${seo.title} — ACL Smart Software`, seo.description, `/servicii/${slug}`),
+    };
+  }
   const landing = locale === 'ro' ? LANDING_BY_SLUG[slug] : undefined;
   if (landing) return {
     title: { absolute: `${landing.seo.title} | ACL Smart Software` },
@@ -133,6 +144,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServiceDetailPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  if (slug === CONNECT_SLUG) return <ConnectPage locale={locale} />;
   // Landing-urile sunt doar RO; /en/servicii/<landing> e redirecționat în next.config.ts.
   const landing = locale === 'ro' ? LANDING_BY_SLUG[slug] : undefined;
   if (landing) return <LandingPage landing={landing} />;
@@ -250,7 +262,9 @@ export default async function ServiceDetailPage({ params }: Props) {
                   ? <ul className="pkg-includes pkg-compare-list">{compareRows.filter(row => row.values[column]).map(row => <li key={row.label}>{row.label}</li>)}</ul>
                   : <ul className="pkg-includes">{pkg.includes.map((it) => <li key={it}>{it}</li>)}</ul>}
                 {!compareRows && <p className="pkg-price-scope">{pkg.priceNote}</p>}
-                <Link href="/#contact" className="pkg-cta" data-track="service_cta" data-service={slug}>{offerPrice(pkg.from) ? copy.pkgCta : copy.quoteCta} <span aria-hidden="true">→</span></Link>
+                {packagePage(slug, pkg.id)
+                  ? <Link href={packagePage(slug, pkg.id)!} className="pkg-cta">{en ? 'Explore ACL Connect' : 'Vezi ACL Connect'} <span aria-hidden="true">→</span></Link>
+                  : <Link href="/#contact" className="pkg-cta" data-track="service_cta" data-service={slug}>{offerPrice(pkg.from) ? copy.pkgCta : copy.quoteCta} <span aria-hidden="true">→</span></Link>}
               </article>;
             })}
           </div>

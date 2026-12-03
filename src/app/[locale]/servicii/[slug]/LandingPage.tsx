@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { getCases, getServiceBySlug } from '@/data';
-import { offerPrice } from '@/lib/offer';
+import { offerPrice, packagePage } from '@/lib/offer';
 import type { Landing, ServicePackage } from '@/types';
 import ContactStrip from '@/components/sections/ContactStrip';
 import RecommendedPackages from '@/components/sections/RecommendedPackages';
@@ -118,12 +118,15 @@ export default function LandingPage({ landing }: { landing: Landing }) {
 /** Un rând per pachet: nume, livrabil, preț și CTA. Detaliile complete rămân pe pagina ariei. */
 function OfferRow({ service, pkg, slug }: { service: string; pkg: ServicePackage; slug: string }) {
   const priced = offerPrice(pkg.from);
+  const page = packagePage(service, pkg.id);
   return <li className="landing-offer">
     <div>
-      <h3><Link href={`/servicii/${service}#${pkg.id}`}>{pkg.name}</Link></h3>
+      <h3><Link href={page ?? `/servicii/${service}#${pkg.id}`}>{pkg.name}</Link></h3>
       <p>{pkg.deliverable}</p>
     </div>
     <div className="landing-offer-price">{priced && <span className="pkg-from">de la</span>} {pkg.from}<small>{priced ? pkg.duration : 'Estimare după discuție'}</small></div>
-    <Link href="/#contact" className="pkg-cta" data-track="service_cta" data-service={slug}>{priced ? 'Cere ofertă' : 'Discutăm detaliile'} <span aria-hidden="true">→</span></Link>
+    {page
+      ? <Link href={page} className="pkg-cta">Vezi ACL Connect <span aria-hidden="true">→</span></Link>
+      : <Link href="/#contact" className="pkg-cta" data-track="service_cta" data-service={slug}>{priced ? 'Cere ofertă' : 'Discutăm detaliile'} <span aria-hidden="true">→</span></Link>}
   </li>;
 }

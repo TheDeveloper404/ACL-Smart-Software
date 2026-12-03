@@ -4,7 +4,14 @@ export function offerPrice(label: string): string | undefined {
   return match ? match[1].replace(/[.,]/g, '') : undefined;
 }
 
+/** Pachete prezentate de un serviciu dedicat: linkurile lor duc acolo (decizie proprietar 2026-12-03). */
+const PACKAGE_PAGES: Record<string, string> = { 'ai#integration': '/servicii/connect' };
+
+export function packagePage(service: string, pkgId: string): string | undefined {
+  return PACKAGE_PAGES[`${service}#${pkgId}`];
+}
+
 /** Pachetele cu preț duc la cardul lor (evidențiat); cele „Cere ofertă” direct la formular. */
 export function packageHref(service: string, pkg: { id: string; from: string }): string {
-  return offerPrice(pkg.from) ? `/servicii/${service}#${pkg.id}` : '/#contact';
+  return packagePage(service, pkg.id) ?? (offerPrice(pkg.from) ? `/servicii/${service}#${pkg.id}` : '/#contact');
 }

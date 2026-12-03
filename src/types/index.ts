@@ -93,3 +93,20 @@ export interface Landing {
   cases: string[];
   faq: { q: string; a: string }[];
 }
+
+/** ACL Connect: serviciul principal (un proces conectat cap-coadă), pagină proprie în afara SERVICES. */
+export interface ConnectContent {
+  title: string;
+  tagline: string;
+  intro: string;
+  /** Afișat în locul prețului; fără sumă (decizie proprietar). */
+  price: string;
+  term: string;
+  limit: string;
+  processes: { title: string; steps: { tool: string; text: string }[] }[];
+  includes: string[];
+  excludes: string[];
+  steps: { title: string; text: string }[];
+  faq: { q: string; a: string }[];
+  seo: { title: string; description: string };
+}
