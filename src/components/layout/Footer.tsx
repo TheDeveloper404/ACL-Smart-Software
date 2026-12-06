@@ -13,6 +13,7 @@ export default function Footer() {
     { href: '/despre-noi', label: en ? 'About us' : 'Despre noi' },
     { href: '/servicii', label: en ? 'Solutions' : 'Soluții' },
     { href: '/portofoliu', label: en ? 'Portfolio' : 'Portofoliu' },
+    { href: '/intrebari-frecvente', label: en ? 'FAQ' : 'Întrebări frecvente' },
   ];
   const solutions = [
     { href: '/servicii/connect', label: 'ACL Connect' },

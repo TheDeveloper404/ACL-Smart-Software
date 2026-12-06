@@ -1081,6 +1081,9 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .faq-intro p { color: var(--fg-muted); font-size: 16px; line-height: 1.6; }
 .faq-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 500; transition: background .2s, color .2s; }
 .faq-cta:hover { background: var(--accent); color: var(--bg); }
+/* Link spre pagina /intrebari-frecvente și grupurile ei (2026-12-06). */
+.faq-all { min-height: 44px; color: var(--fg-muted); font-size: 15px; }
+.faq-page-group .faq-intro .text-link { min-height: 44px; }
 .faq-layout .faq-list { gap: 10px; border-top: 0; }
 .faq-layout .faq-item { padding: 0; border: 1px solid var(--hairline); border-radius: 14px; background: var(--bg-soft); transition: border-color .2s, background .2s; }
 .faq-layout .faq-item:hover { border-color: var(--hairline-strong); }

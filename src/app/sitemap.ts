@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingualEntry('/despre-noi', { changeFrequency: 'monthly', priority: 0.7 }),
     ...bilingualEntry('/servicii', { changeFrequency: 'monthly', priority: 0.9 }, SOLUTIONS_UPDATE),
     ...bilingualEntry('/portofoliu', { changeFrequency: 'monthly', priority: 0.8 }),
+    ...bilingualEntry('/intrebari-frecvente', { changeFrequency: 'monthly', priority: 0.6 }, new Date('2026-12-06')),
     ...bilingualEntry(`/servicii/${CONNECT_SLUG}`, { changeFrequency: 'monthly', priority: 0.9 }, SOLUTIONS_UPDATE),
     ...SERVICES.flatMap((s) => bilingualEntry(`/servicii/${s.slug}`, { changeFrequency: 'monthly', priority: 0.85 }, SOLUTIONS_UPDATE)),
     // Paginile separate ale pachetelor (2026-12-06); `integration` are /servicii/connect.
