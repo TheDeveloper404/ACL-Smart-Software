@@ -3,6 +3,9 @@
 import { Link } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
 import { LinkedinLogoIcon } from '@phosphor-icons/react/dist/ssr/LinkedinLogo';
+import { EnvelopeSimpleIcon } from '@phosphor-icons/react/dist/ssr/EnvelopeSimple';
+import { PhoneIcon } from '@phosphor-icons/react/dist/ssr/Phone';
+import { MapPinIcon } from '@phosphor-icons/react/dist/ssr/MapPin';
 import CookieSettingsButton from './CookieSettingsButton';
 import GlyphField from '@/components/ui/GlyphField';
 
@@ -40,9 +43,9 @@ export default function Footer() {
       <div className="footer-col"><h2>{en ? 'Solutions' : 'Soluții'}</h2><ul>{solutions.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></div>
       <div className="footer-col"><h2>{en ? 'Company' : 'Companie'}</h2><ul>{company.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></div>
       <div className="footer-col footer-contact"><h2>Contact</h2><ul>
-        <li><a href="mailto:office@acl-smartsoftware.ro">office@acl-smartsoftware.ro</a></li>
-        <li><a href="tel:+40758154490">0758 154 490</a></li>
-        <li>Petroșani, Hunedoara</li><li>CUI 51219715</li>
+        <li><a href="mailto:office@acl-smartsoftware.ro"><EnvelopeSimpleIcon size={15} aria-hidden="true" />office@acl-smartsoftware.ro</a></li>
+        <li><a href="tel:+40758154490"><PhoneIcon size={15} aria-hidden="true" />0758 154 490</a></li>
+        <li><span className="footer-contact-item"><MapPinIcon size={15} aria-hidden="true" />Petroșani, Hunedoara</span></li><li>CUI 51219715</li>
       </ul></div>
       <div className="footer-col footer-social"><h2>{en ? 'Follow us' : 'Urmărește-ne'}</h2><ul className="footer-socials">
         <li><a href="https://www.linkedin.com/company/acl-smartsoftware/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinLogoIcon size={22} aria-hidden="true" /></a></li>

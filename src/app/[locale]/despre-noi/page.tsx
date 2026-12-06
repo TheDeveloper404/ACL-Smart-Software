@@ -15,16 +15,18 @@ import { BuildingsIcon } from '@phosphor-icons/react/dist/ssr/Buildings';
 import { GraduationCapIcon } from '@phosphor-icons/react/dist/ssr/GraduationCap';
 import { TruckIcon } from '@phosphor-icons/react/dist/ssr/Truck';
 import { WrenchIcon } from '@phosphor-icons/react/dist/ssr/Wrench';
+import { FirstAidIcon } from '@phosphor-icons/react/dist/ssr/FirstAid';
+import { BankIcon } from '@phosphor-icons/react/dist/ssr/Bank';
 import type { Metadata } from 'next';
 
 const COPY = {
   ro: {
-    title: 'Dezvoltare software, AI și automatizări — Despre ACL Smart Software', description: 'ACL Smart Software, companie de dezvoltare software din Petroșani. Construim site-uri, portaluri și produse SaaS, integrăm AI și automatizăm procese.',
+    title: 'Dezvoltare software, AI și automatizări — Despre ACL Smart Software', description: 'ACL Smart Software, din Petroșani, Valea Jiului: integrăm inteligența artificială în procesele firmelor din județul Hunedoara și din toată România.',
     idx: 'DESPRE NOI', hero: <>Spunem ce construim.<br /><em>Și construim ce spunem.</em></>,
     sub: 'ACL Smart Software construiește aplicații, integrează AI și automatizează procese pentru firme. Discuți direct cu cine scrie codul, de la prima idee până după lansare.',
     storyLabel: 'Cine suntem', storyTitle: <>Lucrăm aproape<br />de <em>problema ta.</em></>,
     story: ["ACL Smart Software ajută companiile să își eficientizeze operațiunile prin aplicații web, portaluri, produse SaaS și automatizări bazate pe AI.","Dezvoltăm software adaptat fluxurilor tale reale și integrăm inteligența artificială acolo unde aduce valoare concretă: mai puțină muncă manuală, procese mai rapide și productivitate mai bună.","Punem accent pe transparență la fiecare pas: pornim de la problema reală, stabilim clar funcționalitățile și bugetul, îți arătăm progresul pe parcurs și, la final, îți predăm integral codul, accesurile și ghidul de administrare."],
-    workTitle: 'Cu cine lucrăm', workIntro: 'Lucrăm cu persoane fizice și juridice. Proiectele noastre includ companii, organizații și instituții din aceste domenii:', industries: ['Construcții', 'Educație', 'Transport', 'Servicii IT'],
+    workTitle: 'Cu cine lucrăm', workIntro: 'Lucrăm cu persoane fizice și juridice. Proiectele noastre includ companii, organizații și instituții din aceste domenii:', industries: ['Construcții', 'Educație', 'Transport', 'Servicii IT', 'Medical', 'Instituții publice'],
     principlesLabel: 'Colaborarea, explicată', principlesTitle: <>Ce înseamnă asta<br /><em>pentru tine.</em></>,
     principles: [
       { title: 'Știi ce construim și cât costă', desc: 'Stabilim funcțiile, livrabilele și oferta înainte de implementare. Dacă apar cerințe noi, discutăm impactul înainte să extindem proiectul.', proof: 'Scop și ofertă agreate' },
@@ -34,12 +36,12 @@ const COPY = {
     processLink: 'Vezi cele șase etape ale unui proiect', reviewLabel: 'Din partea clienților', reviewTitle: <>Colaborări, în<br /><em>cuvintele lor.</em></>,
   },
   en: {
-    title: 'Software Development, AI and Automation — About ACL Smart Software', description: 'ACL Smart Software is a software development company in Romania. We build websites, portals and SaaS products, integrate AI and automate workflows.',
+    title: 'Software Development, AI and Automation — About ACL Smart Software', description: 'ACL Smart Software, based in Petroșani in the Jiu Valley, brings artificial intelligence into the workflows of businesses in Hunedoara County and Romania.',
     idx: 'ABOUT US', hero: <>We say what we build.<br /><em>And we build what we say.</em></>,
     sub: 'ACL Smart Software builds applications, integrates AI and automates processes for businesses. You talk directly to the person who writes the code, from the first idea to after launch.',
     storyLabel: 'Who we are', storyTitle: <>Close to the problem<br /><em>you need to solve.</em></>,
     story: ["ACL Smart Software helps businesses streamline their operations through web applications, portals, SaaS products and AI-powered automation.","We build software around your real workflows and integrate artificial intelligence where it adds concrete value: less manual work, faster processes and better productivity.","We focus on transparency at every step: we start from the real problem, clearly agree on features and budget, show you progress along the way and, at the end, hand over all the code, access and the administration guide."],
-    workTitle: 'Who we work with', workIntro: 'We work with individuals and legal entities. Our projects include businesses, organisations and institutions in these fields:', industries: ['Construction', 'Education', 'Transport', 'IT services'],
+    workTitle: 'Who we work with', workIntro: 'We work with individuals and legal entities. Our projects include businesses, organisations and institutions in these fields:', industries: ['Construction', 'Education', 'Transport', 'IT services', 'Healthcare', 'Public institutions'],
     principlesLabel: 'Working together, explained', principlesTitle: <>What this means<br /><em>for you.</em></>,
     principles: [
       { title: 'You know the scope and cost', desc: 'We agree on features, deliverables and the quote before implementation. If new requirements emerge, we discuss their impact before expanding the project.', proof: 'Agreed scope and quote' },
@@ -61,7 +63,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const t = locale === 'en' ? COPY.en : COPY.ro;
   const icons = [ChatCircleTextIcon, EyeIcon, KeyIcon];
-  const industryIcons = [BuildingsIcon, GraduationCapIcon, TruckIcon, WrenchIcon];
+  const industryIcons = [BuildingsIcon, GraduationCapIcon, TruckIcon, WrenchIcon, FirstAidIcon, BankIcon];
   return <>
     <JsonLd data={breadcrumbDocument([{ name: locale === 'en' ? 'Home' : 'Acasă', path: localePath(locale, '/') }, { name: locale === 'en' ? 'About us' : 'Despre noi', path: localePath(locale, '/despre-noi') }])} />
     <PageHero idx={t.idx} title={t.hero} sub={t.sub} />
@@ -72,16 +74,17 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <aside className="story-work industry-card">
             <h3>{t.workTitle}</h3><p>{t.workIntro}</p>
             <div className="industry-map">
-              <svg className="industry-connections" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-                {['M70 60C160 60 140 150 200 150', 'M330 90C270 90 270 150 200 150', 'M70 210C140 210 140 150 200 150', 'M330 240C270 240 270 150 200 150'].map((d, i) => <g key={d}>
+              {/* Șase noduri (stânga/dreapta, câte trei); coordonatele urmează pozițiile din rebrand.css (.industry-grid li:nth-child). */}
+              <svg className="industry-connections" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+                {['M70 52C160 52 140 200 200 200', 'M330 76C240 76 260 200 200 200', 'M70 188C140 188 140 200 200 200', 'M330 212C260 212 260 200 200 200', 'M70 324C160 324 140 200 200 200', 'M330 348C240 348 260 200 200 200'].map((d, i) => <g key={d}>
                   <path d={d} className="industry-wire" />
-                  <path d={d} className="industry-packet" pathLength={1} style={{ animationDelay: `${i * -1.5}s` }} />
+                  <path d={d} className="industry-packet" pathLength={1} style={{ animationDelay: `${i * -1}s` }} />
                 </g>)}
               </svg>
               <span className="industry-hub" aria-hidden="true"><strong>ACL</strong><span>Smart Software</span></span>
               <ul className="industry-grid">{t.industries.map((industry, i) => {
                 const Icon = industryIcons[i];
-                return <li key={industry} style={{ animationDelay: `${i * -1.5}s` }}>
+                return <li key={industry} style={{ animationDelay: `${i * -1}s` }}>
                   <span className="industry-node-icon"><Icon size={34} weight="light" aria-hidden="true" /></span>
                   <span>{industry}</span>
                 </li>;

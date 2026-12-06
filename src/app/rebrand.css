@@ -800,6 +800,9 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .footer-compact .footer-col li a { min-height: 24px; font-size: 12px; line-height: 1.5; color: var(--fg-muted); }
 .footer-compact .footer-col li a:hover { color: var(--accent); }
 .footer-compact .footer-contact a { overflow-wrap: anywhere; }
+/* Iconițe pentru email, telefon și locație (cerere proprietar 2026-12-06). */
+.footer-compact .footer-contact a, .footer-contact-item { display: inline-flex; align-items: center; gap: 6px; }
+.footer-compact .footer-contact svg { flex: none; color: var(--accent); }
 .footer-compact .footer-bottom { margin-top: 12px; padding-top: 0; border-top: 0; }
 
 /* Contact is one centered terminal window, including its direct-contact status bar. */
@@ -824,7 +827,7 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .industry-card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
 .industry-card h3 { margin-bottom: 16px; }
 .industry-card > p { max-width: 48ch; }
-.industry-map { position: relative; width: 100%; max-width: 640px; aspect-ratio: 4 / 3; margin: 32px auto 0; isolation: isolate; }
+.industry-map { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; margin: 32px auto 0; isolation: isolate; }
 .industry-map::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(#c5ef7510 1px, transparent 1px), linear-gradient(90deg, #c5ef7510 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(ellipse, black 30%, transparent 74%); }
 .industry-connections { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .industry-connections path { fill: none; stroke-linecap: round; }
@@ -835,10 +838,12 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .industry-hub > span { font-size: 10px; letter-spacing: .04em; color: var(--fg-muted); }
 .industry-card .industry-grid { display: block; position: absolute; inset: 0; list-style: none; padding: 0; margin: 0; }
 .industry-card .industry-grid li { position: absolute; width: 30%; display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; translate: -50% -36px; }
-.industry-card .industry-grid li:nth-child(1) { top: 20%; left: 17.5%; }
-.industry-card .industry-grid li:nth-child(2) { top: 30%; left: 82.5%; }
-.industry-card .industry-grid li:nth-child(3) { top: 70%; left: 17.5%; }
-.industry-card .industry-grid li:nth-child(4) { top: 80%; left: 82.5%; }
+.industry-card .industry-grid li:nth-child(1) { top: 13%; left: 17.5%; }
+.industry-card .industry-grid li:nth-child(2) { top: 19%; left: 82.5%; }
+.industry-card .industry-grid li:nth-child(3) { top: 47%; left: 17.5%; }
+.industry-card .industry-grid li:nth-child(4) { top: 53%; left: 82.5%; }
+.industry-card .industry-grid li:nth-child(5) { top: 81%; left: 17.5%; }
+.industry-card .industry-grid li:nth-child(6) { top: 87%; left: 82.5%; }
 .industry-node-icon { width: 72px; height: 72px; display: grid; place-items: center; color: var(--accent); border: 1px solid #c8f17780; border-radius: 16px; background: var(--bg-card); box-shadow: inset 0 0 20px #c8f1770c, 0 0 24px -18px var(--accent); animation: industry-node-glow 6s ease-in-out infinite; animation-delay: inherit; }
 .industry-card .industry-grid li > span:last-child { color: var(--fg-muted); font-size: 14px; line-height: 1.5; letter-spacing: 0; text-align: center; }
 .motion-surface .industry-node-icon, .motion-surface .industry-hub, .motion-surface .industry-packet { animation-play-state: paused; }

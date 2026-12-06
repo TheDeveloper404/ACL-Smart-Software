@@ -38,6 +38,12 @@ export default function Nav() {
   const menu = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
+  // Meniul mobil se închide abia când pagina nouă e afișată (s-a schimbat ruta sau limba), nu la tap:
+  // închis la tap, lăsa vizibilă pagina veche până se încărca cea nouă (cerere proprietar 2026-12-06).
+  const route = locale + pathname;
+  const [menuRoute, setMenuRoute] = useState(route);
+  if (menuRoute !== route) { setMenuRoute(route); setMenuOpen(false); }
+
   useEffect(() => {
     if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
@@ -76,6 +82,8 @@ export default function Nav() {
     if (href === '/') return pathname === '/';
     return pathname.startsWith(href);
   };
+  // Tap pe pagina curentă nu schimbă ruta, deci acolo meniul se închide imediat.
+  const closeIfCurrent = (href: string) => { if (href.split('#')[0] === pathname) setMenuOpen(false); };
 
   // `router.replace(..., { locale })` actualizează cookie-ul de locale pe client și navighează
   // direct spre ruta țintă — spre deosebire de `<Link locale=...>`, care la RO (implicită,
@@ -150,7 +158,7 @@ export default function Nav() {
               key={item.id}
               href={item.href}
               className={isActive(item.href) ? 'is-active' : ''}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => closeIfCurrent(item.href)}
             >
               {item.label}
             </a>
@@ -159,15 +167,15 @@ export default function Nav() {
               key={item.id}
               href={item.href}
               className={isActive(item.href) ? 'is-active' : ''}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => closeIfCurrent(item.href)}
             >
               {item.label}
             </Link>
           ))}
-          <Link href="/#contact" className="btn btn-primary btn-cta" onClick={() => setMenuOpen(false)}>
+          <Link href="/#contact" className="btn btn-primary btn-cta" onClick={() => closeIfCurrent('/#contact')}>
             {t.cta}
           </Link>
-          <button type="button" className="lang-switch" onClick={() => { setMenuOpen(false); switchLocale(); }}>
+          <button type="button" className="lang-switch" onClick={switchLocale}>
             {otherLocale === 'en' ? 'English' : 'Română'}
           </button>
         </div>
