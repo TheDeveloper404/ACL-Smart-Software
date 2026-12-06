@@ -1,7 +1,7 @@
 import ServicesExplorer from '@/components/sections/ServicesExplorer';
 import { IntegrationMarquee } from '@/components/sections/Integrations';
 import { getServices } from '@/data';
-import ContactStrip from '@/components/sections/ContactStrip';
+import Contact from '@/components/sections/Contact';
 import PageHero from '@/components/sections/PageHero';
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbDocument, localeAlternates, localePath, socialMetadata } from '@/lib/seo';
@@ -41,6 +41,6 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
       { name: locale === 'en' ? 'Solutions' : 'Soluții', path: localePath(locale, '/servicii') }])} />
     <PageHero idx={t.idx} title={t.hero} sub={t.sub}><IntegrationMarquee locale={locale} /></PageHero>
     <section className="section services-list-section"><div className="wrap"><ServicesExplorer services={getServices(locale)} locale={locale} /></div></section>
-    <ContactStrip />
+    <Contact idx={null} />
   </>;
 }

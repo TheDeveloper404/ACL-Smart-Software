@@ -32,13 +32,12 @@ test('oferta RO/EN este coerentă, fără pachetul mobil și cu audit OWASP', ()
 
 for (const locale of ['ro', 'en']) {
   const prefix = locale === 'en' ? '/en' : '';
-  test(`homepage: proiecte reale și „Cod → aplicație” (${locale})`, async ({ page }) => {
+  test(`homepage: soluții și „Cod → aplicație”, fără proiecte (${locale})`, async ({ page }) => {
     await page.goto(prefix || '/');
-    await expect(page.locator('.featured-project')).toHaveCount(3);
-    await expect(page.locator('.featured-project').first()).toHaveAttribute('href', prefix + '/portofoliu#proiect-detalia');
-    const detalia = page.locator('.featured-project').first().getByRole('img', { name: locale === 'en' ? 'Community platform for construction execution details' : 'Platformă comunitară pentru detalii de execuție în construcții', exact: true });
-    await expect(detalia).toHaveAttribute('src', /detalia-current/);
-    await expect.poll(() => detalia.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    // 2026-12-06: proiectele sunt în /portofoliu.
+    await expect(page.locator('.featured-project, .home-project')).toHaveCount(0);
+    await expect(page.locator('.smart-section')).toHaveCount(0);
+    await expect(page.locator('#servicii .solution-preview')).toHaveCount(3);
     await page.locator('.code-to-app').scrollIntoViewIfNeeded();
     await expect(page.locator('.ctp-app-bar.is-shown')).toContainText(locale === 'en' ? 'Appointments' : 'Programări', { timeout: 15_000 });
   });
@@ -47,17 +46,17 @@ for (const locale of ['ro', 'en']) {
     await page.goto(`${prefix}/servicii`);
     const security = page.locator('#solution-consultanta');
     await expect(security).toBeVisible();
-    await expect(security.locator('li')).toHaveCount(3);
+    await expect(security.locator('.solution-packages a')).toHaveCount(4);
     await security.locator('.service-detail-link').click();
     await expect(page).toHaveURL(`${prefix}/servicii/consultanta`);
     const authorization = page.getByRole('button', { name: locale === 'en' ? 'Authorization' : 'Autorizare', exact: true });
     await authorization.click();
     await expect(authorization).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#audit-domain')).toContainText('IDOR');
-    await expect(page.locator('#security-audit .pkg-price')).toContainText(locale === 'en' ? '€1,500' : '€1.500');
+    await expect(page.locator('#security-audit .split-price')).toContainText(locale === 'en' ? '€1,500' : '€1.500');
     await expect(page.locator('#security-audit .pkg-cta')).toHaveText(locale === 'en' ? 'Request a quote →' : 'Cere ofertă →');
     await page.locator('#security-audit .pkg-cta').click();
-    await expect(page).toHaveURL(`${prefix || '/'}#contact`);
+    await expect(page).toHaveURL(`${prefix}/servicii/consultanta`);
     await expect(page.locator('#f-name')).toBeInViewport();
   });
 

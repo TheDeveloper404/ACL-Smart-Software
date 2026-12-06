@@ -1,3 +1,5 @@
+import { PACKAGE_SLUGS } from '../data/package-details';
+
 /** Numeric EUR amount for structured offers; an unpriced quote omits price. */
 export function offerPrice(label: string): string | undefined {
   const match = label.match(/^€\s*([\d.,]+)/);
@@ -11,7 +13,16 @@ export function packagePage(service: string, pkgId: string): string | undefined 
   return PACKAGE_PAGES[`${service}#${pkgId}`];
 }
 
-/** Pachetele cu preț duc la cardul lor (evidențiat); cele „Cere ofertă” direct la formular. */
-export function packageHref(service: string, pkg: { id: string; from: string }): string {
-  return packagePage(service, pkg.id) ?? (offerPrice(pkg.from) ? `/servicii/${service}#${pkg.id}` : '/#contact');
+/** Pagina separată a unui pachet: `/servicii/<categorie>/<slug>` (decizie proprietar 2026-12-06). */
+export function packageDetailPath(service: string, pkgId: string): string | undefined {
+  const slug = PACKAGE_SLUGS[pkgId];
+  return slug ? `/servicii/${service}/${slug}` : undefined;
+}
+
+/**
+ * Link spre un pachet din alt loc al site-ului: pagina lui dedicată (Connect sau pagina pachetului),
+ * mereu la începutul paginii, fără ancoră (ancorele între pagini aterizau la mijloc sau sub meniu).
+ */
+export function packageHref(service: string, pkg: { id: string }): string {
+  return packagePage(service, pkg.id) ?? packageDetailPath(service, pkg.id) ?? `/servicii/${service}`;
 }

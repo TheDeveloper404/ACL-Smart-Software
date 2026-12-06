@@ -119,7 +119,8 @@ test('The merged category has one integration offer and the two approved AI assi
   // User: "pentru pagina de AI, da 1 si 2, 3 e mai greu."
   // User: "eventual uneste cele doua pagini intr-una, chiar daca sunt mai putine servicii, important e sa fie ce putem livra. Dar cumva sa se deosebeasca ce ineamna integrare API si AI"
   // User (2026-12-06): „Da, aplica” — Evaluare AI de la €800 în AI și Evaluare pentru modernizare de la €1.500 în consultanță.
-  const counts = { ai: 4, produse: 4, consultanta: 4 };
+  // User (2026-12-06): „La 02 la servicii, poti adauga si magazine online” — pachet nou `online-store`, la Cere ofertă.
+  const counts = { ai: 4, produse: 5, consultanta: 4 };
   for (const [locale, services] of [['ro', SERVICES], ['en', SERVICES_EN]]) {
     for (const service of services) assert.equal(service.packages.length, counts[service.slug]);
     const combined = services.find(service => service.slug === 'ai');
@@ -174,7 +175,7 @@ test('Selection replaces the category while preserving locale, other query param
   assert.equal(solutionUrl('/servicii', 'source=a%26b', '', 'consultanta'), '/servicii?source=a%26b&solutie=consultanta');
 });
 
-const { orderedProjects, homeProjects, projectAnchor } = loadTs('src/lib/project-selection.ts');
+const { orderedProjects, projectAnchor } = loadTs('src/lib/project-selection.ts');
 
 test('Portfolio retains all six projects and the approved leading order in both languages', () => {
   for (const cases of [CASES, CASES_EN]) {
@@ -186,17 +187,6 @@ test('Portfolio retains all six projects and the approved leading order in both 
   }
   const future = { slug: 'future-project' };
   assert.equal(orderedProjects([...CASES, future]).at(-1), future);
-});
-
-test('Home highlights Detalia, the Seminary and Meridian with their real localized data', () => {
-  // User: „mai adaugă și Meridian tot în Acasă”; păstrăm Detalia și Seminarul.
-  for (const cases of [CASES, CASES_EN]) {
-    const highlights = homeProjects(cases);
-    assert.deepEqual(Array.from(highlights, item => item.slug), ['detalia', 'seminarul-teologic-filadelfia', 'meridian-transconstruct']);
-    for (const project of highlights) assert.equal(project, cases.find(item => item.slug === project.slug));
-    assert.equal(highlights[1].results.length, 0);
-  }
-  assert.equal(homeProjects([]).length, 0);
 });
 
 test('Portfolio detail anchors are unique and language independent', () => {
@@ -245,20 +235,25 @@ test('Cookie and privacy policies match the implemented consent (version, keys, 
   }
 });
 
-const { LANDINGS, RECOMMENDED } = loadTs('src/data/landings.ts');
+const { LANDINGS } = loadTs('src/data/landings.ts');
 const { CONNECT, CONNECT_SLUG } = loadTs('src/data/connect.ts');
 const read = file => fs.readFileSync(file, 'utf8');
 
-test('RO landing pages reuse existing offers and real portfolio projects, without their own prices', () => {
+test('RO landing pages link to existing offers, without their own prices or portfolio projects', () => {
   assert.deepEqual(Array.from(LANDINGS, l => l.slug).sort(), ['integrari-api', 'mentenanta-suport', 'software-custom']);
   for (const landing of LANDINGS) {
     assert.equal(getServiceBySlug('ro', landing.slug), undefined, 'landing slug must not shadow a service');
     assert.ok(getServiceBySlug('ro', landing.hub), landing.slug + ' hub');
     for (const { service, pkg } of landing.offers) assert.ok(getServiceBySlug('ro', service).packages.some(p => p.id === pkg), `${service}#${pkg}`);
-    for (const slug of landing.cases) assert.ok(CASES.some(c => c.slug === slug), slug);
+    // User (2026-12-06): „nu vreau sa apara proiectele livrate in servicii, niciunde!”
+    assert.ok(!('cases' in landing), landing.slug + ' shows no portfolio projects');
     assert.ok(landing.problems.length && landing.scenarios.length && landing.deliverables.length && landing.faq.length);
     assert.ok(!('price' in landing) && !('packages' in landing));
   }
+  const page = read('src/app/[locale]/servicii/[slug]/LandingPage.tsx');
+  assert.match(page, /href: packageHref\(service, found\)/, 'resolve the same dedicated URL as the main catalog');
+  assert.match(page, /<h3><Link href=\{href\}>\{pkg\.name\}/, 'link the package title to its dedicated URL');
+  assert.match(page, /url: `\$\{BASE\}\$\{href\}`/, 'publish the same URL in the structured offer');
 });
 
 test('SEO titles and descriptions are unique across service and landing pages', () => {
@@ -270,17 +265,14 @@ test('SEO titles and descriptions are unique across service and landing pages', 
   }
 });
 
-test('Recommended packages exist in that language and point to another service', () => {
-  for (const [locale, map] of Object.entries(RECOMMENDED)) {
-    for (const [from, items] of Object.entries(map)) {
-      assert.equal(items.length, 3, from);
-      for (const { service, pkg, tag, reason } of items) {
-        assert.notEqual(service, from, from);
-        assert.ok(getServiceBySlug(locale, service)?.packages.some(p => p.id === pkg), `${locale}:${from}->${service}#${pkg}`);
-        assert.ok(tag && reason, `${locale}:${from}->${pkg} copy`);
-      }
-    }
+test('Service pages omit recommendations and use one package quote action', () => {
+  const serviceDirectory = 'src/app/[locale]/servicii/[slug]';
+  for (const filename of ['page.tsx', 'ConnectPage.tsx', 'LandingPage.tsx', '[pachet]/page.tsx']) {
+    assert.doesNotMatch(read(`${serviceDirectory}/${filename}`), /RecommendedPackages|Discutăm detaliile|Let’s discuss the details/, filename);
   }
+  const detail = read(`${serviceDirectory}/[pachet]/page.tsx`);
+  assert.equal(Array.from(detail.matchAll(/<QuoteButton pkg=\{pkg\.name\}/g)).length, 1);
+  assert.doesNotMatch(detail, /Preț și durată|Price and timeline/);
 });
 
 test('ACL Connect keeps the owner decisions and matches between RO and EN', () => {
@@ -298,12 +290,36 @@ test('ACL Connect keeps the owner decisions and matches between RO and EN', () =
   assert.ok(read('src/components/layout/Footer.tsx').includes("'/servicii/connect'"));
 });
 
-test('Package links: integration goes to ACL Connect, priced to its card, quotes to the form', () => {
+test('Package links: integration goes to ACL Connect, every other package to its own page', () => {
+  // User (2026-12-06): „pt fiecare serviciu, trebuie pagina separata si explicat serviciu”; URL sub categorie (aprobat).
   const { packageHref } = loadTs('src/lib/offer.ts');
   const ai = getServiceBySlug('ro', 'ai').packages;
   assert.equal(packageHref('ai', ai.find(p => p.id === 'integration')), '/servicii/connect');
-  assert.equal(packageHref('ai', ai.find(p => p.id === 'customer-assistant')), '/#contact');
-  assert.equal(packageHref('produse', { id: 'app-web', from: '€3.500' }), '/servicii/produse#app-web');
+  assert.equal(packageHref('ai', ai.find(p => p.id === 'customer-assistant')), '/servicii/ai/asistent-ai-programari');
+  assert.equal(packageHref('produse', { id: 'app-web' }), '/servicii/produse/aplicatie-web-portal');
+  assert.ok(!packageHref('produse', { id: 'online-store' }).includes('#'), 'no cross-page anchors');
+});
+
+test('Every package except integration has its own complete RO/EN page, in the sitemap', () => {
+  const { PACKAGE_SLUGS, PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
+  const ids = SERVICES.flatMap(service => service.packages.map(pkg => pkg.id)).filter(id => id !== 'integration');
+  assert.deepEqual(Object.keys(PACKAGE_SLUGS).sort(), [...ids].sort());
+  assert.equal(new Set(Object.values(PACKAGE_SLUGS)).size, ids.length, 'unique slugs');
+  const titles = new Set();
+  for (const id of ids) for (const locale of ['ro', 'en']) {
+    const detail = PACKAGE_DETAILS[locale][id];
+    assert.ok(detail.intro && detail.forWho.length >= 3 && detail.steps.length >= 3 && detail.excludes.length >= 2 && detail.faq.length >= 2, `${locale}/${id}`);
+    assert.ok(detail.seo.title && detail.seo.description, `${locale}/${id} seo`);
+    titles.add(locale + detail.seo.title);
+    assert.doesNotMatch(JSON.stringify(detail), /\d+\s?%|clien[țt]i mulțumiți|happy clients/i, `${locale}/${id}: no invented figures`);
+  }
+  assert.equal(titles.size, ids.length * 2, 'unique SEO titles');
+  assert.equal(Object.keys(PACKAGE_DETAILS.ro).length, Object.keys(PACKAGE_DETAILS.en).length);
+  const sitemap = read('src/app/sitemap.ts');
+  assert.ok(sitemap.includes('packageDetailPath(s.slug, pkg.id)'), 'package pages in sitemap');
+  const page = read('src/app/[locale]/servicii/[slug]/[pachet]/page.tsx');
+  assert.ok(page.includes("...(price ? { priceCurrency: 'EUR', price } : {})"), 'no empty price in JSON-LD');
+  assert.ok(page.includes('notFound()') && page.includes('<QuoteButton pkg={pkg.name}'), 'invalid combos 404; quote preselects the package');
 });
 
 test('Legal pages are noindex and left out of the sitemap; home snippet fits Google limits', () => {
@@ -393,4 +409,94 @@ test('Solutions are grouped by client need and the two assessments keep the appr
   for (const p of ['despre-noi', 'portofoliu', 'termeni', 'cookies', 'politica-confidentialitate']) assert.ok(read(`src/app/[locale]/${p}/page.tsx`).includes('<PageHero'), p);
   assert.ok(!read('src/components/sections/PageHero.tsx').includes('centered'), 'no second hero layout');
   assert.ok(read('src/components/sections/ServicesExplorer.tsx').includes('<h2>{service.need}</h2>'));
+});
+
+test('Service pages keep visitors in place: own contact form, in-page quote buttons, anchorless cross-page links', () => {
+  // User (2026-12-06): „trebuie sa duca concret undeva, nu in mijloc de pagina sau aiurea”; „Da, varianta A”.
+  const pages = ['src/app/[locale]/servicii/page.tsx', 'src/app/[locale]/servicii/[slug]/page.tsx', 'src/app/[locale]/servicii/[slug]/LandingPage.tsx', 'src/app/[locale]/servicii/[slug]/ConnectPage.tsx'];
+  for (const file of pages) {
+    const source = read(file);
+    assert.ok(source.includes('<Contact idx={null} />'), `${file} has its own contact form`);
+    assert.ok(!source.includes('/#contact'), `${file} does not send visitors to the home page form`);
+  }
+  for (const file of ['src/components/sections/ServicesExplorer.tsx', 'src/app/[locale]/servicii/[slug]/FaqSection.tsx']) assert.ok(!read(file).includes('/#contact'), file);
+  assert.ok(!read('src/app/[locale]/servicii/[slug]/page.tsx').includes('#solution-'), 'back link opens /servicii at the top');
+  assert.ok(read('src/app/[locale]/servicii/[slug]/page.tsx').includes('<QuoteButton pkg={pkg.name}'), 'package cards quote with the package');
+  // Back sărea animat de sus până la poziție cu scroll-behavior: smooth global (măsurat în browser).
+  assert.doesNotMatch(read('src/app/globals.css'), /html\s*\{\s*scroll-behavior:\s*smooth/);
+  const quote = read('src/components/ui/QuoteButton.tsx');
+  assert.ok(quote.includes('event.preventDefault()') && quote.includes('QUOTE_EVENT'), 'quote buttons add no history entry');
+});
+
+test('Products include the online store, and every comparison row covers each compared package', () => {
+  for (const services of [SERVICES, SERVICES_EN]) {
+    const products = services.find(service => service.slug === 'produse').packages;
+    assert.deepEqual(Array.from(products, offer => offer.id), ['website', 'online-store', 'app-web', 'mvp-saas', 'product-mvp']);
+    assert.equal(offerPrice(products[1].from), undefined, 'online store has no invented price');
+  }
+  const detail = read('src/app/[locale]/servicii/[slug]/page.tsx');
+  const ids = JSON.parse(detail.match(/const COMPARE_IDS = (\[[^\]]+\])/)[1].replace(/'/g, '"'));
+  const rows = [...detail.matchAll(/values: \[([^\]]+)\]/g)];
+  assert.ok(rows.length >= 16);
+  for (const row of rows) assert.equal(row[1].split(',').length, ids.length, row[0]);
+  assert.ok(!read('src/components/sections/ServicesExplorer.tsx').includes('solution-package-badge'), 'no pill pushing the title down');
+});
+
+test('Every package has a real client problem (used on its page), with RO/EN parity', () => {
+  // User (2026-12-06): „sa explicam ce probleme poate rezolva”; apoi „Editorial Design + Alternating Split Layout + Swiss Design”.
+  for (const services of [SERVICES, SERVICES_EN]) {
+    for (const service of services) {
+      const ids = Array.from(service.packages, offer => offer.id);
+      assert.ok(ids.includes(service.feature), `${service.slug} feature is one of its packages`);
+      assert.deepEqual(Array.from(service.problems, item => item.pkg).sort(), [...ids].sort(), `${service.slug}: one problem per package`);
+      for (const item of service.problems) assert.ok(item.before.trim() && item.after.trim(), `${service.slug}/${item.pkg}`);
+      assert.ok(service.fact.value && service.fact.label, `${service.slug} fact`);
+    }
+  }
+  for (const ro of SERVICES) {
+    const en = SERVICES_EN.find(service => service.slug === ro.slug);
+    assert.equal(ro.feature, en.feature);
+    assert.deepEqual(Array.from(ro.problems, item => item.pkg), Array.from(en.problems, item => item.pkg));
+  }
+  const explorer = read('src/components/sections/ServicesExplorer.tsx');
+  // User (2026-12-06): „revino la stilul cu carduri pe servicii” — cardurile duc la paginile dedicate ale pachetelor.
+  assert.ok(explorer.includes('className="solution-packages"') && explorer.includes('packageHref(service.slug, pkg)'), '/servicii: package cards linking to package pages');
+  assert.ok(!explorer.includes('solution-package-badge'), 'no ACL Connect pill');
+  const detail = read('src/app/[locale]/servicii/[slug]/page.tsx');
+  assert.ok(detail.includes('className="pkg-card rise"') && detail.includes('packageHref(slug, pkg)'), 'category pages: package cards + link to the package page');
+  for (const removed of ['ServiceSplit', 'EditorialIntro', 'ServicesShell', 'FlowDiagram', 'ServiceBento']) assert.ok(!detail.includes(removed) && !explorer.includes(removed), removed);
+});
+
+test('Projects live in the portfolio; home shows solutions after the hero', () => {
+  // User (2026-12-06): „alea cu ce am construit, trece-l in portofoliu, nu in acasa si explica acolo ce si cum”.
+  const home = read('src/app/[locale]/page.tsx');
+  assert.ok(!fs.existsSync('src/components/sections/FeaturedProjects.tsx') && !home.includes('FeaturedProjects'), 'no projects on home');
+  for (const cases of [CASES, CASES_EN]) for (const project of cases) {
+    assert.ok(project.problem && project.problem.trim(), `${project.slug} problem`);
+    assert.ok(project.how.length >= 3 && project.how.every(item => item.trim()), `${project.slug} how`);
+  }
+  const grid = read('src/app/[locale]/portofoliu/PortofoliuGrid.tsx');
+  assert.ok(grid.includes('{c.problem}') && grid.includes('c.how.map') && grid.includes('id={projectAnchor(c.slug)}'), 'portfolio rows: problem, built, how, stable anchors');
+  assert.match(home, /<Hero \/>\s*<RevealOnScroll>\s*<ServicesPreview \/>/);
+  assert.match(home, /<ServicesPreview \/>\s*<\/RevealOnScroll>\s*<RevealOnScroll>\s*<Contact \/>/);
+  const about = read('src/app/[locale]/despre-noi/page.tsx');
+  assert.ok(about.includes('href="/servicii/produse#work-steps-title"'));
+  const service = read('src/app/[locale]/servicii/[slug]/page.tsx');
+  assert.ok(service.includes('id="work-steps-title"'));
+  const hero = read('src/components/sections/Hero.tsx');
+  assert.ok(hero.includes('href="/portofoliu"') && !hero.includes('href="#proiecte"'), 'hero projects link follows the projects to the portfolio');
+  const footer = read('src/components/layout/Footer.tsx');
+  assert.ok(footer.includes('Software smart. Afaceri simple.') && footer.includes('Smart software. Simple business.'));
+});
+
+test('Service pages show no delivered projects anywhere', () => {
+  // User (2026-12-06): „nu vreau sa apara proiectele livrate in servicii, niciunde!”
+  const files = ['src/components/sections/ServicesExplorer.tsx',
+    'src/app/[locale]/servicii/page.tsx', 'src/app/[locale]/servicii/[slug]/page.tsx', 'src/app/[locale]/servicii/[slug]/LandingPage.tsx',
+    'src/app/[locale]/servicii/[slug]/ConnectPage.tsx', 'src/app/[locale]/servicii/[slug]/[pachet]/page.tsx'];
+  const projectNames = /flotapro|meridian|detalia|seminarul|filadelfia|itcustom|it custom/i;
+  for (const file of files) {
+    const source = read(file);
+    assert.ok(!source.includes('/portofoliu') && !source.includes('getCases') && !projectNames.test(source.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '')), file);
+  }
 });

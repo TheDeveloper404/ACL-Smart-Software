@@ -3,10 +3,12 @@ import { SERVICES } from '@/data';
 import { LANDINGS } from '@/data/landings';
 import { CONNECT_SLUG } from '@/data/connect';
 import { BASE } from '@/lib/seo';
+import { packageDetailPath } from '@/lib/offer';
 
 const SITE_LAUNCH = new Date('2026-10-20');
 // Ultima modificare de conținut: ACL Connect + secțiunile refăcute din Soluții.
 const SOLUTIONS_UPDATE = new Date('2026-12-03');
+const PACKAGES_LAUNCH = new Date('2026-12-06');
 
 /**
  * Pentru fiecare path tradus (RO + EN), generăm DOUĂ intrări — una per limbă — fiecare cu
@@ -35,6 +37,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingualEntry('/portofoliu', { changeFrequency: 'monthly', priority: 0.8 }),
     ...bilingualEntry(`/servicii/${CONNECT_SLUG}`, { changeFrequency: 'monthly', priority: 0.9 }, SOLUTIONS_UPDATE),
     ...SERVICES.flatMap((s) => bilingualEntry(`/servicii/${s.slug}`, { changeFrequency: 'monthly', priority: 0.85 }, SOLUTIONS_UPDATE)),
+    // Paginile separate ale pachetelor (2026-12-06); `integration` are /servicii/connect.
+    ...SERVICES.flatMap((s) => s.packages.flatMap(pkg => {
+      const path = packageDetailPath(s.slug, pkg.id);
+      return path ? bilingualEntry(path, { changeFrequency: 'monthly', priority: 0.8 }, PACKAGES_LAUNCH) : [];
+    })),
   ];
 
   // Landing-urile există doar în RO: fără `alternates`, ca să nu promitem o variantă EN.

@@ -49,7 +49,7 @@ export default async function PortofoliuPage({ params }: { params: Promise<{ loc
   return <>
     <JsonLd data={jsonLd} />
     <PageHero idx={locale === 'en' ? 'PORTFOLIO' : 'PORTOFOLIU'} title={copy.heroTitle} sub={copy.heroSub} />
-    <PortofoliuGrid cases={orderedProjects(getCases(locale))} labels={locale === 'en' ? { done: 'Delivered', link: 'View project' } : undefined} />
+    <PortofoliuGrid cases={orderedProjects(getCases(locale))} labels={locale === 'en' ? { done: 'Delivered', link: 'View project', problem: 'The problem', built: 'What we built', how: 'How' } : undefined} />
     <ContactStrip />
   </>;
 }

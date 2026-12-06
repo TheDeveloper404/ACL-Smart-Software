@@ -39,6 +39,7 @@ function emailTemplate(raw: {
   email: string;
   company?: string;
   budget?: string;
+  interest?: string;
   message: string;
 }) {
   // Tot ce vine de la client e escape-uit înainte de interpolare. `email` intră și în
@@ -48,6 +49,7 @@ function emailTemplate(raw: {
   const emailHref = encodeURIComponent(raw.email);
   const company = raw.company ? esc(raw.company) : '';
   const budget = raw.budget ? esc(raw.budget) : '';
+  const interest = raw.interest ? esc(raw.interest) : '';
   const message = esc(raw.message);
   return `<!DOCTYPE html>
 <html lang="ro">
@@ -95,6 +97,11 @@ function emailTemplate(raw: {
                 <tr>
                   <td style="padding:8px 0;font-size:12px;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:0.06em;color:#999;vertical-align:top;">Companie</td>
                   <td style="padding:8px 0;font-size:15px;color:#0d0d0d;">${company}</td>
+                </tr>` : ''}
+                ${interest ? `
+                <tr>
+                  <td style="padding:8px 0;font-size:12px;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:0.06em;color:#999;vertical-align:top;">Pachet</td>
+                  <td style="padding:8px 0;font-size:15px;color:#0d0d0d;">${interest}</td>
                 </tr>` : ''}
                 ${budget ? `
                 <tr>
@@ -159,7 +166,7 @@ export async function POST(request: Request) {
     const input = validateContactInput(await readContactJson(request));
     if (!input) return NextResponse.json({ error: 'Date invalide.' }, { status: 400 });
     if (input.kind === 'honeypot') return NextResponse.json({ ok: true });
-    const { name, email, company, budget, message } = input.value;
+    const { name, email, company, budget, interest, message } = input.value;
 
     // Câmpurile care ajung în header-ul `subject` — fără newline (anti header-injection).
     const oneLine = (v: unknown) => (typeof v === 'string' ? v.replace(/[\r\n]+/g, ' ').trim() : '');
@@ -172,7 +179,7 @@ export async function POST(request: Request) {
       to: 'office@acl-smartsoftware.ro',
       replyTo: email,
       subject: `[Contact] ${subjName}${subjCompany ? ` — ${subjCompany}` : ''}${subjBudget ? ` · ${subjBudget}` : ''}`,
-      html: emailTemplate({ name, email, company, budget, message }),
+      html: emailTemplate({ name, email, company, budget, interest, message }),
     });
 
     // Resend nu aruncă la eroare — o întoarce în `error`. Fără verificarea asta,

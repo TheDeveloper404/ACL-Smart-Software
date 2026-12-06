@@ -51,7 +51,8 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+/* Fără scroll-behavior: smooth global: la Back pagina apărea sus și se derula animat ~1s până la poziție
+   (măsurat 2026-12-06). Derularea lină rămâne doar unde e cerută explicit (QuoteButton). */
 body {
   background: var(--bg);
   color: var(--fg);

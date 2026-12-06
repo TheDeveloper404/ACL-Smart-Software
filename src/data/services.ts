@@ -6,6 +6,14 @@ export const SERVICES: Service[] = [
     "slug": "ai",
     "title": "Integrări API și asistenți AI",
     "need": "Vrei mai puțină muncă manuală",
+    "feature": "integration",
+    "problems": [
+      { "pkg": "integration", "before": "Copiezi aceleași date dintr-o aplicație în alta: plata în facturare, comanda la curier.", "after": "Aplicațiile se conectează între ele, iar datele circulă singure. Tu doar verifici." },
+      { "pkg": "customer-assistant", "before": "Cererile venite seara și în weekend rămân fără răspuns.", "after": "Asistentul răspunde, cere detaliile lipsă și salvează programarea în calendar." },
+      { "pkg": "shop-assistant", "before": "Clienții magazinului întreabă mereu unde e comanda sau ce produs li se potrivește.", "after": "Asistentul recomandă produse din catalog și arată fiecărui client doar statusul comenzii lui." },
+      { "pkg": "ai-readiness", "before": "Ai auzit de AI, dar nu știi dacă merită pentru firma ta.", "after": "Primești o recomandare clară: unde ajută AI, cât costă lunar și ce construim mai întâi." }
+    ],
+    "fact": { "value": "3", "label": "aplicații conectate în pachetul ACL Connect de bază" },
     "short": "Legăm aplicațiile pe care le folosești deja — plăți, facturare, calendar, CRM, magazin — și punem un asistent AI să preia cererile clienților.",
     "tags": [
       "Integrări API",
@@ -109,6 +117,15 @@ export const SERVICES: Service[] = [
     "slug": "produse",
     "title": "Site-uri, portaluri și SaaS",
     "need": "Construiești ceva nou",
+    "feature": "app-web",
+    "problems": [
+      { "pkg": "website", "before": "Clienții te caută online și nu găsesc nimic clar despre firma ta.", "after": "Un site rapid, gândit pentru mobil, cu serviciile tale și o cale simplă de contact." },
+      { "pkg": "online-store", "before": "Vinzi prin mesaje și telefon, iar comenzile se pierd.", "after": "Clienții aleg, plătesc cu cardul și primesc comanda; tu vezi toate comenzile într-un panou." },
+      { "pkg": "app-web", "before": "Lucrezi în Excel și pe email, iar datele sunt împrăștiate.", "after": "Un portal cu conturi pe roluri, unde cererile și documentele stau într-un singur loc." },
+      { "pkg": "mvp-saas", "before": "Vrei să vinzi software prin abonament, dar nu ai încă produsul.", "after": "Un produs SaaS cu conturi separate pentru clienți și plăți online prin abonament." },
+      { "pkg": "product-mvp", "before": "Ai o idee, dar nu știi dacă oamenii o vor folosi.", "after": "O primă versiune cu fluxul esențial, testată cu utilizatori reali înainte să investești mai mult." }
+    ],
+    "fact": { "value": "1 an", "label": "de suport gratuit după lansare, pentru produsul livrat" },
     "short": "De la un site de prezentare la un portal pentru utilizatori sau un produs vândut prin abonament.",
     "tags": [
       "Website-uri",
@@ -131,6 +148,20 @@ export const SERVICES: Service[] = [
         ],
         "deliverable": "Un site public care prezintă clar ce faci și cum poți fi contactat.",
         "priceNote": "De la €1.200 pentru un site de prezentare cu paginile agreate. Funcțiile de magazin, portal sau aplicație se estimează separat."
+      },
+      {
+        "id": "online-store",
+        "name": "Magazin online",
+        "from": "Cere ofertă",
+        "duration": "Estimare după stabilirea catalogului și a plăților",
+        "model": "Vânzare online, cu plăți și livrare",
+        "includes": [
+          "Catalog de produse, coș și comandă, gândite pentru mobil",
+          "Plată online cu cardul, conectată la facturare și curier",
+          "Panou pentru produse, stocuri și comenzi"
+        ],
+        "deliverable": "Un magazin online în care clienții aleg produsele, plătesc cu cardul și primesc comanda, iar tu o gestionezi dintr-un singur panou.",
+        "priceNote": "Prețul depinde de numărul de produse, de metodele de plată și de aplicațiile conectate (facturare, curier). Comisioanele procesatorului de plăți se plătesc separat."
       },
       {
         "id": "app-web",
@@ -212,6 +243,14 @@ export const SERVICES: Service[] = [
     "slug": "consultanta",
     "title": "Consultanță, audit și mentenanță",
     "need": "Ai deja o aplicație",
+    "feature": "security-audit",
+    "problems": [
+      { "pkg": "security-audit", "before": "Lansezi o aplicație și nu știi dacă datele clienților sunt protejate.", "after": "Un raport cu problemele găsite, dovezi pentru fiecare și ordinea în care merită reparate." },
+      { "pkg": "maintenance", "before": "Aplicația livrată nu mai are pe nimeni care s-o actualizeze și s-o repare.", "after": "Actualizări și verificări periodice, iar erorile se remediază în limita pachetului." },
+      { "pkg": "modernization", "before": "Aplicația rulează pe tehnologie veche, iar orice schimbare durează și poate strica ceva.", "after": "Un plan pe etape: ce modernizăm întâi, cu teste și variantă de revenire." },
+      { "pkg": "project-consultation", "before": "Vrei să construiești ceva, dar nu știi de unde să începi.", "after": "Un plan clar: ce merită construit, în ce ordine și cu ce buget." }
+    ],
+    "fact": { "value": "OWASP", "label": "ASVS și Top 10 — standardele după care facem auditul" },
     "short": "Definim pașii unui proiect nou, verificăm o aplicație existentă și oferim suport după lansare.",
     "tags": [
       "Planificare de proiect",

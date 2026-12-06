@@ -1,15 +1,15 @@
 import { notFound } from 'next/navigation';
-import { offerPrice, packagePage } from '@/lib/offer';
+import { offerPrice, packageHref, packagePage } from '@/lib/offer';
 import { Link } from '@/i18n/navigation';
 import type { ReactNode } from 'react';
-import { SERVICES, getCases, getServiceBySlug, getSteps } from '@/data';
-import ContactStrip from '@/components/sections/ContactStrip';
+import { SERVICES, getServiceBySlug, getSteps } from '@/data';
+import Contact from '@/components/sections/Contact';
+import QuoteButton from '@/components/ui/QuoteButton';
 import FaqSection from './FaqSection';
 import PackageHighlight from './PackageHighlight';
 import LandingPage from './LandingPage';
 import ConnectPage from './ConnectPage';
 import { CONNECT, CONNECT_SLUG } from '@/data/connect';
-import RecommendedPackages from '@/components/sections/RecommendedPackages';
 import { LANDINGS, LANDING_BY_SLUG } from '@/data/landings';
 import AuditCoverage from '@/components/sections/AuditCoverage';
 import { FlowStrip, IntegrationCatalog, StackCatalog, type FlowStep } from '@/components/sections/Integrations';
@@ -42,7 +42,7 @@ const COPY = {
     area: 'România',
     packages: 'Pachete', packagesEm: 'și livrabile', from: 'de la',
     quoteNote: 'Prețul se stabilește în funcție de complexitate, după ce clarificăm câteva detalii.',
-    quoteCta: 'Discutăm detaliile', compareCaption: 'Comparația pachetelor', included: 'Inclus', notIncluded: 'Nu este inclus',
+    compareCaption: 'Comparația pachetelor', included: 'Inclus', notIncluded: 'Nu este inclus',
   },
   en: {
     back: '← Solutions', startingPrice: 'Starting price', timeline: 'Timeline', model: 'Model', term: 'Term',
@@ -50,30 +50,32 @@ const COPY = {
     area: 'Romania',
     packages: 'Packages', packagesEm: '& deliverables', from: 'from',
     quoteNote: 'The price depends on complexity and is set once we clarify a few details.',
-    quoteCta: 'Let’s discuss the details', compareCaption: 'Package comparison', included: 'Included', notIncluded: 'Not included',
+    compareCaption: 'Package comparison', included: 'Included', notIncluded: 'Not included',
   },
 };
 
 // Comparația pachetelor de produse, derivată din ce include fiecare (aprobată de proprietar).
-const COMPARE_IDS = ['website', 'app-web', 'mvp-saas', 'product-mvp'];
+const COMPARE_IDS = ['website', 'online-store', 'app-web', 'mvp-saas', 'product-mvp'];
 const COMPARE_ROWS: Record<string, { label: string; values: boolean[] }[]> = {
   ro: [
-    { label: 'Design pe identitatea ta, pentru mobil', values: [true, true, true, true] },
-    { label: 'Formular de contact și SEO tehnic', values: [true, false, false, false] },
-    { label: 'Conturi și roluri pentru utilizatori', values: [false, true, true, true] },
-    { label: 'Fluxuri și integrări din ofertă', values: [false, true, true, false] },
-    { label: 'Abonamente și plăți online', values: [false, false, true, false] },
-    { label: 'Panou de administrare', values: [false, true, true, false] },
-    { label: 'Lansare pe domeniul tău, cu acces la cod', values: [true, true, true, true] },
+    { label: 'Design pe identitatea ta, pentru mobil', values: [true, true, true, true, true] },
+    { label: 'Formular de contact și SEO tehnic', values: [true, true, false, false, false] },
+    { label: 'Catalog de produse, coș și plată cu cardul', values: [false, true, false, false, false] },
+    { label: 'Conturi și roluri pentru utilizatori', values: [false, false, true, true, true] },
+    { label: 'Fluxuri și integrări din ofertă', values: [false, true, true, true, false] },
+    { label: 'Abonamente și plăți online', values: [false, false, false, true, false] },
+    { label: 'Panou de administrare', values: [false, true, true, true, false] },
+    { label: 'Lansare pe domeniul tău, cu acces la cod', values: [true, true, true, true, true] },
   ],
   en: [
-    { label: 'Design built on your identity, for mobile', values: [true, true, true, true] },
-    { label: 'Contact form and technical SEO', values: [true, false, false, false] },
-    { label: 'User accounts and roles', values: [false, true, true, true] },
-    { label: 'Workflows and integrations from the quote', values: [false, true, true, false] },
-    { label: 'Subscriptions and online payments', values: [false, false, true, false] },
-    { label: 'Admin panel', values: [false, true, true, false] },
-    { label: 'Launch on your domain, with code access', values: [true, true, true, true] },
+    { label: 'Design built on your identity, for mobile', values: [true, true, true, true, true] },
+    { label: 'Contact form and technical SEO', values: [true, true, false, false, false] },
+    { label: 'Product catalogue, cart and card payment', values: [false, true, false, false, false] },
+    { label: 'User accounts and roles', values: [false, false, true, true, true] },
+    { label: 'Workflows and integrations from the quote', values: [false, true, true, true, false] },
+    { label: 'Subscriptions and online payments', values: [false, false, false, true, false] },
+    { label: 'Admin panel', values: [false, true, true, true, false] },
+    { label: 'Launch on your domain, with code access', values: [true, true, true, true, true] },
   ],
 };
 
@@ -94,15 +96,6 @@ const DETAIL_FLOWS: Record<string, Record<string, { title: string; steps: FlowSt
     ],
   },
 };
-
-// Proiecte reale din portofoliu, cu link la ancora lor din /portofoliu.
-function PortfolioProjects({ locale, slugs }: { locale: string; slugs: string[] }) {
-  const en = locale === 'en';
-  return <div className="integration-projects" data-count={slugs.length}>{getCases(locale).filter(project => slugs.includes(project.slug)).map(project => <article key={project.slug}>
-    <p className="eyebrow">{project.label}</p><h3>{project.title}</h3><p>{project.desc}</p>
-    <Link href={`/portofoliu#proiect-${project.slug}`} className="text-link">{en ? 'View the project' : 'Vezi proiectul'} →</Link>
-  </article>)}</div>;
-}
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
@@ -184,7 +177,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             name: pkg.name,
             description: pkg.deliverable,
             ...(offerPrice(pkg.from) ? { priceCurrency: 'EUR', price: offerPrice(pkg.from) } : {}),
-            url: `${url}#${pkg.id}`,
+            url: `${BASE}${localePath(locale, packageHref(slug, pkg))}`,
           })),
         },
       },
@@ -204,7 +197,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <div className="grid-bg" aria-hidden="true" />
         <GlyphField />
         <div className="wrap">
-          <Link href={`/servicii#solution-${svc.slug}`} className="svc-back">{copy.back}</Link>
+          <Link href="/servicii" className="svc-back">{copy.back}</Link>
           <div className="svc-hero-grid">
             <div>
               <h1 className="svc-hero-title">
@@ -230,9 +223,9 @@ export default async function ServiceDetailPage({ params }: Props) {
                   <span className="v">{slug === 'consultanta' ? (locale === 'en' ? 'Agreed scope' : 'Perimetru agreat') : svc.pricing.duration}</span>
                 </div>
               </div>}
-              <Link href="/#contact" className="cta" data-track="service_cta" data-service={slug}>
+              <QuoteButton className="cta" service={slug}>
                 {copy.cta}
-              </Link>
+              </QuoteButton>
               <p className="svc-price-note">{slug === 'ai' ? copy.quoteNote : en ? 'Indicative starting price. Final scope and recurring costs are agreed separately.' : 'Preț de pornire orientativ. Scopul final și costurile recurente se stabilesc separat.'}</p>
             </div>
           </div>
@@ -241,30 +234,34 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       {slug === 'consultanta' && <AuditCoverage locale={locale} />}
 
-
-
       <section className="svc-section">
         <div className="wrap">
           <div className="svc-section-head">
             <div className="idx">01</div>
             <h2>{slug === 'ai' ? (en ? 'Four services.' : 'Patru servicii.') : copy.packages} <em>{slug === 'ai' ? (en ? 'Clear deliverables.' : 'Livrabile clare.') : copy.packagesEm}</em></h2>
           </div>
+          {/* Cardurile pachetelor (stilul cu carduri, readus la cererea proprietarului 2026-12-06); fiecare card duce și la pagina dedicată a pachetului. */}
           <div className="pkg-grid" data-count={svc.packages.length}>
             {svc.packages.map((pkg) => {
               const column = compareRows ? COMPARE_IDS.indexOf(pkg.id) : -1;
+              const page = packagePage(slug, pkg.id);
+              const price = offerPrice(pkg.from);
               return <article className="pkg-card rise" id={pkg.id} key={pkg.id}>
                 <p className="pkg-model">{pkg.model}</p>
                 <h3>{pkg.name}</h3>
                 <p className="pkg-deliverable">{pkg.deliverable}</p>
-                <div className="pkg-price">{offerPrice(pkg.from) && <span className="pkg-from">{copy.from}</span>} {pkg.from}</div>
-                <p className="pkg-duration">{offerPrice(pkg.from) ? pkg.duration : copy.quoteNote}</p>
+                {(price || page) && <div className="pkg-price">{price && <span className="pkg-from">{copy.from}</span>} {pkg.from}</div>}
+                <p className="pkg-duration">{price ? pkg.duration : copy.quoteNote}</p>
                 {compareRows
                   ? <ul className="pkg-includes pkg-compare-list">{compareRows.filter(row => row.values[column]).map(row => <li key={row.label}>{row.label}</li>)}</ul>
                   : <ul className="pkg-includes">{pkg.includes.map((it) => <li key={it}>{it}</li>)}</ul>}
                 {!compareRows && <p className="pkg-price-scope">{pkg.priceNote}</p>}
-                {packagePage(slug, pkg.id)
-                  ? <Link href={packagePage(slug, pkg.id)!} className="pkg-cta">{en ? 'Explore ACL Connect' : 'Vezi ACL Connect'} <span aria-hidden="true">→</span></Link>
-                  : <Link href="/#contact" className="pkg-cta" data-track="service_cta" data-service={slug}>{offerPrice(pkg.from) ? copy.pkgCta : copy.quoteCta} <span aria-hidden="true">→</span></Link>}
+                {page
+                  ? <Link href={page} className="pkg-cta">{en ? 'Explore ACL Connect' : 'Vezi ACL Connect'} <span aria-hidden="true">→</span></Link>
+                  : <>
+                    <QuoteButton pkg={pkg.name} className="pkg-cta" service={slug}>{copy.pkgCta} <span aria-hidden="true">→</span></QuoteButton>
+                    <Link href={packageHref(slug, pkg)} className="pkg-more">{en ? 'Learn more' : 'Află mai mult'}</Link>
+                  </>}
               </article>;
             })}
           </div>
@@ -304,10 +301,6 @@ export default async function ServiceDetailPage({ params }: Props) {
         <StackCatalog locale={locale} />
       </div></section>}
 
-      {slug === 'ai' && <section className="svc-section" aria-labelledby="integration-projects-title"><div className="wrap">
-        <div className="svc-section-head"><div className="idx">03</div><h2 id="integration-projects-title">{en ? 'Integrations from' : 'Integrări din'} <em>{en ? 'our portfolio' : 'portofoliul nostru'}</em></h2></div>
-        <PortfolioProjects locale={locale} slugs={['flotapro', 'itcustom']} />
-      </div></section>}
 
       {slug === 'produse' && <section className="svc-section" aria-labelledby="work-steps-title"><div className="wrap">
         <div className="svc-section-head"><div className="idx">03</div><h2 id="work-steps-title">{en ? 'How we' : 'Cum'} <em>{en ? 'work' : 'lucrăm'}</em></h2></div>
@@ -319,8 +312,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <FaqSection items={svc.faq} locale={locale} />
 
-      <RecommendedPackages locale={locale} slug={slug} />
-      <ContactStrip />
+      <Contact idx={null} />
     </div>
   );
 }

@@ -16,7 +16,8 @@ test.describe('Homepage', () => {
 
   test('prezentarea firmei este în Despre noi, nu duplicată pe Acasă', async ({ page }) => {
     await expect(page.locator('#despre')).toHaveCount(0);
-    await expect(page.locator('.featured-project')).toHaveCount(3);
+    // 2026-12-06: proiectele sunt în /portofoliu, nu pe Acasă.
+    await expect(page.locator('.featured-project, .home-project')).toHaveCount(0);
     await expect(page.locator('.journey-tab')).toHaveCount(6);
   });
 
@@ -115,7 +116,6 @@ test.describe('Hero și footer mobil RO/EN', () => {
       expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width).toBeLessThanOrEqual(390);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-      await expect(page.locator('.home-bento-fact--accent')).toHaveCount(0);
       const brand = await page.locator('.footer-brand').boundingBox();
       const columns = page.locator('.footer-col');
       const solutions = await columns.nth(0).boundingBox();

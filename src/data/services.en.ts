@@ -5,6 +5,14 @@ export const SERVICES_EN: Service[] = [
     "slug": "ai",
     "title": "API integrations and AI assistants",
     "need": "You want less manual work",
+    "feature": "integration",
+    "problems": [
+      { "pkg": "integration", "before": "You copy the same data from one app to another: payments into invoicing, orders to the courier.", "after": "Your applications are connected and data moves on its own. You only check." },
+      { "pkg": "customer-assistant", "before": "Enquiries that arrive in the evening or at the weekend go unanswered.", "after": "The assistant replies, asks for missing details and saves the appointment in your calendar." },
+      { "pkg": "shop-assistant", "before": "Shoppers keep asking where their order is or which product suits them.", "after": "The assistant recommends products from your catalogue and shows each customer only their own order status." },
+      { "pkg": "ai-readiness", "before": "You have heard about AI but don't know whether it is worth it for your business.", "after": "You get a clear recommendation: where AI helps, what it costs each month and what to build first." }
+    ],
+    "fact": { "value": "3", "label": "applications connected in the base ACL Connect package" },
     "short": "We connect the applications you already use — payments, invoicing, calendar, CRM, store — and put an AI assistant in charge of customer enquiries.",
     "tags": [
       "API integrations",
@@ -108,6 +116,15 @@ export const SERVICES_EN: Service[] = [
     "slug": "produse",
     "title": "Websites, portals and SaaS",
     "need": "You are building something new",
+    "feature": "app-web",
+    "problems": [
+      { "pkg": "website", "before": "Customers look for you online and find nothing clear about your business.", "after": "A fast, mobile-first website with your services and a simple way to get in touch." },
+      { "pkg": "online-store", "before": "You sell through messages and phone calls, and orders get lost.", "after": "Customers choose, pay by card and receive their order; you see every order in one panel." },
+      { "pkg": "app-web", "before": "You work in Excel and email, and your data is scattered.", "after": "A portal with role-based accounts, where requests and documents live in one place." },
+      { "pkg": "mvp-saas", "before": "You want to sell software by subscription but don't have the product yet.", "after": "A SaaS product with separate customer accounts and online subscription payments." },
+      { "pkg": "product-mvp", "before": "You have an idea but don't know whether people will use it.", "after": "A first version with the core flow, tested with real users before you invest more." }
+    ],
+    "fact": { "value": "1 year", "label": "of free support after launch, for the delivered product" },
     "short": "From a company website to a user portal or a product sold through subscriptions.",
     "tags": [
       "Websites",
@@ -130,6 +147,20 @@ export const SERVICES_EN: Service[] = [
         ],
         "deliverable": "A public website that clearly explains what you do and how to contact you.",
         "priceNote": "From €1,200 for a presentation website with agreed pages. Shop, portal and application features are estimated separately."
+      },
+      {
+        "id": "online-store",
+        "name": "Online store",
+        "from": "Request a quote",
+        "duration": "Estimated after defining the catalogue and payments",
+        "model": "Selling online, with payments and delivery",
+        "includes": [
+          "Product catalogue, cart and checkout, built for mobile",
+          "Online card payments, connected to invoicing and courier",
+          "Panel for products, stock and orders"
+        ],
+        "deliverable": "An online store where customers choose products, pay by card and receive their order, while you manage everything from one panel.",
+        "priceNote": "The price depends on the number of products, payment methods and connected applications (invoicing, courier). Payment processor fees are paid separately."
       },
       {
         "id": "app-web",
@@ -211,6 +242,14 @@ export const SERVICES_EN: Service[] = [
     "slug": "consultanta",
     "title": "Consultation, audit and maintenance",
     "need": "You already have an application",
+    "feature": "security-audit",
+    "problems": [
+      { "pkg": "security-audit", "before": "You are launching an application and don't know whether customer data is protected.", "after": "A report with the issues found, evidence for each one and the order in which to fix them." },
+      { "pkg": "maintenance", "before": "Nobody is left to update and fix the application you were handed.", "after": "Periodic updates and checks, with bugs fixed within the package." },
+      { "pkg": "modernization", "before": "The application runs on old technology, and every change is slow and risky.", "after": "A staged plan: what to modernise first, with tests and a rollback option." },
+      { "pkg": "project-consultation", "before": "You want to build something but don't know where to start.", "after": "A clear plan: what is worth building, in what order and on what budget." }
+    ],
+    "fact": { "value": "OWASP", "label": "ASVS and Top 10 — the standards we audit against" },
     "short": "We plan new projects, assess existing applications and provide support after launch.",
     "tags": [
       "Project planning",
