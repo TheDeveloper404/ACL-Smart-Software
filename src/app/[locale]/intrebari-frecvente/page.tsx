@@ -14,7 +14,7 @@ const PATH = '/intrebari-frecvente';
 const COPY = {
   ro: {
     title: 'Întrebări frecvente — ACL Smart Software',
-    description: 'Răspunsuri despre ACL Connect, integrări API și asistenți AI, site-uri, portaluri și SaaS, audit, mentenanță și consultanță.',
+    description: 'Răspunsuri clare despre AI în firma ta, automatizări, costuri, durata proiectelor, codul predat, suport după lansare și audit de securitate.',
     idx: 'ÎNTREBĂRI FRECVENTE',
     hero: <>Întrebări și<br /><em>răspunsuri clare.</em></>,
     sub: 'Tot ce ne întreabă clienții despre servicii, costuri, colaborare și ce se întâmplă după lansare, într-un singur loc.',
@@ -22,7 +22,7 @@ const COPY = {
   },
   en: {
     title: 'Frequently asked questions — ACL Smart Software',
-    description: 'Answers about ACL Connect, API integrations and AI assistants, websites, portals and SaaS, audits, maintenance and consulting.',
+    description: 'Clear answers about AI in your business, automation, costs, project timelines, code ownership, support after launch and security audits.',
     idx: 'FAQ',
     hero: <>Questions and<br /><em>clear answers.</em></>,
     sub: 'Everything clients ask us about services, costs, collaboration and what happens after launch, in one place.',
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Pagina „Întrebări frecvente” (decizie proprietar 2026-12-06): toate întrebările de pe site, grupate pe servicii. */
+/** Pagina „Întrebări frecvente” (decizie proprietar 2026-12-07): singurul loc cu întrebări, grupate pe teme, în meniu. */
 export default async function FaqPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -55,7 +55,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
       <div className="wrap faq-layout">
         <div className="faq-intro">
           <h2 id={`faq-group-${group.id}`}>{group.title}</h2>
-          <Link href={group.href} className="text-link">{t.service} <ArrowRightIcon size={16} aria-hidden="true" /></Link>
+          {group.href && <Link href={group.href} className="text-link">{t.service} <ArrowRightIcon size={16} aria-hidden="true" /></Link>}
         </div>
         <FaqAccordion items={group.items} idPrefix={`faq-${group.id}`} />
       </div>

@@ -7,7 +7,6 @@ import QuoteButton from '@/components/ui/QuoteButton';
 import GlyphField from '@/components/ui/GlyphField';
 import JsonLd from '@/components/seo/JsonLd';
 import { BASE, ORG_ID, ORGANIZATION_NODE, breadcrumbJsonLd } from '@/lib/seo';
-import FaqSection from './FaqSection';
 
 /**
  * Pagină RO dedicată unei intenții de căutare. Aceleași clase ca pagina de arie
@@ -100,7 +99,6 @@ export default function LandingPage({ landing }: { landing: Landing }) {
         <ul className="landing-offers">{packages.map(({ service, pkg, href }) => <OfferRow key={pkg.id} service={service} pkg={pkg} href={href} slug={landing.slug} />)}</ul>
       </div></section>}
 
-      <FaqSection items={landing.faq} locale="ro" />
 
       <Contact idx={null} />
     </div>

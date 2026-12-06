@@ -138,7 +138,7 @@ async function page(route) {
     assert.match(about, locale === 'en' ? /the same client, two projects/ : /același client, două proiecte/);
     assert.doesNotMatch(about, /studio|independent|În proiectele noastre|In our projects/i);
     assert.match(about, locale === 'en' ? /IT Custom and FlotaPro/ : /IT Custom și FlotaPro/);
-    assert.equal(['ai', 'produse', 'consultanta'].reduce((count, slug) => count + (texts.get('/servicii/' + slug).match(/class="pkg-card rise"/g) || []).length, 0), 13);
+    assert.equal(['ai', 'produse', 'consultanta'].reduce((count, slug) => count + (texts.get("/servicii/" + slug).match(/class="pkg-card rise"/g) || []).length, 0), 14);
     assert.match(texts.get('/servicii/ai'), locale === 'en' ? /Request a quote/ : /Cere ofertă/);
     assert.match(about, locale === 'en' ? /Who we work with/ : /Cu cine lucrăm/);
     assert.match(about, /industry-map/);

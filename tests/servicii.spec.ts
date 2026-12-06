@@ -48,12 +48,9 @@ test.describe('Pagini detaliu servicii', () => {
       await expect(page.locator('.wtb-layout, .audience-list')).toHaveCount(0);
     });
 
-    test(`/servicii/${slug} — FAQ accordion funcționează`, async ({ page }) => {
+    test(`/servicii/${slug} — fără secțiune FAQ (întrebările sunt pe /intrebari-frecvente)`, async ({ page }) => {
       await page.goto(`/servicii/${slug}`);
-      const firstItem = page.locator('.faq-item').first();
-      await expect(firstItem).toBeVisible();
-      await firstItem.getByRole('button').click();
-      await expect(page.locator('.faq-item[data-open="true"] .faq-a').first()).toBeVisible();
+      await expect(page.locator('.faq-item')).toHaveCount(0);
     });
 
     test(`/servicii/${slug} — back link duce la /servicii`, async ({ page }) => {
@@ -125,3 +122,11 @@ for (const prefix of ['', '/en']) {
     await expect(page.locator('footer').getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/company/acl-smartsoftware/');
   });
 }
+
+test('/intrebari-frecvente — acordeonul se deschide', async ({ page }) => {
+  await page.goto('/intrebari-frecvente');
+  const firstItem = page.locator('.faq-item').first();
+  await expect(firstItem).toBeVisible();
+  await firstItem.getByRole('button').click();
+  await expect(page.locator('.faq-item[data-open="true"] .faq-a').first()).toBeVisible();
+});

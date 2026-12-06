@@ -86,28 +86,6 @@ export const SERVICES: Service[] = [
       "model": "Implementare cu scop stabilit"
     },
     "timeline": "Stabilită după definirea fluxului",
-    "faq": [
-      {
-        "q": "Ce primesc în plus față de un abonament AI sau un MCP?",
-        "a": "Instrumentele pot acoperi deja o parte sau tot fluxul. Verificăm întâi această variantă. Serviciul nostru acoperă alegerea și configurarea soluției, conectarea la aplicațiile tale, adaptările necesare și testarea fluxului complet. Dacă instrumentul existent îți rezolvă cerința fără implementare, îți spunem."
-      },
-      {
-        "q": "Aveți nevoie de AI pentru orice integrare?",
-        "a": "Nu. Transferul datelor și pașii cu reguli stabilite pot funcționa prin API și automatizări. Folosim AI pentru interpretarea solicitărilor și conversațiile cu clienții, unde este util."
-      },
-      {
-        "q": "Construiți totul de la zero?",
-        "a": "Folosim platforme și conectori existenți când acoperă cerința. Dezvoltarea personalizată este pentru legăturile sau comportamentul care lipsesc, după verificarea alternativelor."
-      },
-      {
-        "q": "Puteți conecta orice aplicație?",
-        "a": "Depinde de accesul oferit de fiecare aplicație și de acțiunile disponibile. Verificăm API-urile, conectorii și permisiunile înainte să confirmăm ce putem livra."
-      },
-      {
-        "q": "Ce costuri rămân după implementare?",
-        "a": "Platforma asistentului, consumul AI, WhatsApp, găzduirea sau alte servicii pot avea costuri recurente. Le identificăm în ofertă. Eventualul suport ulterior se stabilește separat."
-      }
-    ],
     "seo": {
       "title": "Asistenți AI și integrări API pentru firme",
       "description": "Asistenți AI pentru cereri, programări și magazine online, conectați la aplicațiile pe care le folosești deja: plăți, facturare, calendar, CRM."
@@ -212,28 +190,6 @@ export const SERVICES: Service[] = [
       "model": "Proiect cu scop agreat"
     },
     "timeline": "2–10 săptămâni, orientativ",
-    "faq": [
-      {
-        "q": "Care este diferența dintre site și portal?",
-        "a": "Un site prezintă informații publice. Un portal oferă utilizatorilor conturi și acces la funcții sau materiale, în funcție de rol."
-      },
-      {
-        "q": "Codul rămâne al meu?",
-        "a": "Da. Predăm codul proiectului și accesul la resursele agreate, împreună cu documentația necesară."
-      },
-      {
-        "q": "Pot vedea produsul înainte de lansare?",
-        "a": "Da. Îți prezentăm versiuni de lucru pe parcurs, pentru a putea verifica fluxurile și a da feedback."
-      },
-      {
-        "q": "Ce înseamnă prețul de pornire?",
-        "a": "Este un reper pentru un proiect cu scop delimitat. Oferta finală depinde de funcții, conținut, integrări și cerințe. Găzduirea și alte costuri recurente sunt discutate separat."
-      },
-      {
-        "q": "Cum diferă un MVP de un produs SaaS?",
-        "a": "MVP-ul este prima versiune cu care testezi o idee și fluxul principal. Un SaaS include și elementele necesare unui produs oferit prin abonament, precum gestionarea conturilor și a plăților. Stabilim funcțiile pentru fiecare proiect."
-      }
-    ],
     "seo": {
       "title": "Realizare site de prezentare, portal și aplicație SaaS",
       "description": "Site de prezentare de la €1.200, aplicație web sau portal de la €3.500, produs SaaS de la €4.500. Demo la aproximativ două săptămâni, codul îți rămâne."
@@ -248,6 +204,7 @@ export const SERVICES: Service[] = [
       { "pkg": "security-audit", "before": "Lansezi o aplicație și nu știi dacă datele clienților sunt protejate.", "after": "Un raport cu problemele găsite, dovezi pentru fiecare și ordinea în care merită reparate." },
       { "pkg": "maintenance", "before": "Aplicația livrată nu mai are pe nimeni care s-o actualizeze și s-o repare.", "after": "Actualizări și verificări periodice, iar erorile se remediază în limita pachetului." },
       { "pkg": "modernization", "before": "Aplicația rulează pe tehnologie veche, iar orice schimbare durează și poate strica ceva.", "after": "Un plan pe etape: ce modernizăm întâi, cu teste și variantă de revenire." },
+      { "pkg": "data-migration", "before": "Schimbi aplicația, dar datele sunt în Excel-uri și într-un sistem vechi, iar mutarea lor de mână durează și produce erori.", "after": "Datele ajung curate în sistemul nou, verificate, cu o variantă de revenire." },
       { "pkg": "project-consultation", "before": "Vrei să construiești ceva, dar nu știi de unde să începi.", "after": "Un plan clar: ce merită construit, în ce ordine și cu ce buget." }
     ],
     "fact": { "value": "OWASP", "label": "ASVS și Top 10 — standardele după care facem auditul" },
@@ -304,6 +261,21 @@ export const SERVICES: Service[] = [
         "priceNote": "De la €1.500 pentru evaluare. Migrarea se ofertează separat, după evaluare."
       },
       {
+        "id": "data-migration",
+        "name": "Migrare de date",
+        "from": "Cere ofertă",
+        "duration": "Estimare după analiza datelor",
+        "model": "Mutare verificată, cu variantă de revenire",
+        "includes": [
+          "Analiza datelor existente: Excel, aplicația veche sau altă platformă",
+          "Curățarea dublurilor și a datelor incomplete, după reguli agreate",
+          "O migrare de test, verificată împreună cu tine",
+          "Migrarea completă, cu verificare și variantă de revenire"
+        ],
+        "deliverable": "Datele tale mutate în sistemul nou și verificate, plus un raport cu ce s-a mutat.",
+        "priceNote": "Prețul depinde de volumul datelor, de numărul surselor și de cât de curate sunt. Îl stabilim după analiza datelor."
+      },
+      {
         "id": "project-consultation",
         "name": "Consultanță pentru proiectul tău",
         "from": "Cere ofertă",
@@ -324,24 +296,6 @@ export const SERVICES: Service[] = [
       "model": "Audit fix; mentenanță lunară opțională"
     },
     "timeline": "Audit: 1 zi–1 săptămână, orientativ",
-    "faq": [
-      {
-        "q": "Auditul garantează că nu mai există vulnerabilități?",
-        "a": "Nu. Raportul descrie verificările și problemele identificate în perimetrul și intervalul agreat. Nu este o garanție că aplicația nu are alte vulnerabilități."
-      },
-      {
-        "q": "Aveți nevoie de acord pentru testare?",
-        "a": "Da. Verificăm doar sistemele pentru care există autorizare și un perimetru stabilit înainte de începere."
-      },
-      {
-        "q": "Remedierea este inclusă în audit?",
-        "a": "Auditul livrează raportul și recomandările. Eventualele remedieri se stabilesc separat, pe baza problemelor identificate."
-      },
-      {
-        "q": "Ce include mentenanța?",
-        "a": "Activitățile, timpul alocat și disponibilitatea sunt definite în oferta și contractul proiectului, în funcție de aplicație."
-      }
-    ],
     "seo": {
       "title": "Audit de securitate web, mentenanță și consultanță IT",
       "description": "Audit de securitate web și API după OWASP de la €1.500, mentenanță lunară de la €500 și consultanță pentru proiecte noi sau aplicații existente."

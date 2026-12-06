@@ -2,22 +2,41 @@
 
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
-import { useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useRef } from 'react';
 
 // `raw: true` = ancoră `<a>` simplă în loc de `Link` din i18n/navigation (pentru rute care
 // nu au variantă de locale). Momentan nefolosit, dar păstrat pentru rute RO-only viitoare.
-const NAV_ITEMS: Record<'ro' | 'en', { id: string; label: string; href: string; raw?: boolean }[]> = {
+// `short` = eticheta din bara de sus pe desktop, unde spațiul e limitat; meniul mobil folosește `label`.
+const NAV_ITEMS: Record<'ro' | 'en', { id: string; label: string; short?: string; href: string; raw?: boolean }[]> = {
   ro: [
     { id: 'acasa', label: 'Acasă', href: '/' },
     { id: 'despre', label: 'Despre noi', href: '/despre-noi' },
     { id: 'servicii', label: 'Soluții', href: '/servicii' },
     { id: 'portofoliu', label: 'Portofoliu', href: '/portofoliu' },
+    { id: 'faq', label: 'Întrebări frecvente', short: 'Întrebări', href: '/intrebari-frecvente' },
   ],
   en: [
     { id: 'acasa', label: 'Home', href: '/' },
     { id: 'despre', label: 'About us', href: '/despre-noi' },
     { id: 'servicii', label: 'Solutions', href: '/servicii' },
     { id: 'portofoliu', label: 'Portfolio', href: '/portofoliu' },
+    { id: 'faq', label: 'FAQ', href: '/intrebari-frecvente' },
+  ],
+};
+
+// Pe mobil, sub „Soluții”, fiecare serviciu cu linkul lui (cerere proprietar 2026-12-07). Aceleași etichete ca în footer.
+const SERVICE_LINKS: Record<'ro' | 'en', { href: string; label: string }[]> = {
+  ro: [
+    { href: '/servicii/connect', label: 'ACL Connect' },
+    { href: '/servicii/ai', label: 'Integrări API și asistenți AI' },
+    { href: '/servicii/produse', label: 'Site-uri, portaluri și SaaS' },
+    { href: '/servicii/consultanta', label: 'Consultanță, audit și mentenanță' },
+  ],
+  en: [
+    { href: '/servicii/connect', label: 'ACL Connect' },
+    { href: '/servicii/ai', label: 'API integrations and AI assistants' },
+    { href: '/servicii/produse', label: 'Websites, portals and SaaS' },
+    { href: '/servicii/consultanta', label: 'Consultation, audit and maintenance' },
   ],
 };
 
@@ -31,6 +50,7 @@ export default function Nav() {
   const router = useRouter();
   const locale = useLocale() as 'ro' | 'en';
   const items = NAV_ITEMS[locale] ?? NAV_ITEMS.ro;
+  const serviceLinks = SERVICE_LINKS[locale] ?? SERVICE_LINKS.ro;
   const t = COPY[locale] ?? COPY.ro;
   const otherLocale = locale === 'en' ? 'ro' : 'en';
   const [menuOpen, setMenuOpen] = useState(false);
@@ -115,7 +135,7 @@ export default function Nav() {
                 href={item.href}
                 className={isActive(item.href) ? 'is-active' : ''}
               >
-                {item.label}
+                {item.short ?? item.label}
               </Link>
             ))}
             <Link href="/#contact" className="nav-cta">
@@ -163,14 +183,18 @@ export default function Nav() {
               {item.label}
             </a>
           ) : (
-            <Link
-              key={item.id}
-              href={item.href}
-              className={isActive(item.href) ? 'is-active' : ''}
-              onClick={() => closeIfCurrent(item.href)}
-            >
-              {item.label}
-            </Link>
+            <Fragment key={item.id}>
+              <Link
+                href={item.href}
+                className={isActive(item.href) ? 'is-active' : ''}
+                onClick={() => closeIfCurrent(item.href)}
+              >
+                {item.label}
+              </Link>
+              {item.id === 'servicii' && <ul className="mobile-submenu">{serviceLinks.map(link => <li key={link.href}>
+                <Link href={link.href} className={pathname.startsWith(link.href) ? 'is-active' : ''} onClick={() => closeIfCurrent(link.href)}>{link.label}</Link>
+              </li>)}</ul>}
+            </Fragment>
           ))}
           <Link href="/#contact" className="btn btn-primary btn-cta" onClick={() => closeIfCurrent('/#contact')}>
             {t.cta}

@@ -5,7 +5,6 @@ import type { ReactNode } from 'react';
 import { SERVICES, getServiceBySlug, getSteps } from '@/data';
 import Contact from '@/components/sections/Contact';
 import QuoteButton from '@/components/ui/QuoteButton';
-import FaqSection from './FaqSection';
 import PackageHighlight from './PackageHighlight';
 import LandingPage from './LandingPage';
 import ConnectPage from './ConnectPage';
@@ -310,7 +309,6 @@ export default async function ServiceDetailPage({ params }: Props) {
         </li>)}</ol>
       </div></section>}
 
-      <FaqSection items={svc.faq} locale={locale} />
 
       <Contact idx={null} />
     </div>
