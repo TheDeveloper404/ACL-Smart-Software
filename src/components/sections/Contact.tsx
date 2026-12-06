@@ -55,7 +55,7 @@ const COPY = {
 };
 
 /** `idx` = numărul secțiunii pe Acasă; pe paginile de servicii formularul apare fără număr. */
-export default function Contact({ idx = '04 / CONTACT' }: { idx?: string | null }) {
+export default function Contact({ idx = 'CONTACT' }: { idx?: string | null }) {
   const locale = useLocale() as 'ro' | 'en';
   const t = COPY[locale] ?? COPY.ro;
   const [form, setForm] = useState<FormData>(EMPTY);

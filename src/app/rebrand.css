@@ -194,6 +194,18 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .solutions-overview .solution-overview { display: flex; flex-direction: column; gap: 40px; min-height: 0; padding: 64px 0; border: 0; border-top: 1px solid var(--hairline); border-radius: 0; background: none; cursor: default; }
 .solutions-overview .solution-overview:hover { background: none; }
 .solution-overview-head { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 56px); align-items: start; }
+/* Exemplul de flux de pe /servicii: un rând de text, fără chenar (2026-12-06). */
+.solution-example { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; align-self: stretch; width: 100%; margin: 0; padding: 18px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+/* Anulează `.services-index-card p` (globals: max-width 50ch, margin-top), care tăia liniile la jumătate pe desktop. */
+.solution-overview .solution-example { max-width: none; margin-top: 0; }
+.solution-example-label { margin-right: 4px; color: var(--fg-faint); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.solution-example-step { display: inline-flex; align-items: center; gap: 12px; }
+.solution-example-step strong { padding: 7px 16px; border: 1px solid #c8f17766; border-radius: 999px; background: #c8f17712; color: var(--accent); font-size: 17px; font-weight: 600; line-height: 1.2; }
+.solution-example-arrow { color: var(--accent); font-size: 20px; line-height: 1; }
+@media (max-width: 760px) {
+  .solution-example { justify-content: center; text-align: center; }
+  .solution-example-label { flex-basis: 100%; margin-right: 0; }
+}
 .solution-overview-top { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; color: var(--accent); }
 .solution-index { font-size: 14px; color: var(--fg-faint); }
 .solution-overview-copy h2 { max-width: 24ch; font-size: clamp(28px, 2.8vw, 42px); line-height: 1.15; letter-spacing: -.03em; }
