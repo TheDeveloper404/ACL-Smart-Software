@@ -500,3 +500,21 @@ test('Service pages show no delivered projects anywhere', () => {
     assert.ok(!source.includes('/portofoliu') && !source.includes('getCases') && !projectNames.test(source.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '')), file);
   }
 });
+
+test('FAQ page gathers every published question once, grouped by service, with RO/EN parity', () => {
+  // User (2026-12-06): „Fă o pagină separată de FAQ, în care să pui întrebările și răspunsurile”.
+  const page = read('src/app/[locale]/intrebari-frecvente/page.tsx');
+  const lib = read('src/lib/faq.ts');
+  assert.ok(page.includes('getFaqGroups(locale)') && page.includes('idPrefix={`faq-${group.id}`}'), 'groups rendered with unique accordion ids');
+  assert.ok(!page.includes("'@type': 'FAQPage'") && !lib.includes('FAQPage'), 'no FAQPage schema');
+  assert.ok(lib.includes('CONNECT[lang].faq') && lib.includes('service.faq') && lib.includes('PACKAGE_DETAILS[lang][pkg.id]?.faq'), 'all FAQ sources, no new texts');
+  assert.ok(lib.includes('seen.has(key)'), 'duplicates removed');
+  assert.ok(read('src/components/layout/Footer.tsx').includes("href: '/intrebari-frecvente'"), 'footer link');
+  assert.ok(read('src/app/[locale]/servicii/[slug]/FaqSection.tsx').includes('href="/intrebari-frecvente"'), 'service FAQ links to the full page');
+  assert.ok(read('src/app/sitemap.ts').includes("bilingualEntry('/intrebari-frecvente'"), 'sitemap');
+  // Sursele au aceleași întrebări (ca număr) în RO și EN, deci pagina are aceleași grupuri în ambele limbi.
+  const { PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
+  for (const id of Object.keys(PACKAGE_DETAILS.ro)) assert.equal(PACKAGE_DETAILS.ro[id].faq.length, PACKAGE_DETAILS.en[id].faq.length, id);
+  for (const ro of SERVICES) assert.equal(ro.faq.length, SERVICES_EN.find(s => s.slug === ro.slug).faq.length, ro.slug);
+  assert.equal(CONNECT.ro.faq.length, CONNECT.en.faq.length);
+});

@@ -9,9 +9,11 @@ interface FaqItem {
 
 interface Props {
   items: FaqItem[];
+  /** Prefix pentru id-urile răspunsurilor, ca mai multe acordeoane pe aceeași pagină să nu aibă id-uri duble. */
+  idPrefix?: string;
 }
 
-export default function FaqAccordion({ items }: Props) {
+export default function FaqAccordion({ items, idPrefix = 'faq' }: Props) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -23,13 +25,13 @@ export default function FaqAccordion({ items }: Props) {
           data-open={open === i ? 'true' : undefined}
         >
           <dt className="faq-q">
-            <button type="button" aria-expanded={open === i} aria-controls={`faq-answer-${i}`} onClick={() => setOpen(open === i ? null : i)}>
+            <button type="button" aria-expanded={open === i} aria-controls={`${idPrefix}-answer-${i}`} onClick={() => setOpen(open === i ? null : i)}>
             <span className="faq-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             {item.q}
             <span className="toggle" aria-hidden="true">+</span>
             </button>
           </dt>
-          <dd id={`faq-answer-${i}`} className="faq-a" hidden={open !== i}>{item.a}</dd>
+          <dd id={`${idPrefix}-answer-${i}`} className="faq-a" hidden={open !== i}>{item.a}</dd>
         </div>
       ))}
     </dl>
