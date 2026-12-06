@@ -209,6 +209,11 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 @media (max-width: 760px) {
   .solution-example { justify-content: center; text-align: center; }
   .solution-example-label { flex-basis: 100%; margin-right: 0; }
+  /* Cele trei etichete pe un singur rând și pe telefon (cerere proprietar 2026-12-07). */
+  .solution-example { column-gap: 6px; }
+  .solution-example-step { gap: 6px; white-space: nowrap; }
+  .solution-example-step strong { padding: 6px 12px; font-size: 15px; }
+  .solution-example-arrow { font-size: 16px; }
 }
 .solution-overview-top { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; color: var(--accent); }
 .solution-index { font-size: 14px; color: var(--fg-faint); }

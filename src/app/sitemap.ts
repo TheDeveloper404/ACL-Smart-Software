@@ -6,9 +6,9 @@ import { BASE } from '@/lib/seo';
 import { packageDetailPath } from '@/lib/offer';
 
 const SITE_LAUNCH = new Date('2026-10-20');
-// Ultima modificare de conținut: ACL Connect + secțiunile refăcute din Soluții.
-const SOLUTIONS_UPDATE = new Date('2026-12-03');
-const PACKAGES_LAUNCH = new Date('2026-12-06');
+// Ultima modificare de conținut (2026-12-07): meta AI/local, industrii, ACL Connect „Azi / Cu Connect”,
+// pachetul „Migrare de date”, secțiunile vizuale ale pachetelor, FAQ mutat pe pagina dedicată.
+const CONTENT_UPDATE = new Date('2026-12-07');
 
 /**
  * Pentru fiecare path tradus (RO + EN), generăm DOUĂ intrări — una per limbă — fiecare cu
@@ -31,23 +31,23 @@ function bilingualEntry(
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const bilingualRoutes: MetadataRoute.Sitemap = [
-    ...bilingualEntry('', { changeFrequency: 'weekly', priority: 1.0 }, SOLUTIONS_UPDATE),
-    ...bilingualEntry('/despre-noi', { changeFrequency: 'monthly', priority: 0.7 }),
-    ...bilingualEntry('/servicii', { changeFrequency: 'monthly', priority: 0.9 }, SOLUTIONS_UPDATE),
+    ...bilingualEntry('', { changeFrequency: 'weekly', priority: 1.0 }, CONTENT_UPDATE),
+    ...bilingualEntry('/despre-noi', { changeFrequency: 'monthly', priority: 0.7 }, CONTENT_UPDATE),
+    ...bilingualEntry('/servicii', { changeFrequency: 'monthly', priority: 0.9 }, CONTENT_UPDATE),
     ...bilingualEntry('/portofoliu', { changeFrequency: 'monthly', priority: 0.8 }),
-    ...bilingualEntry('/intrebari-frecvente', { changeFrequency: 'monthly', priority: 0.6 }, new Date('2026-12-06')),
-    ...bilingualEntry(`/servicii/${CONNECT_SLUG}`, { changeFrequency: 'monthly', priority: 0.9 }, SOLUTIONS_UPDATE),
-    ...SERVICES.flatMap((s) => bilingualEntry(`/servicii/${s.slug}`, { changeFrequency: 'monthly', priority: 0.85 }, SOLUTIONS_UPDATE)),
+    ...bilingualEntry('/intrebari-frecvente', { changeFrequency: 'monthly', priority: 0.7 }, CONTENT_UPDATE),
+    ...bilingualEntry(`/servicii/${CONNECT_SLUG}`, { changeFrequency: 'monthly', priority: 0.9 }, CONTENT_UPDATE),
+    ...SERVICES.flatMap((s) => bilingualEntry(`/servicii/${s.slug}`, { changeFrequency: 'monthly', priority: 0.85 }, CONTENT_UPDATE)),
     // Paginile separate ale pachetelor (2026-12-06); `integration` are /servicii/connect.
     ...SERVICES.flatMap((s) => s.packages.flatMap(pkg => {
       const path = packageDetailPath(s.slug, pkg.id);
-      return path ? bilingualEntry(path, { changeFrequency: 'monthly', priority: 0.8 }, PACKAGES_LAUNCH) : [];
+      return path ? bilingualEntry(path, { changeFrequency: 'monthly', priority: 0.8 }, CONTENT_UPDATE) : [];
     })),
   ];
 
   // Landing-urile există doar în RO: fără `alternates`, ca să nu promitem o variantă EN.
   const roOnlyRoutes: MetadataRoute.Sitemap = LANDINGS.map(l => ({
-    url: `${BASE}/servicii/${l.slug}`, lastModified: SOLUTIONS_UPDATE, changeFrequency: 'monthly', priority: 0.85,
+    url: `${BASE}/servicii/${l.slug}`, lastModified: CONTENT_UPDATE, changeFrequency: 'monthly', priority: 0.85,
   }));
 
   // Paginile legale au `noindex` (LEGAL_ROBOTS), deci nu intră în sitemap.
