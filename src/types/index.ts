@@ -26,6 +26,12 @@ export interface Service {
   title: string;
   /** Situația clientului, afișată ca titlu de grup pe /servicii. */
   need: string;
+  /** Pachetul din celula mare a bento-ului (2×2). */
+  feature: string;
+  /** O problemă reală per pachet, „înainte → după”; prima linie a fiecărei celule bento. */
+  problems: { pkg: string; before: string; after: string }[];
+  /** Un fapt deja publicat, afișat ca celulă scurtă în „Ce probleme rezolvăm”. */
+  fact: { value: string; label: string };
   short: string;
   tags: string[];
   tagline: string;
@@ -38,6 +44,16 @@ export interface Service {
   seo: { title: string; description: string };
 }
 
+/** Conținutul paginii separate a unui pachet (`/servicii/<categorie>/<slug>`). */
+export interface PackageDetail {
+  intro: string;
+  forWho: string[];
+  steps: { title: string; text: string }[];
+  excludes: string[];
+  faq: { q: string; a: string }[];
+  seo: { title: string; description: string };
+}
+
 export interface Case {
   slug: string;
   tag: string;
@@ -45,6 +61,10 @@ export interface Case {
   label: string;
   title: string;
   desc: string;
+  /** Problema clientului, afișată în /portofoliu (2026-12-06; de confirmat de proprietar). */
+  problem: string;
+  /** Cum am rezolvat: funcțiile și integrările reale ale proiectului. */
+  how: string[];
   services: string[];
   results: { n: string; l: string }[];
   image?: string;
@@ -91,8 +111,6 @@ export interface Landing {
   scenarios: { title: string; text: string }[];
   deliverables: string[];
   offers: { service: string; pkg: string }[];
-  /** Slug-uri din CASES, afișate ca „Din portofoliu”. */
-  cases: string[];
   faq: { q: string; a: string }[];
 }
 

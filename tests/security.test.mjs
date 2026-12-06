@@ -26,6 +26,7 @@ for(const[label,payload]of[
  ['oversized message',{...valid,message:'x'.repeat(5001)}],['newline email',{...valid,email:'test@example.com\nBcc:other@example.com'}],
  ['object company',{...valid,company:{}}],['oversized company',{...valid,company:'x'.repeat(201)}],
  ['numeric budget',{...valid,budget:2000}],['oversized budget',{...valid,budget:'x'.repeat(101)}],
+ ['object interest',{...valid,interest:{}}],['oversized interest',{...valid,interest:'x'.repeat(151)}],
  ['invalid honeypot',{...valid,_hp:true}],['null body',null],['array body',[]]
 ])test('Contact rejects '+label+' without sending',async()=>{const f=fixture();assert.equal((await f.post(request(payload))).status,400);assert.equal(f.messages.length,0);});
 test('Valid contact escapes HTML, strips header newlines and uses the fixed recipient',async()=>{
@@ -35,6 +36,10 @@ test('Valid contact escapes HTML, strips header newlines and uses the fixed reci
 });
 test('Contact accepts omitted optional fields',async()=>{const f=fixture();assert.equal((await f.post(request({name:valid.name,email:valid.email,message:valid.message}))).status,200);assert.equal(f.messages.length,1);});
 test('Honeypot never reaches the email provider',async()=>{const f=fixture();assert.equal((await f.post(request({_hp:'bot'}))).status,200);assert.equal(f.messages.length,0);});
+test('Selected package is escaped into the email and stays out of the subject',async()=>{
+ const f=fixture();assert.equal((await f.post(request({...valid,interest:'<b>Magazin online</b>\nBcc:x'}))).status,200);
+ const mail=f.messages[0];assert.match(mail.html,/Pachet/);assert.match(mail.html,/&lt;b&gt;Magazin online/);assert.doesNotMatch(mail.html,/<b>Magazin/);assert.doesNotMatch(mail.subject,/Magazin/);
+});
 test('Malformed JSON returns 400 with no transport or internal details',async()=>{const f=fixture();const r=await f.post(new Request('http://localhost/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:'{'}));assert.equal(r.status,400);assert.equal(f.messages.length,0);assert.deepEqual(await r.json(),{error:'Date invalide.'});});
 for(const[label,body,headers]of[
  ['declared length',valid,{'content-length':'65537'}],

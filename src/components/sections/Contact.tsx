@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useLocale } from 'next-intl';
 import MotionSurface from '@/components/ui/MotionSurface';
 import { Link } from '@/i18n/navigation';
 import GlyphField from '@/components/ui/GlyphField';
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
 import { track } from '@vercel/analytics';
+import { QUOTE_EVENT } from '@/components/ui/QuoteButton';
 
 type FormData = {
   name: string;
@@ -14,20 +15,22 @@ type FormData = {
   company: string;
   message: string;
   budget: string;
+  interest: string;
   _hp: string;
 };
 
-const EMPTY: FormData = { name: '', email: '', company: '', message: '', budget: '', _hp: '' };
+const EMPTY: FormData = { name: '', email: '', company: '', message: '', budget: '', interest: '', _hp: '' };
 
 const COPY = {
   ro: {
-    idx: '04 / CONTACT', eyebrow: 'Spune-ne despre proiect', h2: <>Hai să <em>vorbim</em>.</>,
+    eyebrow: 'Spune-ne despre proiect', h2: <>Hai să <em>vorbim</em>.</>,
     intro: 'Ai o idee, un proces de automatizat sau o aplicație de îmbunătățit? Spune-ne ce vrei să rezolvi. Răspundem în 24 de ore lucrătoare.',
     formTitle: 'Povestește-ne despre proiect', formNote: 'Câteva detalii sunt suficiente pentru a începe discuția.',
     email: 'Email', phone: 'Telefon',
     name: 'Nume', namePh: 'Andrei Popescu', emailPh: 'andrei@firma.ro',
     company: 'Companie', companyPh: 'Numele firmei (opțional)',
     budget: 'Buget estimat', budgets: ['Sub 1.200 €', '1.200–2.500 €', '2.500–5.000 €', '5.000–10.000 €', '10.000+ €', 'Discutăm'],
+    interest: 'Pachet ales', clearInterest: 'Șterge pachetul ales',
     message: 'Despre proiect', messagePh: 'Ce vrei să construiești? Care e problema reală?',
     hint: '↵ Răspuns în 24h', submit: 'Trimite mesaj',
     privacy: <>Folosim datele din formular pentru a-ți răspunde și, dacă ceri, pentru a pregăti o ofertă. Detalii în <Link href="/politica-confidentialitate">Politica de confidențialitate</Link>.</>,
@@ -35,13 +38,14 @@ const COPY = {
     received: (email: string) => <>Am primit mesajul. Revenim în maxim 24 de ore lucrătoare la <strong>{email}</strong>.</>,
   },
   en: {
-    idx: '04 / CONTACT', eyebrow: 'Tell us about your project', h2: <>Let’s <em>talk</em>.</>,
+    eyebrow: 'Tell us about your project', h2: <>Let’s <em>talk</em>.</>,
     intro: 'Have an idea, a process to automate or an application to improve? Tell us what you need to solve. We reply within 24 business hours.',
     formTitle: 'Tell us about your project', formNote: 'A few details are enough to start the conversation.',
     email: 'Email', phone: 'Phone',
     name: 'Name', namePh: 'John Smith', emailPh: 'john@company.com',
     company: 'Company', companyPh: 'Company name (optional)',
     budget: 'Estimated budget', budgets: ['Under €1,200', '€1,200–2,500', '€2,500–5,000', '€5,000–10,000', '€10,000+', 'Let’s discuss'],
+    interest: 'Selected package', clearInterest: 'Remove the selected package',
     message: 'About the project', messagePh: 'What do you want to build? What’s the real problem?',
     hint: '↵ Response within 24h', submit: 'Send message',
     privacy: <>We use the form data to reply to you and, if you ask, to prepare an offer. Details in our <Link href="/politica-confidentialitate">Privacy Policy</Link>.</>,
@@ -50,13 +54,24 @@ const COPY = {
   },
 };
 
-export default function Contact() {
+/** `idx` = numărul secțiunii pe Acasă; pe paginile de servicii formularul apare fără număr. */
+export default function Contact({ idx = '04 / CONTACT' }: { idx?: string | null }) {
   const locale = useLocale() as 'ro' | 'en';
   const t = COPY[locale] ?? COPY.ro;
   const [form, setForm] = useState<FormData>(EMPTY);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+
+  // „Cere ofertă” din aceeași pagină precompletează pachetul (vezi QuoteButton).
+  useEffect(() => {
+    const select = (event: Event) => {
+      const pkg = (event as CustomEvent<unknown>).detail;
+      if (typeof pkg === 'string') setForm(current => ({ ...current, interest: pkg.slice(0, 150) }));
+    };
+    window.addEventListener(QUOTE_EVENT, select);
+    return () => window.removeEventListener(QUOTE_EVENT, select);
+  }, []);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -89,7 +104,7 @@ export default function Contact() {
       <div className="wrap">
         <div className="section-head">
           <div className="label-col">
-            <div className="idx">{t.idx}</div>
+            {idx && <div className="idx">{idx}</div>}
             <div className="eyebrow">{t.eyebrow}</div>
           </div>
           <h2>{t.h2}</h2>
@@ -110,6 +125,10 @@ export default function Contact() {
               </div>
             ) : (
               <>
+                {form.interest && <div className="field interest-field">
+                  <span className="interest-label">{t.interest}</span>
+                  <span className="interest-chip"><strong>{form.interest}</strong><button type="button" onClick={() => setForm({ ...form, interest: '' })} aria-label={t.clearInterest}>×</button></span>
+                </div>}
                 <div className="field-row">
                   <div className="field">
                     <label htmlFor="f-name">{t.name}</label>

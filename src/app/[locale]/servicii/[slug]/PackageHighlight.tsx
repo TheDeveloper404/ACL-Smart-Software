@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 export default function PackageHighlight() {
   useEffect(() => {
     const apply = () => {
+      // Cardurile pachetelor (`.pkg-card`), ținta ancorelor din tabelul comparativ.
       document.querySelectorAll('.pkg-card.is-targeted').forEach(card => card.classList.remove('is-targeted'));
       const id = decodeURIComponent(window.location.hash.slice(1));
       if (!id) return;

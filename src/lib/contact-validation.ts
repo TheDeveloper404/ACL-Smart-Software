@@ -6,6 +6,8 @@ export interface ContactMessage {
   message: string;
   company: string;
   budget: string;
+  /** Pachetul ales din butonul „Cere ofertă” (numele afișat). */
+  interest: string;
 }
 
 export type ValidContact =
@@ -51,7 +53,7 @@ export async function readContactJson(request: Request): Promise<unknown> {
 export function validateContactInput(input: unknown): ValidContact | null {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
   const body = input as Record<string, unknown>;
-  const { name, email, message, company, budget, _hp } = body;
+  const { name, email, message, company, budget, interest, _hp } = body;
   if (_hp !== undefined && (typeof _hp !== 'string' || _hp.length > 200)) return null;
   // Honeypot responses do not reach the email transport.
   if (typeof _hp === 'string' && _hp.trim()) return { kind: 'honeypot' };
@@ -61,12 +63,14 @@ export function validateContactInput(input: unknown): ValidContact | null {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return null;
   if (company !== undefined && (typeof company !== 'string' || company.length > 200)) return null;
   if (budget !== undefined && (typeof budget !== 'string' || budget.length > 100)) return null;
+  if (interest !== undefined && (typeof interest !== 'string' || interest.length > 150)) return null;
   return {
     kind: 'message',
     value: {
       name: name.trim(), email: email.trim(), message: message.trim(),
       company: typeof company === 'string' ? company.trim() : '',
       budget: typeof budget === 'string' ? budget.trim() : '',
+      interest: typeof interest === 'string' ? interest.trim() : '',
     },
   };
 }

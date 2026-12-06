@@ -58,6 +58,7 @@ async function page(route) {
     const solutions = texts.get('/servicii');
     // User: "PE LANGA faptul ca e greu de citit si sunt 100 de mii de carduri".
     assert.equal((solutions.match(/class="services-index-card solution-overview"/g) || []).length, 3);
+    assert.doesNotMatch(solutions, /\/portofoliu/);
     assert.doesNotMatch(solutions, /solutions-guide-section|integration-map/);
     // User: "animatia aia din partea de sus, nu prea are sens" -> carusel de logo-uri.
     assert.match(solutions, /class="motion-surface logo-marquee"/);
@@ -89,7 +90,6 @@ async function page(route) {
     assert.match(home, /terminal-bar/);
     assert.match(home, /contact-direct/);
     assert.match(home, /footer-compact/);
-    assert.equal((home.match(/class="featured-project home-project"/g) || []).length, 3);
     assert.equal((home.match(/id="journey-tab-/g) || []).length, 6);
     const processPanels = Array.from(home.matchAll(/<div\b[^>]*id="journey-panel-(\d+)"[^>]*>/g));
     assert.equal(processPanels.length, 6);
@@ -117,24 +117,8 @@ async function page(route) {
 
 
     assert.doesNotMatch(home, /class="tech|class="about/);
-    const highlights = Array.from(home.matchAll(/<a\b[^>]*class="featured-project home-project"[^>]*>/g), match => match[0].match(/href="([^"]+)"/)[1]);
-    assert.deepEqual(highlights, [prefix + '/portofoliu#proiect-detalia', prefix + '/portofoliu#proiect-seminar', prefix + '/portofoliu#proiect-meridian-transconstruct']);
-    assert.equal((home.match(/class="bento-project-image"/g) || []).length, 3);
-    assert.match(home, /home-project-grid home-bento/);
-    assert.equal((home.match(/class="home-bento-fact(?: home-bento-fact--accent)?"/g) || []).length, 3);
-    assert.doesNotMatch(home, /\+40%|project-preview-stage/);
-    assert.doesNotMatch(home, /home-bento-fact--accent/);
-    assert.match(home, locale === 'en' ? /Real projects. Direct contact./ : /Lucrări reale. Contact direct./);
-    const explanations = Array.from(home.matchAll(/<a\b[^>]*class="home-bento-fact(?: home-bento-fact--accent)?"[^>]*>/g), match => match[0].match(/href="([^"]+)"/)[1]);
-    assert.deepEqual(explanations, highlights);
-    const functions = Array.from(home.matchAll(/<a\b[^>]*class="bento-project-detail"[^>]*>/g), match => match[0].match(/href="([^"]+)"/)[1]);
-    assert.deepEqual(functions, highlights);
-    assert.equal((home.match(/The need we addressed|Nevoia rezolvată/g) || []).length, 3);
-    assert.match(home, locale === "en" ? /3 roles/ : /3 roluri/);
-    assert.match(home, locale === "en" ? /Access to courses/ : /Acces la cursuri/);
-    assert.match(home, locale === "en" ? /Quote requests/ : /Cereri de ofertă/);
-    assert.match(home, locale === 'en' ? /Different roles. Shared solutions./ : /Roluri diferite. Soluții împreună./);
-    assert.match(home, locale === 'en' ? /Courses. Materials. One portal./ : /Cursuri. Materiale. Un singur portal./);
+    // 2026-12-06: „Ce am construit” s-a mutat în /portofoliu (problema, ce am construit, cum).
+    assert.doesNotMatch(home, /home-project|featured-project|\/portofoliu#proiect-/);
     assert.doesNotMatch(home, /device-laptop|device-tablet|device-phone|home-project-arrow/);
     const portfolio = texts.get('/portofoliu');
     assert.equal((portfolio.match(/class="case"/g) || []).length, 6);
@@ -143,7 +127,8 @@ async function page(route) {
     assert.match(portfolio, locale === 'en' ? /Student and teacher portal/ : /Portal pentru studenți și profesori/);
     assert.match(portfolio, /href="https:\/\/seminarulteologicfiladelfia.ro\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
     assert.match(home, new RegExp('href="' + prefix + '/portofoliu"'));
-    assert.match(home, locale === 'en' ? /Professional platform for construction/ : /Platformă profesională pentru construcții/);
+    assert.match(portfolio, locale === 'en' ? /The problem/ : /Problema/);
+    assert.equal((portfolio.match(/class="case-how"/g) || []).length, 6);
     assert.match(home, /class="contact-form-head"/);
     assert.match(home, /<fieldset[^>]*class="field budget-field"/);
     const about = texts.get('/despre-noi');
@@ -153,7 +138,7 @@ async function page(route) {
     assert.match(about, locale === 'en' ? /the same client, two projects/ : /același client, două proiecte/);
     assert.doesNotMatch(about, /studio|independent|În proiectele noastre|In our projects/i);
     assert.match(about, locale === 'en' ? /IT Custom and FlotaPro/ : /IT Custom și FlotaPro/);
-    assert.equal(['ai', 'produse', 'consultanta'].reduce((count, slug) => count + (texts.get('/servicii/' + slug).match(/class="pkg-card rise"/g) || []).length, 0), 10);
+    assert.equal(['ai', 'produse', 'consultanta'].reduce((count, slug) => count + (texts.get('/servicii/' + slug).match(/class="pkg-card rise"/g) || []).length, 0), 13);
     assert.match(texts.get('/servicii/ai'), locale === 'en' ? /Request a quote/ : /Cere ofertă/);
     assert.match(about, locale === 'en' ? /Who we work with/ : /Cu cine lucrăm/);
     assert.match(about, /industry-map/);
@@ -176,9 +161,8 @@ async function page(route) {
     }
     // User: "eventual uneste cele doua pagini intr-una, chiar daca sunt mai putine servicii, important e sa fie ce putem livra. Dar cumva sa se deosebeasca ce ineamna integrare API si AI"
     for (const slug of ['ai', 'produse', 'consultanta']) {
-      assert.match(solutions, new RegExp('id="solution-' + slug + '"'));
       const backLink = texts.get('/servicii/' + slug).match(/<a\b[^>]*class="svc-back"[^>]*>/)?.[0];
-      assert.ok(backLink?.includes('href="' + prefix + '/servicii#solution-' + slug + '"'), 'Back link must reach its visible category');
+      assert.ok(backLink?.includes('href="' + prefix + '/servicii"'), 'Back link opens /servicii at the top (2026-12-06)');
       assert.ok(solutions.includes('href="' + prefix + '/servicii/' + slug + '"'), 'Overview must link to its detail page');
     }
     assert.doesNotMatch(solutions, /role="tabpanel"|solution-tab-|servicii\/infrastructura/);
@@ -196,8 +180,8 @@ async function page(route) {
     assert.equal((combined.match(/class="flow-strip"/g) || []).length, 3);
     assert.match(combined, locale === 'en' ? /API integrations and automation/ : /Integrări API și automatizări/);
     assert.match(combined, locale === 'en' ? /AI assistants/ : /Asistenți AI/);
-    for (const id of ['integration', 'customer-assistant', 'shop-assistant']) assert.ok(combined.includes('id="' + id + '"'));
-    assert.equal((combined.match(/class="pkg-card rise"/g) || []).length, 3);
+    for (const id of ['integration', 'customer-assistant', 'shop-assistant', 'ai-readiness']) assert.ok(combined.includes('id="' + id + '"'));
+    assert.equal((combined.match(/class="pkg-card rise"/g) || []).length, 4);
     // User: "Carduri de pret + tabel comparativ": tabelul apare doar pe produse.
     assert.match(texts.get('/servicii/produse'), /class="pkg-compare"/);
     assert.doesNotMatch(combined + texts.get('/servicii/consultanta'), /class="pkg-compare"/);

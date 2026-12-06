@@ -2,8 +2,9 @@ import { Link } from '@/i18n/navigation';
 import type { Service } from '@/types';
 import ServiceIcon from '@/components/ui/ServiceIcon';
 import MotionSurface from '@/components/ui/MotionSurface';
+import QuoteButton from '@/components/ui/QuoteButton';
 import { FlowStrip, type FlowStep } from '@/components/sections/Integrations';
-import { offerPrice, packageHref, packagePage } from '@/lib/offer';
+import { offerPrice, packageHref } from '@/lib/offer';
 import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 
 // Un exemplu concret per categorie, în locul descrierilor generale.
@@ -20,10 +21,14 @@ const FLOWS: Record<string, Record<string, FlowStep[]>> = {
   },
 };
 
+/**
+ * /servicii cu carduri (stilul readus la cererea proprietarului, 2026-12-06): trei grupuri pe nevoia
+ * clientului, un exemplu de flux și un card pentru fiecare pachet, care duce la pagina dedicată a pachetului.
+ */
 export default function ServicesExplorer({ services, locale }: { services: Service[]; locale: string }) {
   const en = locale === 'en';
   const flows = en ? FLOWS.en : FLOWS.ro;
-  if (!services.length) return <p>{en ? 'Tell us what you need and we will discuss the options.' : 'Spune-ne ce ai nevoie si discutam optiunile.'} <Link href="/#contact">{en ? 'Contact us' : 'Contacteaza-ne'}</Link></p>;
+  if (!services.length) return <p>{en ? 'Tell us what you need and we will discuss the options.' : 'Spune-ne ce ai nevoie și discutăm opțiunile.'} <QuoteButton>{en ? 'Contact us' : 'Contactează-ne'}</QuoteButton></p>;
   return <MotionSurface className="solutions-overview">
     {services.map((service, i) => <article key={service.slug} className="services-index-card solution-overview" id={'solution-' + service.slug}>
       <div className="solution-overview-head">
@@ -33,7 +38,7 @@ export default function ServicesExplorer({ services, locale }: { services: Servi
       </div>
       {flows[service.slug] && <FlowStrip steps={flows[service.slug]} label={en ? 'Example' : 'Exemplu'} />}
       <ul className="solution-packages">{service.packages.map(pkg => <li key={pkg.id}><Link href={packageHref(service.slug, pkg)}>
-        <span className="solution-package-name">{packagePage(service.slug, pkg.id) && <span className="solution-package-badge">ACL Connect</span>}{pkg.name}</span>
+        <span className="solution-package-name">{pkg.name}</span>
         <span className="solution-package-price">{offerPrice(pkg.from) ? <>{en ? 'from ' : 'de la '}<strong>{pkg.from}</strong></> : <><strong>{pkg.from}</strong><small>{en ? 'based on complexity' : 'în funcție de complexitate'}</small></>}</span>
         <ArrowRightIcon size={20} aria-hidden="true" />
       </Link></li>)}</ul>

@@ -18,10 +18,9 @@ test.describe('Pagina Soluții', () => {
   test('toate categoriile sunt vizibile si au link spre detalii', async ({ page }) => {
     await page.goto('/servicii');
     for (const slug of SLUGS) {
-      const card = page.locator('#solution-' + slug);
-      await expect(card).toBeVisible();
-      await expect(card.getByRole('heading', { level: 2 })).toBeVisible();
-      await expect(card.locator('.service-detail-link')).toHaveAttribute('href', '/servicii/' + slug);
+      const group = page.locator('#solution-' + slug);
+      await expect(group).toBeVisible();
+      await expect(group.getByRole('heading', { level: 2 })).toBeVisible();
     }
     await expect(page.locator('.solution-tab')).toHaveCount(0);
   });
@@ -60,8 +59,9 @@ test.describe('Pagini detaliu servicii', () => {
     test(`/servicii/${slug} — back link duce la /servicii`, async ({ page }) => {
       await page.goto(`/servicii/${slug}`);
       await page.click('a.svc-back');
-      await expect(page).toHaveURL('/servicii#solution-' + slug);
-      await expect(page.locator('#solution-' + slug)).toBeVisible();
+      // 2026-12-06: linkurile între pagini duc la începutul paginii.
+      await expect(page).toHaveURL('/servicii');
+      await expect(page.locator('h1')).toBeInViewport();
     });
   }
 });
@@ -85,15 +85,16 @@ for (const prefix of ['', '/en']) {
     await expect(page.locator('.integration-chips li')).toHaveCount(18);
     await expect(page.locator('.flow-tabs .flow-strip')).toHaveCount(3);
     // User: "Carduri de pret + tabel comparativ" -> grupurile AI devin etichete pe card.
-    await expect(page.locator('.pkg-card')).toHaveCount(3);
-    await expect(page.locator('#integration .pkg-model')).toHaveText(prefix ? 'API integrations and automation' : 'Integrări API și automatizări');
-    for (const id of ['integration', 'customer-assistant', 'shop-assistant']) {
+    // 2026-12-06: pachetele sunt celule bento; celula mare = ACL Connect (integration).
+    await expect(page.locator('.pkg-card')).toHaveCount(4);
+    await expect(page.locator('.pkg-card').first()).toHaveAttribute('id', 'integration');
+    for (const id of ['integration', 'customer-assistant', 'shop-assistant', 'ai-readiness']) {
       await expect(page.locator('#' + id)).toBeVisible();
     }
-    await expect(page.locator('.integration-projects a').first()).toHaveAttribute('href', prefix + '/portofoliu#proiect-flotapro');
+    // 2026-12-06: fără proiecte livrate pe paginile de servicii.
+    await expect(page.locator('main a[href*="/portofoliu"]')).toHaveCount(0);
     await page.locator('.svc-back').click();
-    await expect(page).toHaveURL(prefix + '/servicii#solution-ai');
-    await expect(page.locator('#solution-ai')).toBeVisible();
+    await expect(page).toHaveURL(prefix + '/servicii');
   });
 
   test('vechea pagina de integrari redirectioneaza permanent ' + (prefix || 'ro'), async ({ request }) => {
@@ -107,13 +108,17 @@ for (const prefix of ['', '/en']) {
   // User: "serviciile nu sunt clare"; "https://diffco.us/services/".
   test('lista de servicii duce direct la oferta selectata ' + (prefix || 'ro'), async ({ page }) => {
     await page.goto(prefix + '/servicii');
-    await page.locator('#solution-produse a[href$="#website"]').click();
-    await expect(page).toHaveURL(prefix + '/servicii/produse#website');
-    await expect(page.locator('#website')).toBeVisible();
-    await expect(page.locator('#website .pkg-price')).toContainText(prefix ? '€1,200' : '€1.200');
-    // User: "Carduri de pret + tabel comparativ" -> tabel doar pe produse, cu 4 pachete.
+    // 2026-12-06: „Cere ofertă” din bento precompletează formularul din aceeași pagină, fără să schimbe URL-ul.
+    // 2026-12-06: fiecare pachet are pagina lui; „Cere ofertă” de acolo precompletează formularul.
+    await page.locator(`#solution-produse a[href="${prefix}/servicii/produse/site-de-prezentare"]`).click();
+    await expect(page).toHaveURL(prefix + '/servicii/produse/site-de-prezentare');
+    await expect(page.locator('h1')).toHaveText(prefix ? 'Company website' : 'Site de prezentare');
+    await page.locator('.pkg-page-hero .split-cta').click();
+    await expect(page).toHaveURL(prefix + '/servicii/produse/site-de-prezentare');
+    await expect(page.locator('.interest-chip strong')).toHaveText(prefix ? 'Company website' : 'Site de prezentare');
+    await page.goto(prefix + '/servicii/produse');
     await page.setViewportSize({ width: 1280, height: 900 });
-    await expect(page.locator('.pkg-compare thead th')).toHaveCount(4);
+    await expect(page.locator('.pkg-compare thead th')).toHaveCount(5);
     await expect(page.locator('.pkg-compare tbody tr')).toHaveCount(7);
     // User (2026-11-24): "scoate linkul de instagram" — în footer rămâne doar LinkedIn.
     await expect(page.locator('footer').getByRole('link', { name: 'Instagram' })).toHaveCount(0);

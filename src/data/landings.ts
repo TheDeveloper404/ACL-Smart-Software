@@ -40,7 +40,6 @@ export const LANDINGS: Landing[] = [
       { service: 'produse', pkg: 'mvp-saas' },
       { service: 'produse', pkg: 'product-mvp' },
     ],
-    cases: ['seminarul-teologic-filadelfia', 'flotapro', 'detalia'],
     faq: [
       { q: 'Cât costă o aplicație web la comandă?', a: 'O aplicație web sau un portal pornește de la €3.500 pentru fluxurile principale și rolurile agreate, iar un produs SaaS de la €4.500. Prețul final depinde de funcții, integrări și conținut și îl stabilim după ce clarificăm prima versiune.' },
       { q: 'Cât durează dezvoltarea?', a: 'Orientativ, 5–8 săptămâni pentru o aplicație web sau un portal și 6–10 săptămâni pentru prima versiune a unui produs SaaS. Termenul exact apare în ofertă, după definirea scopului.' },
@@ -79,7 +78,6 @@ export const LANDINGS: Landing[] = [
       'Documentarea fluxului și a accesurilor folosite',
     ],
     offers: [{ service: 'ai', pkg: 'integration' }],
-    cases: ['itcustom', 'flotapro'],
     faq: [
       { q: 'Cât costă o integrare API?', a: 'Depinde de aplicațiile implicate și de numărul de pași din flux. Verificăm întâi API-urile și conectorii disponibili, apoi îți trimitem oferta. Abonamentele serviciilor externe (n8n, Make, facturare) se discută separat.' },
       { q: 'Puteți conecta orice aplicație?', a: 'Depinde de accesul oferit de fiecare aplicație și de acțiunile disponibile. Verificăm API-urile, conectorii și permisiunile înainte să confirmăm ce putem livra.' },
@@ -123,7 +121,6 @@ export const LANDINGS: Landing[] = [
       { service: 'consultanta', pkg: 'security-audit' },
       { service: 'consultanta', pkg: 'project-consultation' },
     ],
-    cases: [],
     faq: [
       { q: 'Preluați aplicații construite de alții?', a: 'Da. Pornim cu o evaluare a codului, a accesurilor și a găzduirii. După evaluare îți spunem ce putem prelua și ce recomandăm să reparăm întâi.' },
       { q: 'Cât costă mentenanța?', a: 'Mentenanța pornește de la €500 pe lună. Activitățile, timpul alocat și disponibilitatea se stabilesc în ofertă; nu include intervenții nelimitate.' },

@@ -1,8 +1,9 @@
 import { Link } from '@/i18n/navigation';
-import { getCases, getServiceBySlug } from '@/data';
+import { getServiceBySlug } from '@/data';
 import { offerPrice, packagePage } from '@/lib/offer';
 import type { Landing, ServicePackage } from '@/types';
-import ContactStrip from '@/components/sections/ContactStrip';
+import Contact from '@/components/sections/Contact';
+import QuoteButton from '@/components/ui/QuoteButton';
 import RecommendedPackages from '@/components/sections/RecommendedPackages';
 import GlyphField from '@/components/ui/GlyphField';
 import JsonLd from '@/components/seo/JsonLd';
@@ -19,7 +20,6 @@ export default function LandingPage({ landing }: { landing: Landing }) {
     const found = getServiceBySlug('ro', service)?.packages.find(p => p.id === pkg);
     return found ? [{ service, pkg: found }] : [];
   });
-  const cases = getCases('ro').filter(c => landing.cases.includes(c.slug));
   const url = `${BASE}/servicii/${landing.slug}`;
   const lead = packages[0]?.pkg;
 
@@ -73,7 +73,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
             {lead && <div className="svc-pricing-card">
               <div className="from">{offerPrice(lead.from) ? 'Preț de pornire' : lead.name}</div>
               <div className="price">{lead.from}</div>
-              <Link href="/#contact" className="cta" data-track="service_cta" data-service={landing.slug}>Discutăm proiectul →</Link>
+              <QuoteButton className="cta" service={landing.slug}>Discutăm proiectul →</QuoteButton>
               <p className="svc-price-note">{lead.priceNote}</p>
             </div>}
           </div>
@@ -99,18 +99,12 @@ export default function LandingPage({ landing }: { landing: Landing }) {
       {packages.length > 0 && <section className="svc-section" aria-labelledby="offers-title"><div className="wrap">
         <div className="svc-section-head"><h2 id="offers-title">Pachete <em>și prețuri</em></h2></div>
         <ul className="landing-offers">{packages.map(({ service, pkg }) => <OfferRow key={pkg.id} service={service} pkg={pkg} slug={landing.slug} />)}</ul>
-        {cases.length > 0 && <div className="landing-cases">
-          <p className="eyebrow">Din portofoliu</p>
-          <ul>{cases.map(project => <li key={project.slug}>
-            <Link href={`/portofoliu#proiect-${project.slug}`} className="text-link"><span className="landing-case-label">{project.label}</span> {project.title} <span aria-hidden="true">→</span></Link>
-          </li>)}</ul>
-        </div>}
       </div></section>}
 
       <FaqSection items={landing.faq} locale="ro" />
 
       <RecommendedPackages locale="ro" slug={landing.slug} />
-      <ContactStrip />
+      <Contact idx={null} />
     </div>
   );
 }
@@ -121,12 +115,12 @@ function OfferRow({ service, pkg, slug }: { service: string; pkg: ServicePackage
   const page = packagePage(service, pkg.id);
   return <li className="landing-offer">
     <div>
-      <h3><Link href={page ?? `/servicii/${service}#${pkg.id}`}>{pkg.name}</Link></h3>
+      <h3><Link href={page ?? `/servicii/${service}`}>{pkg.name}</Link></h3>
       <p>{pkg.deliverable}</p>
     </div>
     <div className="landing-offer-price">{priced && <span className="pkg-from">de la</span>} {pkg.from}<small>{priced ? pkg.duration : 'Estimare după discuție'}</small></div>
     {page
       ? <Link href={page} className="pkg-cta">Vezi ACL Connect <span aria-hidden="true">→</span></Link>
-      : <Link href="/#contact" className="pkg-cta" data-track="service_cta" data-service={slug}>{priced ? 'Cere ofertă' : 'Discutăm detaliile'} <span aria-hidden="true">→</span></Link>}
+      : <QuoteButton pkg={pkg.name} className="pkg-cta" service={slug}>{priced ? 'Cere ofertă' : 'Discutăm detaliile'} <span aria-hidden="true">→</span></QuoteButton>}
   </li>;
 }

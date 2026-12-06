@@ -74,7 +74,6 @@ export default async function RootLayout({ children, params }: { children: React
   return (
     <html
       lang={locale}
-      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${interTight.variable}`}
     >
       <body suppressHydrationWarning data-palette="lime" data-mode="dark" data-font="grotesk" data-density="comfortable">

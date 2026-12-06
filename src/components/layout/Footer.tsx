@@ -34,7 +34,7 @@ export default function Footer() {
           <div className="brand-mark" style={{ width: 36, height: 36, fontSize: 13, fontFamily: 'var(--font-mono)', letterSpacing: '-0.05em' }} aria-hidden="true">&gt;_</div>
           <div className="brand-name"><span className="brand-acl">ACL</span> <span className="sub">Smart Software</span></div>
         </Link>
-        <p>{en ? 'AI, automation and custom software.' : 'AI, automatizări și software la comandă.'}</p>
+        <p>{en ? 'Smart software. Simple business.' : 'Software smart. Afaceri simple.'}</p>
       </div>
       <div className="footer-col"><h2>{en ? 'Solutions' : 'Soluții'}</h2><ul>{solutions.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></div>
       <div className="footer-col"><h2>{en ? 'Company' : 'Companie'}</h2><ul>{company.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul></div>

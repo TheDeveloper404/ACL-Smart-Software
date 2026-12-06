@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/navigation';
 import { CONNECT, CONNECT_SLUG } from '@/data/connect';
-import ContactStrip from '@/components/sections/ContactStrip';
+import Contact from '@/components/sections/Contact';
+import QuoteButton from '@/components/ui/QuoteButton';
 import RecommendedPackages from '@/components/sections/RecommendedPackages';
 import { FlowStrip } from '@/components/sections/Integrations';
 import MotionSurface from '@/components/ui/MotionSurface';
@@ -52,7 +53,7 @@ export default function ConnectPage({ locale }: { locale: string }) {
                 <div className="meta-row"><span className="k">{en ? 'Timeline' : 'Durată'}</span><span className="v">{c.term}</span></div>
                 <div className="meta-row"><span className="k">{en ? 'Scope' : 'Scop'}</span><span className="v">{c.limit}</span></div>
               </div>
-              <Link href="/#contact" className="cta" data-track="service_cta" data-service={CONNECT_SLUG}>{en ? 'Request a quote →' : 'Cere ofertă →'}</Link>
+              <QuoteButton pkg="ACL Connect" className="cta" service={CONNECT_SLUG}>{en ? 'Request a quote →' : 'Cere ofertă →'}</QuoteButton>
               <p className="svc-price-note">{en ? 'The price depends on the process and is set after the analysis.' : 'Prețul depinde de proces și se stabilește după analiză.'}</p>
             </div>
           </div>
@@ -86,7 +87,7 @@ export default function ConnectPage({ locale }: { locale: string }) {
 
       <FaqSection items={c.faq} locale={locale} />
       <RecommendedPackages locale={locale} slug={CONNECT_SLUG} />
-      <ContactStrip />
+      <Contact idx={null} />
     </div>
   );
 }

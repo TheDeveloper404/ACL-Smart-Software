@@ -1,29 +1,16 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Portofoliu și proiectele din Acasă', () => {
+test.describe('Portofoliu: problema, ce am construit și cum', () => {
   for (const locale of ['ro', 'en']) {
     const prefix = locale === 'en' ? '/en' : '';
-    test(`trei proiecte bento duc către detaliile din Portofoliu (${locale})`, async ({ page }) => {
-      await page.goto(prefix || '/');
-      const highlights = page.locator('.featured-project');
-      await expect(highlights).toHaveCount(3);
-      await expect(highlights.first()).toHaveAttribute('href', prefix + '/portofoliu#proiect-detalia');
-      await expect(highlights.nth(1)).toHaveAttribute('href', prefix + '/portofoliu#proiect-seminar');
-      await expect(highlights.nth(2)).toHaveAttribute('href', prefix + '/portofoliu#proiect-meridian-transconstruct');
-      await expect(page.locator('.bento-project-image')).toHaveCount(3);
-      const functions = page.locator('.bento-project-detail');
-      await expect(functions).toHaveCount(3);
-      await expect(functions.first()).toContainText(locale === 'en' ? '3 roles' : '3 roluri');
-      for (let index = 0; index < 3; index++) await expect(functions.nth(index)).toHaveAttribute('href', await highlights.nth(index).getAttribute('href') as string);
-      const explanations = page.locator('.home-bento-fact');
-      await expect(explanations).toHaveCount(3);
-      await expect(explanations.nth(2)).toHaveAttribute('href', prefix + '/portofoliu#proiect-meridian-transconstruct');
-      await expect(explanations.nth(2)).toContainText(locale === 'en' ? 'Real projects. Direct contact.' : 'Lucrări reale. Contact direct.');
-      await expect(page.locator('.device-laptop, .device-tablet, .device-phone')).toHaveCount(0);
-      await highlights.nth(1).click();
-      await expect(page).toHaveURL(prefix + '/portofoliu#proiect-seminar');
+    test(`fiecare proiect explică problema, ce am construit și cum (${locale})`, async ({ page }) => {
+      // User (2026-12-06): „trece-l in portofoliu, nu in acasa si explica acolo ce si cum”.
+      await page.goto(prefix + '/portofoliu#proiect-seminar');
       await expect(page.locator('#proiect-seminar')).toBeInViewport({ ratio: 0.2 });
-      await expect(page.locator('#proiect-seminar .case-result')).toHaveCount(0);
+      for (const project of await page.locator('article.case').all()) {
+        await expect(project.locator('.case-problem')).not.toBeEmpty();
+        expect(await project.locator('.case-how li').count()).toBeGreaterThanOrEqual(3);
+      }
       await expect(page.locator('#proiect-seminar a[target="_blank"]')).toHaveAttribute('href', 'https://seminarulteologicfiladelfia.ro/');
     });
 
