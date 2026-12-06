@@ -24,6 +24,8 @@ export interface ServicePackage {
 export interface Service {
   slug: string;
   title: string;
+  /** Situația clientului, afișată ca titlu de grup pe /servicii. */
+  need: string;
   short: string;
   tags: string[];
   tagline: string;

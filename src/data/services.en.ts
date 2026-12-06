@@ -4,6 +4,7 @@ export const SERVICES_EN: Service[] = [
   {
     "slug": "ai",
     "title": "API integrations and AI assistants",
+    "need": "You want less manual work",
     "short": "We connect the applications you already use — payments, invoicing, calendar, CRM, store — and put an AI assistant in charge of customer enquiries.",
     "tags": [
       "API integrations",
@@ -54,6 +55,20 @@ export const SERVICES_EN: Service[] = [
         ],
         "deliverable": "An assistant that helps shoppers choose the right product and tells them where their order is.",
         "priceNote": "Subscriptions and AI usage are discussed separately."
+      },
+      {
+        "id": "ai-readiness",
+        "name": "AI assessment for your business",
+        "from": "€800",
+        "duration": "1–2 weeks",
+        "model": "Assessment before implementation",
+        "includes": [
+          "We analyse 1–2 processes and the data you use",
+          "We compare an AI solution with a non-AI one, with risks and estimated monthly costs",
+          "A clear recommendation: whether it is worth it and what to build first"
+        ],
+        "deliverable": "A report with the processes suited to AI, estimated costs and next steps.",
+        "priceNote": "From €800 for 1–2 processes. If you continue with implementation, the amount is deducted from the quote."
       }
     ],
     "pricing": {
@@ -92,6 +107,7 @@ export const SERVICES_EN: Service[] = [
   {
     "slug": "produse",
     "title": "Websites, portals and SaaS",
+    "need": "You are building something new",
     "short": "From a company website to a user portal or a product sold through subscriptions.",
     "tags": [
       "Websites",
@@ -194,6 +210,7 @@ export const SERVICES_EN: Service[] = [
   {
     "slug": "consultanta",
     "title": "Consultation, audit and maintenance",
+    "need": "You already have an application",
     "short": "We plan new projects, assess existing applications and provide support after launch.",
     "tags": [
       "Project planning",
@@ -205,12 +222,13 @@ export const SERVICES_EN: Service[] = [
     "packages": [
       {
         "id": "security-audit",
-        "name": "Web and API security audit",
+        "name": "Security audit and code review",
         "from": "€1,500",
         "duration": "1 day–1 week",
         "model": "Authorised and agreed scope",
         "includes": [
           "Checks within the agreed scope, against OWASP ASVS and Top 10",
+          "Code review: authorisation, validation, secrets and dependencies — including AI-generated applications",
           "Evidence for every issue found",
           "Report with impact and remediation order"
         ],
@@ -230,6 +248,20 @@ export const SERVICES_EN: Service[] = [
         ],
         "deliverable": "A maintenance plan with clear activities and conditions.",
         "priceNote": "From €500 per month. Tasks, allocated time and availability are agreed in the quote; interventions are not unlimited."
+      },
+      {
+        "id": "modernization",
+        "name": "Application modernisation assessment",
+        "from": "€1,500",
+        "duration": "1–2 weeks",
+        "model": "Assessment before migration",
+        "includes": [
+          "We review the code, dependencies, database and infrastructure",
+          "Risks ordered by impact: what is outdated and what could break",
+          "A staged modernisation plan, with tests and a rollback option"
+        ],
+        "deliverable": "A staged modernisation plan, with risks and estimates for each stage.",
+        "priceNote": "From €1,500 for the assessment. The migration is quoted separately, after the assessment."
       },
       {
         "id": "project-consultation",

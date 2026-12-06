@@ -118,14 +118,15 @@ test('Real testimonials are preserved for every client in RO and EN', () => {
 test('The merged category has one integration offer and the two approved AI assistants', () => {
   // User: "pentru pagina de AI, da 1 si 2, 3 e mai greu."
   // User: "eventual uneste cele doua pagini intr-una, chiar daca sunt mai putine servicii, important e sa fie ce putem livra. Dar cumva sa se deosebeasca ce ineamna integrare API si AI"
-  const counts = { ai: 3, produse: 4, consultanta: 3 };
+  // User (2026-12-06): „Da, aplica” — Evaluare AI de la €800 în AI și Evaluare pentru modernizare de la €1.500 în consultanță.
+  const counts = { ai: 4, produse: 4, consultanta: 4 };
   for (const [locale, services] of [['ro', SERVICES], ['en', SERVICES_EN]]) {
     for (const service of services) assert.equal(service.packages.length, counts[service.slug]);
     const combined = services.find(service => service.slug === 'ai');
-    assert.deepEqual(Array.from(combined.packages, offer => offer.id), ['integration', 'customer-assistant', 'shop-assistant']);
+    assert.deepEqual(Array.from(combined.packages, offer => offer.id), ['integration', 'customer-assistant', 'shop-assistant', 'ai-readiness']);
     assert.notEqual(combined.packages[0].model, combined.packages[1].model);
     assert.equal(combined.packages[1].model, combined.packages[2].model);
-    for (const offer of combined.packages) {
+    for (const offer of combined.packages.slice(0, 3)) {
       // User: "Cere oferta (poti scrie sub -- oferta se face in functie de complexitate)".
       assert.equal(offer.from, locale === 'ro' ? 'Cere ofertă' : 'Request a quote');
       assert.equal(offerPrice(offer.from), undefined);
@@ -351,4 +352,41 @@ test('Contact form offers a small-budget option and analytics events carry no fo
   const clicks = read('src/components/layout/TrackContactClicks.tsx');
   assert.ok(!/track\([^)]*href/.test(clicks), 'href must not be sent');
   assert.ok(read('src/components/layout/ConsentAnalytics.tsx').includes("allowed.includes('analytics') && <><Analytics"));
+});
+
+test('Commercial headings, home/default titles and the share image stay geographically neutral', () => {
+  // Decizie proprietar (2026-12-06): orașul/regiunea apar doar în date factuale (adresă, JSON-LD,
+  // portofoliu, recenzii, legal), nu în Hero, titluri comerciale sau imaginea de share.
+  const geo = /Petro[sș]ani|Valea Jiului|Hunedoara/i;
+  const block = (file, start, end) => { const s = read(file); return s.slice(s.indexOf(start), s.indexOf(end, s.indexOf(start))); };
+  const sources = {
+    hero: read('src/components/sections/Hero.tsx'),
+    pageHero: read('src/components/sections/PageHero.tsx'),
+    shareImage: read('src/app/[locale]/opengraph-image.tsx'),
+    homeMeta: block('src/app/[locale]/page.tsx', 'const HOME_META', '};'),
+    layoutMeta: block('src/app/[locale]/layout.tsx', 'const LAYOUT_METADATA', '};'),
+  };
+  for (const [name, source] of Object.entries(sources)) assert.ok(!geo.test(source), `${name} contains a geographic name`);
+  for (const service of [...SERVICES, ...SERVICES_EN]) {
+    assert.ok(!geo.test(`${service.title} ${service.tagline}`), `${service.slug} heading contains a geographic name`);
+    for (const offer of service.packages) assert.ok(!geo.test(offer.name ?? ''), `${offer.id} name contains a geographic name`);
+  }
+  const home = read('src/app/[locale]/page.tsx');
+  assert.ok(home.includes("'Județul Hunedoara'") && home.includes("addressLocality: 'Petroșani'"), 'geography stays in structured data');
+});
+
+test('Solutions are grouped by client need and the two assessments keep the approved prices', () => {
+  // User (2026-12-06): pagina Soluții „pare la grămadă”; grupuri pe situația clientului, fără banner ACL Connect separat.
+  const needs = { ro: ['Vrei mai puțină muncă manuală', 'Construiești ceva nou', 'Ai deja o aplicație'], en: ['You want less manual work', 'You are building something new', 'You already have an application'] };
+  for (const [locale, services] of [['ro', SERVICES], ['en', SERVICES_EN]]) {
+    assert.deepEqual(Array.from(services, service => service.need), needs[locale]);
+    const offers = services.flatMap(service => service.packages);
+    assert.equal(numeric(offers.find(offer => offer.id === 'ai-readiness').from), 800);
+    assert.equal(numeric(offers.find(offer => offer.id === 'modernization').from), 1500);
+    assert.match(offers.find(offer => offer.id === 'security-audit').includes.join(' '), locale === 'ro' ? /Review de cod/ : /Code review/);
+    assert.equal(services.find(service => service.slug === 'consultanta').packages[0].id, 'security-audit', 'audit stays first: the detail hero reads packages[0]');
+  }
+  const page = read('src/app/[locale]/servicii/page.tsx');
+  assert.ok(!page.includes('ConnectFeature'), 'no separate ACL Connect banner on /servicii');
+  assert.ok(read('src/components/sections/ServicesExplorer.tsx').includes('<h2>{service.need}</h2>'));
 });

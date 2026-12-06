@@ -247,7 +247,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <div className="wrap">
           <div className="svc-section-head">
             <div className="idx">01</div>
-            <h2>{slug === 'ai' ? (en ? 'Three services.' : 'Trei servicii.') : copy.packages} <em>{slug === 'ai' ? (en ? 'Clear deliverables.' : 'Livrabile clare.') : copy.packagesEm}</em></h2>
+            <h2>{slug === 'ai' ? (en ? 'Four services.' : 'Patru servicii.') : copy.packages} <em>{slug === 'ai' ? (en ? 'Clear deliverables.' : 'Livrabile clare.') : copy.packagesEm}</em></h2>
           </div>
           <div className="pkg-grid" data-count={svc.packages.length}>
             {svc.packages.map((pkg) => {

@@ -5,6 +5,7 @@ export const SERVICES: Service[] = [
   {
     "slug": "ai",
     "title": "Integrări API și asistenți AI",
+    "need": "Vrei mai puțină muncă manuală",
     "short": "Legăm aplicațiile pe care le folosești deja — plăți, facturare, calendar, CRM, magazin — și punem un asistent AI să preia cererile clienților.",
     "tags": [
       "Integrări API",
@@ -55,6 +56,20 @@ export const SERVICES: Service[] = [
         ],
         "deliverable": "Un asistent care ajută cumpărătorul să aleagă produsul potrivit și îi spune unde este comanda.",
         "priceNote": "Abonamentele și consumul AI se discută separat."
+      },
+      {
+        "id": "ai-readiness",
+        "name": "Evaluare AI pentru firma ta",
+        "from": "€800",
+        "duration": "1–2 săptămâni",
+        "model": "Evaluare înainte de implementare",
+        "includes": [
+          "Analizăm 1–2 procese și datele pe care le folosești",
+          "Comparăm o soluție cu AI cu una fără AI, cu riscuri și costuri lunare estimate",
+          "Recomandare clară: dacă merită și ce construim mai întâi"
+        ],
+        "deliverable": "Un raport cu procesele potrivite pentru AI, costurile estimate și pașii următori.",
+        "priceNote": "De la €800 pentru 1–2 procese. Dacă continui cu implementarea, suma se scade din ofertă."
       }
     ],
     "pricing": {
@@ -93,6 +108,7 @@ export const SERVICES: Service[] = [
   {
     "slug": "produse",
     "title": "Site-uri, portaluri și SaaS",
+    "need": "Construiești ceva nou",
     "short": "De la un site de prezentare la un portal pentru utilizatori sau un produs vândut prin abonament.",
     "tags": [
       "Website-uri",
@@ -195,6 +211,7 @@ export const SERVICES: Service[] = [
   {
     "slug": "consultanta",
     "title": "Consultanță, audit și mentenanță",
+    "need": "Ai deja o aplicație",
     "short": "Definim pașii unui proiect nou, verificăm o aplicație existentă și oferim suport după lansare.",
     "tags": [
       "Planificare de proiect",
@@ -206,12 +223,13 @@ export const SERVICES: Service[] = [
     "packages": [
       {
         "id": "security-audit",
-        "name": "Audit de securitate web și API",
+        "name": "Audit de securitate și review de cod",
         "from": "€1.500",
         "duration": "1 zi–1 săptămână",
         "model": "Perimetru autorizat și agreat",
         "includes": [
           "Verificări pe perimetrul agreat, după OWASP ASVS și Top 10",
+          "Review de cod: autorizare, validare, secrete și dependențe — inclusiv aplicații generate cu AI",
           "Dovezi pentru fiecare problemă găsită",
           "Raport cu impact și ordinea de remediere"
         ],
@@ -231,6 +249,20 @@ export const SERVICES: Service[] = [
         ],
         "deliverable": "Un plan de mentenanță cu activități și condiții clare.",
         "priceNote": "De la €500 pe lună. Activitățile, timpul alocat și disponibilitatea se stabilesc în ofertă; nu include intervenții nelimitate."
+      },
+      {
+        "id": "modernization",
+        "name": "Evaluare pentru modernizarea aplicației",
+        "from": "€1.500",
+        "duration": "1–2 săptămâni",
+        "model": "Evaluare înainte de migrare",
+        "includes": [
+          "Analizăm codul, dependențele, baza de date și infrastructura",
+          "Riscuri ordonate după impact: ce e învechit și ce se poate rupe",
+          "Plan de modernizare pe etape, cu teste și variantă de revenire"
+        ],
+        "deliverable": "Un plan de modernizare pe etape, cu riscuri și estimări pentru fiecare etapă.",
+        "priceNote": "De la €1.500 pentru evaluare. Migrarea se ofertează separat, după evaluare."
       },
       {
         "id": "project-consultation",

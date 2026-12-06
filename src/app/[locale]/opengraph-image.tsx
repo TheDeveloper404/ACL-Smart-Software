@@ -19,7 +19,7 @@ export default async function OGImage({ params }: { params: Promise<{ locale: st
         <span style={{ fontSize: 27, fontWeight: 700 }}>ACL Smart Software</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 820 }}>
-        <div style={{ display: 'flex', fontSize: 17, color: '#a5aaa5', letterSpacing: 2 }}>{en ? 'SOFTWARE COMPANY · ROMANIA' : 'COMPANIE SOFTWARE · PETROȘANI'}</div>
+        <div style={{ display: 'flex', fontSize: 17, color: '#a5aaa5', letterSpacing: 2 }}>{en ? 'SOFTWARE COMPANY · ROMANIA' : 'COMPANIE SOFTWARE · ROMÂNIA'}</div>
         <div style={{ display: 'flex', fontSize: 74, fontWeight: 700, lineHeight: 1.05, letterSpacing: -3 }}>{en ? 'AI. Automation.' : 'AI. Automatizări.'}</div>
         <div style={{ display: 'flex', fontSize: 62, fontWeight: 700, lineHeight: 1.1, letterSpacing: -2, color: '#d0f66b' }}>{en ? 'Software that works.' : 'Software care lucrează.'}</div>
         <div style={{ display: 'flex', fontSize: 21, color: '#a5aaa5', maxWidth: 760 }}>{en ? 'We build digital products and connect the way you work.' : 'Construim produse digitale și conectăm procesele tale.'}</div>

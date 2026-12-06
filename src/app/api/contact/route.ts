@@ -135,7 +135,7 @@ function emailTemplate(raw: {
             <td style="background:#f8f8f8;padding:20px 40px;border-top:1px solid #eee;">
               <p style="margin:0;font-size:12px;color:#999;line-height:1.6;">
                 ACL Smart Software SRL · office@acl-smartsoftware.ro<br/>
-                Str. Horea 2/31, Petroșani · CUI 51219715
+                Str. Horea 2, Petroșani · CUI 51219715
               </p>
             </td>
           </tr>

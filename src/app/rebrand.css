@@ -200,6 +200,8 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .solution-packages a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 20px 12px; height: 100%; min-height: 148px; padding: 24px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-card); color: var(--fg); transition: border-color .2s, background .2s; }
 .solution-packages a:hover { border-color: #c8f17780; background: #171b16; }
 .solution-package-name { grid-column: 1 / -1; font-size: 17px; line-height: 1.4; font-weight: 500; }
+.solution-package-badge { display: table; margin-bottom: 8px; padding: 3px 10px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.solution-overview-copy > .solution-overview-kicker { margin: 0 0 10px; color: var(--accent); font-size: 14px; font-weight: 500; letter-spacing: .02em; }
 .solution-package-price { display: flex; flex-direction: column; gap: 2px; align-self: end; color: var(--fg-muted); font-size: 13px; }
 .solution-package-price strong { color: var(--accent); font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
 .solution-package-price small { font-size: 12px; color: var(--fg-faint); }
@@ -1128,18 +1130,7 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .recommended-price svg { flex: none; color: var(--accent); }
 @media (max-width: 880px) { .recommended-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* ACL Connect — serviciul principal: panou pe Acasă și pe /servicii, pagina /servicii/connect. */
-.connect-feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(24px, 3.5vw, 48px); border: 1px solid var(--accent); border-radius: 24px; background: radial-gradient(ellipse at top left, rgba(194, 239, 107, .1), transparent 60%), linear-gradient(145deg, #1b1f1b, #111411 80%); box-shadow: 0 24px 48px -24px #000, 0 0 48px -20px var(--accent); }
-.services-list-section .connect-feature { margin-bottom: clamp(40px, 5vw, 72px); }
-.connect-feature-copy { display: grid; gap: 16px; justify-items: start; }
-.connect-feature-copy h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1.05; }
-.connect-feature-copy > p:not(.eyebrow) { max-width: 46ch; color: var(--fg-muted); font-size: 18px; line-height: 1.6; }
-.connect-feature-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.connect-feature-facts li { padding: 6px 14px; border: 1px solid var(--hairline-strong); border-radius: 999px; font-size: 14px; }
-.connect-feature-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-.connect-feature-processes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.connect-feature-processes li { display: grid; gap: 14px; padding: 20px; border: 1px solid var(--hairline); border-radius: 16px; background: rgba(11, 12, 12, .55); font-size: 17px; font-weight: 500; }
-.connect-feature-icons { display: flex; gap: 10px; color: var(--accent); }
+/* ACL Connect — pagina /servicii/connect. */
 .connect-scope { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .connect-excludes { padding: 24px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-soft); }
 .connect-excludes ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -1147,9 +1138,9 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .connect-excludes li::before { content: '—'; flex: none; color: var(--fg-faint); }
 .work-steps[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) {
-  .connect-feature, .connect-scope { grid-template-columns: minmax(0, 1fr); }
+  .connect-scope { grid-template-columns: minmax(0, 1fr); }
   .work-steps[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
 }
 @media (max-width: 480px) {
-  .connect-feature-processes, .work-steps[data-count="4"] { grid-template-columns: minmax(0, 1fr); }
+  .work-steps[data-count="4"] { grid-template-columns: minmax(0, 1fr); }
 }

@@ -2,7 +2,6 @@ import { setRequestLocale } from 'next-intl/server';
 import FeaturedProjects from '@/components/sections/FeaturedProjects';
 import Hero from '@/components/sections/Hero';
 import ServicesPreview from '@/components/sections/ServicesPreview';
-import ConnectFeature from '@/components/sections/ConnectFeature';
 import Process from '@/components/sections/Process';
 import Contact from '@/components/sections/Contact';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
@@ -10,11 +9,12 @@ import JsonLd from '@/components/seo/JsonLd';
 import type { Metadata } from 'next';
 import { BASE, localeAlternates, socialMetadata } from '@/lib/seo';
 
-// Snippet-ul din Google pentru Acasă: ce facem și unde, cu ACL Connect (≤60 / ≤160 caractere).
+// Snippet-ul din Google pentru Acasă: ce facem, cu ACL Connect (≤60 / ≤160 caractere).
+// Fără oraș în titlu/descriere: semnalul local vine din JSON-LD (adresă, areaServed) și din profilul Google.
 const HOME_META = {
   ro: {
-    title: 'ACL Smart Software: aplicații web și automatizări, Petroșani',
-    description: 'Firmă de software din Petroșani: conectăm aplicațiile firmei tale cu ACL Connect, construim site-uri, portaluri și SaaS și facem audit de securitate.',
+    title: 'ACL Smart Software: aplicații web și automatizări',
+    description: 'Firmă de software: conectăm aplicațiile firmei tale cu ACL Connect, construim site-uri, portaluri și SaaS și facem audit de securitate.',
   },
   en: {
     title: 'ACL Smart Software: web apps and process automation',
@@ -56,13 +56,16 @@ function buildJsonLd(locale: string) {
         sameAs: ['https://www.linkedin.com/company/acl-smartsoftware/', 'https://maps.google.com/?cid=8923279300927910444'],
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Str. Horea 2/31',
+          streetAddress: 'Str. Horea 2',
           addressLocality: 'Petroșani',
           addressRegion: 'Hunedoara',
           addressCountry: 'RO',
         },
         geo: { '@type': 'GeoCoordinates', latitude: 45.4103, longitude: 23.3700 },
-        areaServed: { '@type': 'Country', name: isEn ? 'Romania' : 'România' },
+        areaServed: [
+          { '@type': 'Country', name: isEn ? 'Romania' : 'România' },
+          { '@type': 'AdministrativeArea', name: isEn ? 'Hunedoara County' : 'Județul Hunedoara' },
+        ],
         priceRange: '€€',
         openingHours: 'Mo-Fr 09:00-18:00',
         currenciesAccepted: 'RON, EUR',
@@ -89,9 +92,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <JsonLd data={buildJsonLd(locale)} />
       <Hero />
       <FeaturedProjects />
-      <RevealOnScroll>
-        <ConnectFeature locale={locale} />
-      </RevealOnScroll>
       <RevealOnScroll>
         <ServicesPreview />
       </RevealOnScroll>

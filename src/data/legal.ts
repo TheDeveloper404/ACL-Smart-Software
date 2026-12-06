@@ -7,7 +7,7 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
       "sections": [
         {
           "title": "1. Cine suntem",
-          "text": "ACL Smart Software SRL, cu sediul în Str. Horea 2/31, Petroșani, Hunedoara, CUI 51219715, J2025007081009 — denumit în continuare „ACL”, „noi” sau „compania”. Ne poți contacta la office@acl-smartsoftware.ro."
+          "text": "ACL Smart Software SRL, cu sediul în Str. Horea 2, Petroșani, Hunedoara, CUI 51219715, J2025007081009 — denumit în continuare „ACL”, „noi” sau „compania”. Ne poți contacta la office@acl-smartsoftware.ro."
         },
         {
           "title": "2. Ce date prelucrăm",
@@ -131,7 +131,7 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
       "sections": [
         {
           "title": "1. Who we are",
-          "text": "ACL Smart Software SRL, registered at Str. Horea 2/31, Petroșani, Hunedoara, Romania, company tax ID 51219715, registration J2025007081009 — referred to as “ACL”, “we” or “the company”. Contact us at office@acl-smartsoftware.ro."
+          "text": "ACL Smart Software SRL, registered at Str. Horea 2, Petroșani, Hunedoara, Romania, company tax ID 51219715, registration J2025007081009 — referred to as “ACL”, “we” or “the company”. Contact us at office@acl-smartsoftware.ro."
         },
         {
           "title": "2. Data we process",
