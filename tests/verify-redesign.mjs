@@ -143,7 +143,7 @@ async function page(route) {
     assert.match(about, locale === 'en' ? /Who we work with/ : /Cu cine lucrăm/);
     assert.match(about, /industry-map/);
     assert.doesNotMatch(about, /industry-orbit/);
-    assert.equal((about.match(/class="industry-node-icon"/g) || []).length, 4);
+    assert.equal((about.match(/class="industry-node-icon"/g) || []).length, 6);
     assert.match(about, /class="industry-hub"[^>]*><strong>ACL<\/strong>/);
     assert.match(about, locale === 'en' ? /individuals and legal entities/ : /persoane fizice și juridice/);
     assert.match(about, locale === 'en' ? /specialising in AI integration/ : /specializată în integrarea AI/);

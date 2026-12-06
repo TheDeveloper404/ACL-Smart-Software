@@ -9,15 +9,16 @@ import type { Metadata } from 'next';
 import { BASE, localeAlternates, socialMetadata } from '@/lib/seo';
 
 // Snippet-ul din Google pentru Acasă: ce facem, cu ACL Connect (≤60 / ≤160 caractere).
-// Fără oraș în titlu/descriere: semnalul local vine din JSON-LD (adresă, areaServed) și din profilul Google.
+// Titlul rămâne fără oraș. Descrierea (vizibilă doar în rezultatele Google, nu pe pagină) e axată pe AI
+// și numește zona locală (decizie proprietar 2026-12-07).
 const HOME_META = {
   ro: {
-    title: 'ACL Smart Software: aplicații web și automatizări',
-    description: 'Firmă de software: conectăm aplicațiile firmei tale cu ACL Connect, construim site-uri, portaluri și SaaS și facem audit de securitate.',
+    title: 'ACL Smart Software: integrare AI și automatizări',
+    description: 'Integrăm AI în firma ta: asistenți AI, integrări API și automatizări cu ACL Connect, pentru firme din Petroșani, Valea Jiului, Hunedoara și toată România.',
   },
   en: {
-    title: 'ACL Smart Software: web apps and process automation',
-    description: 'Software company in Romania: we connect your business applications with ACL Connect, build websites, portals and SaaS, and run security audits.',
+    title: 'ACL Smart Software: AI integration and automation',
+    description: 'AI integration for your business: AI assistants, API integrations and ACL Connect automation, for companies in Petroșani, the Jiu Valley, Hunedoara and Romania.',
   },
 };
 
@@ -61,10 +62,17 @@ function buildJsonLd(locale: string) {
           addressCountry: 'RO',
         },
         geo: { '@type': 'GeoCoordinates', latitude: 45.4103, longitude: 23.3700 },
+        // Zona locală doar în date structurate, invizibilă pe pagină (decizie proprietar 2026-12-07).
         areaServed: [
           { '@type': 'Country', name: isEn ? 'Romania' : 'România' },
           { '@type': 'AdministrativeArea', name: isEn ? 'Hunedoara County' : 'Județul Hunedoara' },
+          { '@type': 'Place', name: isEn ? 'Jiu Valley' : 'Valea Jiului' },
+          ...['Petroșani', 'Lupeni', 'Vulcan', 'Petrila', 'Uricani', 'Aninoasa'].map(name => ({ '@type': 'City', name })),
         ],
+        // Domeniile AI, doar pentru motoarele de căutare (decizie proprietar 2026-12-07).
+        knowsAbout: isEn
+          ? ['Artificial intelligence', 'AI integration', 'AI assistants', 'AI automation', 'API integrations', 'Process automation']
+          : ['Inteligență artificială', 'Integrare AI', 'Asistenți AI', 'Automatizări cu AI', 'Integrări API', 'Automatizare procese'],
         priceRange: '€€',
         openingHours: 'Mo-Fr 09:00-18:00',
         currenciesAccepted: 'RON, EUR',

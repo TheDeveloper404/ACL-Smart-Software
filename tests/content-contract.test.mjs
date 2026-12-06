@@ -379,7 +379,8 @@ test('Commercial headings, home/default titles and the share image stay geograph
     hero: read('src/components/sections/Hero.tsx'),
     pageHero: read('src/components/sections/PageHero.tsx'),
     shareImage: read('src/app/[locale]/opengraph-image.tsx'),
-    homeMeta: block('src/app/[locale]/page.tsx', 'const HOME_META', '};'),
+    // 2026-12-07: descrierile meta (doar în Google, nu pe pagină) pot numi zona; titlurile nu.
+    homeTitles: [...block('src/app/[locale]/page.tsx', 'const HOME_META', '};').matchAll(/title: '([^']+)'/g)].map(m => m[1]).join(' '),
     layoutMeta: block('src/app/[locale]/layout.tsx', 'const LAYOUT_METADATA', '};'),
   };
   for (const [name, source] of Object.entries(sources)) assert.ok(!geo.test(source), `${name} contains a geographic name`);
@@ -389,6 +390,9 @@ test('Commercial headings, home/default titles and the share image stay geograph
   }
   const home = read('src/app/[locale]/page.tsx');
   assert.ok(home.includes("'Județul Hunedoara'") && home.includes("addressLocality: 'Petroșani'"), 'geography stays in structured data');
+  assert.ok(home.includes("'Valea Jiului'") && home.includes("'@type': 'City'"), 'Jiu Valley towns are in areaServed');
+  assert.ok(home.includes('knowsAbout') && home.includes("'Integrare AI'"), 'AI expertise is in structured data');
+  for (const [, value] of block('src/app/[locale]/page.tsx', 'const HOME_META', '};').matchAll(/description: '([^']+)'/g)) assert.match(value, /AI/);
 });
 
 test('Solutions are grouped by client need and the two assessments keep the approved prices', () => {
