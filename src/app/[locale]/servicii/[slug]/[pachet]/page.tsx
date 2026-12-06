@@ -81,11 +81,12 @@ export default async function PackagePage({ params }: Props) {
         <h1>{pkg.name}</h1>
         <p className="pkg-page-intro">{detail.intro}</p>
         <dl className="pkg-page-facts">
-          <div><dt>{en ? 'Price' : 'Preț'}</dt><dd>{price ? <>{en ? 'from ' : 'de la '}<strong>{pkg.from}</strong></> : <strong>{pkg.from}</strong>}</dd></div>
+          {price && <div><dt>{en ? 'Price' : 'Preț'}</dt><dd>{en ? 'from ' : 'de la '}<strong>{pkg.from}</strong></dd></div>}
           <div><dt>{en ? 'Timeline' : 'Durată'}</dt><dd>{pkg.duration}</dd></div>
           <div><dt>{en ? 'Model' : 'Model'}</dt><dd>{pkg.model}</dd></div>
         </dl>
-        <QuoteButton pkg={pkg.name} className="split-cta" service={slug}>{price ? (en ? 'Request a quote' : 'Cere ofertă') : (en ? 'Let’s discuss' : 'Discutăm')}</QuoteButton>
+        <QuoteButton pkg={pkg.name} className="split-cta" service={slug}>{en ? 'Request a quote' : 'Cere ofertă'}</QuoteButton>
+        <p className="svc-price-note">{pkg.priceNote}</p>
       </div>
     </header>
 
@@ -106,14 +107,6 @@ export default async function PackagePage({ params }: Props) {
       <ol className="pkg-page-steps">{detail.steps.map((step, i) => <li key={step.title}>
         <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p>
       </li>)}</ol>
-    </div></section>
-
-    <section className="pkg-page-section"><div className="wrap pkg-page-pair">
-      <div><p className="pkg-page-label">{en ? 'Price and timeline' : 'Preț și durată'}</p>
-        <p className="pkg-page-price">{price ? <>{en ? 'from ' : 'de la '}<strong>{pkg.from}</strong></> : <strong>{pkg.from}</strong>}</p>
-        <p className="pkg-page-note">{pkg.duration}</p></div>
-      <div><p className="pkg-page-statement pkg-page-small">{pkg.priceNote}</p>
-        <QuoteButton pkg={pkg.name} className="split-cta" service={slug}>{price ? (en ? 'Request a quote' : 'Cere ofertă') : (en ? 'Let’s discuss' : 'Discutăm')}</QuoteButton></div>
     </div></section>
 
     <FaqSection items={detail.faq} locale={locale} />

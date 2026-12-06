@@ -2,7 +2,6 @@ import { Link } from '@/i18n/navigation';
 import { CONNECT, CONNECT_SLUG } from '@/data/connect';
 import Contact from '@/components/sections/Contact';
 import QuoteButton from '@/components/ui/QuoteButton';
-import RecommendedPackages from '@/components/sections/RecommendedPackages';
 import { FlowStrip } from '@/components/sections/Integrations';
 import MotionSurface from '@/components/ui/MotionSurface';
 import FlowTabs from '@/components/ui/FlowTabs';
@@ -86,7 +85,6 @@ export default function ConnectPage({ locale }: { locale: string }) {
       </div></section>
 
       <FaqSection items={c.faq} locale={locale} />
-      <RecommendedPackages locale={locale} slug={CONNECT_SLUG} />
       <Contact idx={null} />
     </div>
   );

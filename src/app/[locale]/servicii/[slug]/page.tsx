@@ -10,7 +10,6 @@ import PackageHighlight from './PackageHighlight';
 import LandingPage from './LandingPage';
 import ConnectPage from './ConnectPage';
 import { CONNECT, CONNECT_SLUG } from '@/data/connect';
-import RecommendedPackages from '@/components/sections/RecommendedPackages';
 import { LANDINGS, LANDING_BY_SLUG } from '@/data/landings';
 import AuditCoverage from '@/components/sections/AuditCoverage';
 import { FlowStrip, IntegrationCatalog, StackCatalog, type FlowStep } from '@/components/sections/Integrations';
@@ -43,7 +42,7 @@ const COPY = {
     area: 'România',
     packages: 'Pachete', packagesEm: 'și livrabile', from: 'de la',
     quoteNote: 'Prețul se stabilește în funcție de complexitate, după ce clarificăm câteva detalii.',
-    quoteCta: 'Discutăm detaliile', compareCaption: 'Comparația pachetelor', included: 'Inclus', notIncluded: 'Nu este inclus',
+    compareCaption: 'Comparația pachetelor', included: 'Inclus', notIncluded: 'Nu este inclus',
   },
   en: {
     back: '← Solutions', startingPrice: 'Starting price', timeline: 'Timeline', model: 'Model', term: 'Term',
@@ -51,7 +50,7 @@ const COPY = {
     area: 'Romania',
     packages: 'Packages', packagesEm: '& deliverables', from: 'from',
     quoteNote: 'The price depends on complexity and is set once we clarify a few details.',
-    quoteCta: 'Let’s discuss the details', compareCaption: 'Package comparison', included: 'Included', notIncluded: 'Not included',
+    compareCaption: 'Package comparison', included: 'Included', notIncluded: 'Not included',
   },
 };
 
@@ -246,12 +245,13 @@ export default async function ServiceDetailPage({ params }: Props) {
             {svc.packages.map((pkg) => {
               const column = compareRows ? COMPARE_IDS.indexOf(pkg.id) : -1;
               const page = packagePage(slug, pkg.id);
+              const price = offerPrice(pkg.from);
               return <article className="pkg-card rise" id={pkg.id} key={pkg.id}>
                 <p className="pkg-model">{pkg.model}</p>
                 <h3>{pkg.name}</h3>
                 <p className="pkg-deliverable">{pkg.deliverable}</p>
-                <div className="pkg-price">{offerPrice(pkg.from) && <span className="pkg-from">{copy.from}</span>} {pkg.from}</div>
-                <p className="pkg-duration">{offerPrice(pkg.from) ? pkg.duration : copy.quoteNote}</p>
+                {(price || page) && <div className="pkg-price">{price && <span className="pkg-from">{copy.from}</span>} {pkg.from}</div>}
+                <p className="pkg-duration">{price ? pkg.duration : copy.quoteNote}</p>
                 {compareRows
                   ? <ul className="pkg-includes pkg-compare-list">{compareRows.filter(row => row.values[column]).map(row => <li key={row.label}>{row.label}</li>)}</ul>
                   : <ul className="pkg-includes">{pkg.includes.map((it) => <li key={it}>{it}</li>)}</ul>}
@@ -259,7 +259,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 {page
                   ? <Link href={page} className="pkg-cta">{en ? 'Explore ACL Connect' : 'Vezi ACL Connect'} <span aria-hidden="true">→</span></Link>
                   : <>
-                    <QuoteButton pkg={pkg.name} className="pkg-cta" service={slug}>{offerPrice(pkg.from) ? copy.pkgCta : copy.quoteCta} <span aria-hidden="true">→</span></QuoteButton>
+                    <QuoteButton pkg={pkg.name} className="pkg-cta" service={slug}>{copy.pkgCta} <span aria-hidden="true">→</span></QuoteButton>
                     <Link href={packageHref(slug, pkg)} className="pkg-more">{en ? 'Learn more' : 'Află mai mult'}</Link>
                   </>}
               </article>;
@@ -312,7 +312,6 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <FaqSection items={svc.faq} locale={locale} />
 
-      <RecommendedPackages locale={locale} slug={slug} />
       <Contact idx={null} />
     </div>
   );

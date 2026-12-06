@@ -235,11 +235,11 @@ test('Cookie and privacy policies match the implemented consent (version, keys, 
   }
 });
 
-const { LANDINGS, RECOMMENDED } = loadTs('src/data/landings.ts');
+const { LANDINGS } = loadTs('src/data/landings.ts');
 const { CONNECT, CONNECT_SLUG } = loadTs('src/data/connect.ts');
 const read = file => fs.readFileSync(file, 'utf8');
 
-test('RO landing pages reuse existing offers, without their own prices or portfolio projects', () => {
+test('RO landing pages link to existing offers, without their own prices or portfolio projects', () => {
   assert.deepEqual(Array.from(LANDINGS, l => l.slug).sort(), ['integrari-api', 'mentenanta-suport', 'software-custom']);
   for (const landing of LANDINGS) {
     assert.equal(getServiceBySlug('ro', landing.slug), undefined, 'landing slug must not shadow a service');
@@ -250,6 +250,10 @@ test('RO landing pages reuse existing offers, without their own prices or portfo
     assert.ok(landing.problems.length && landing.scenarios.length && landing.deliverables.length && landing.faq.length);
     assert.ok(!('price' in landing) && !('packages' in landing));
   }
+  const page = read('src/app/[locale]/servicii/[slug]/LandingPage.tsx');
+  assert.match(page, /href: packageHref\(service, found\)/, 'resolve the same dedicated URL as the main catalog');
+  assert.match(page, /<h3><Link href=\{href\}>\{pkg\.name\}/, 'link the package title to its dedicated URL');
+  assert.match(page, /url: `\$\{BASE\}\$\{href\}`/, 'publish the same URL in the structured offer');
 });
 
 test('SEO titles and descriptions are unique across service and landing pages', () => {
@@ -261,17 +265,14 @@ test('SEO titles and descriptions are unique across service and landing pages', 
   }
 });
 
-test('Recommended packages exist in that language and point to another service', () => {
-  for (const [locale, map] of Object.entries(RECOMMENDED)) {
-    for (const [from, items] of Object.entries(map)) {
-      assert.equal(items.length, 3, from);
-      for (const { service, pkg, tag, reason } of items) {
-        assert.notEqual(service, from, from);
-        assert.ok(getServiceBySlug(locale, service)?.packages.some(p => p.id === pkg), `${locale}:${from}->${service}#${pkg}`);
-        assert.ok(tag && reason, `${locale}:${from}->${pkg} copy`);
-      }
-    }
+test('Service pages omit recommendations and use one package quote action', () => {
+  const serviceDirectory = 'src/app/[locale]/servicii/[slug]';
+  for (const filename of ['page.tsx', 'ConnectPage.tsx', 'LandingPage.tsx', '[pachet]/page.tsx']) {
+    assert.doesNotMatch(read(`${serviceDirectory}/${filename}`), /RecommendedPackages|Discutăm detaliile|Let’s discuss the details/, filename);
   }
+  const detail = read(`${serviceDirectory}/[pachet]/page.tsx`);
+  assert.equal(Array.from(detail.matchAll(/<QuoteButton pkg=\{pkg\.name\}/g)).length, 1);
+  assert.doesNotMatch(detail, /Preț și durată|Price and timeline/);
 });
 
 test('ACL Connect keeps the owner decisions and matches between RO and EN', () => {

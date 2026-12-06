@@ -209,6 +209,10 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .solution-package-price small { font-size: 12px; color: var(--fg-faint); }
 .solution-packages a svg { align-self: end; color: var(--fg-faint); transition: color .2s, transform .2s; }
 .solution-packages a:hover svg { color: var(--accent); transform: translateX(4px); }
+@media (min-width: 1024px) {
+  #solution-produse > .solution-packages { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #solution-produse > .solution-packages a { padding-inline: clamp(16px, 1.8vw, 24px); }
+}
 @media (max-width: 1000px) {
   .solution-overview-head { grid-template-columns: 48px minmax(0, 1fr); gap: 16px 24px; }
   .solution-overview .service-detail-link { grid-column: 2; }
@@ -225,6 +229,7 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .pkg-page-hero h1 { max-width: 18ch; margin-top: 8px; font-size: clamp(40px, 5vw, 76px); font-weight: 500; line-height: 1.04; letter-spacing: -.04em; }
 .pkg-page-kicker { margin: 28px 0 0; color: var(--fg-faint); font-size: 14px; }
 .pkg-page-intro { max-width: 60ch; margin: 24px 0 0; color: var(--fg-muted); font-size: clamp(18px, 1.4vw, 21px); line-height: 1.65; }
+.pkg-page-hero .svc-price-note { max-width: 60ch; }
 .pkg-page-facts { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 36px 0 28px; }
 .pkg-page-facts dt { color: var(--fg-faint); font-size: 13px; }
 .pkg-page-facts dd { margin: 6px 0 0; color: var(--fg); font-size: 16px; }
@@ -234,7 +239,6 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .pkg-page-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 6vw, 96px); }
 .pkg-page-label { margin: 0 0 12px; color: var(--fg-faint); font-size: 13px; }
 .pkg-page-statement { margin: 0; color: var(--fg); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.45; letter-spacing: -.015em; }
-.pkg-page-statement.pkg-page-small { margin-bottom: 24px; color: var(--fg-muted); font-size: 17px; line-height: 1.65; letter-spacing: 0; }
 .pkg-page-note { margin: 16px 0 0; color: var(--fg-muted); font-size: 16px; line-height: 1.65; }
 .pkg-page-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(24px, 3vw, 48px); margin: 0; padding: 0; list-style: none; }
 .pkg-page-grid li { color: var(--fg-muted); font-size: 17px; line-height: 1.6; }
@@ -248,8 +252,6 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .pkg-page-steps span { color: var(--accent); font-size: 13px; }
 .pkg-page-steps h3 { margin: 12px 0 10px; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
 .pkg-page-steps p { margin: 0; color: var(--fg-muted); font-size: 16px; line-height: 1.6; }
-.pkg-page-price { margin: 0; color: var(--fg-muted); font-size: 15px; }
-.pkg-page-price strong { color: var(--fg); font-family: var(--font-display); font-size: clamp(40px, 4vw, 60px); font-weight: 500; letter-spacing: -.04em; }
 .pkg-page-shot { max-width: 1100px; }
 @media (max-width: 1000px) {
   .pkg-page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1127,18 +1129,6 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .work-steps p { color: var(--fg-muted); font-size: 15px; line-height: 1.5; }
 @media (max-width: 1100px) { .work-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; } }
 @media (max-width: 560px) { .work-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* „Recomandate împreună”: pachete din alte servicii, cu motivul recomandării. */
-.recommended-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.recommended-card { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px; border: 1px solid rgba(222, 236, 214, .16); border-radius: 20px; background: linear-gradient(145deg, #1b1f1b, #111411 80%); transition: border-color .25s, box-shadow .25s; }
-.recommended-card:hover, .recommended-card:focus-visible { border-color: var(--accent); box-shadow: 0 0 36px -14px var(--accent); }
-.recommended-tag { align-self: flex-start; padding: 4px 12px; border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--fg-muted); font-size: 13px; }
-.recommended-card h3 { font-size: 20px; font-weight: 500; line-height: 1.3; }
-.recommended-card p { color: var(--fg-muted); font-size: 15px; line-height: 1.6; }
-.recommended-price { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 8px; color: var(--fg-muted); font-size: 15px; }
-.recommended-price strong { color: var(--accent); font-size: 20px; font-weight: 500; }
-.recommended-price svg { flex: none; color: var(--accent); }
-@media (max-width: 880px) { .recommended-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ACL Connect — pagina /servicii/connect. */
 .connect-scope { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
