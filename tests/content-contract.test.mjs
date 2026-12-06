@@ -466,18 +466,17 @@ test('Every package has a real client problem (used on its page), with RO/EN par
   for (const removed of ['ServiceSplit', 'EditorialIntro', 'ServicesShell', 'FlowDiagram', 'ServiceBento']) assert.ok(!detail.includes(removed) && !explorer.includes(removed), removed);
 });
 
-test('Projects live in the portfolio with problem, what we built and how; home explains „smart”', () => {
+test('Projects live in the portfolio; home shows solutions after the hero', () => {
   // User (2026-12-06): „alea cu ce am construit, trece-l in portofoliu, nu in acasa si explica acolo ce si cum”.
-  assert.ok(!fs.existsSync('src/components/sections/FeaturedProjects.tsx') && !read('src/app/[locale]/page.tsx').includes('FeaturedProjects'), 'no projects on home');
+  const home = read('src/app/[locale]/page.tsx');
+  assert.ok(!fs.existsSync('src/components/sections/FeaturedProjects.tsx') && !home.includes('FeaturedProjects'), 'no projects on home');
   for (const cases of [CASES, CASES_EN]) for (const project of cases) {
     assert.ok(project.problem && project.problem.trim(), `${project.slug} problem`);
     assert.ok(project.how.length >= 3 && project.how.every(item => item.trim()), `${project.slug} how`);
   }
   const grid = read('src/app/[locale]/portofoliu/PortofoliuGrid.tsx');
   assert.ok(grid.includes('{c.problem}') && grid.includes('c.how.map') && grid.includes('id={projectAnchor(c.slug)}'), 'portfolio rows: problem, built, how, stable anchors');
-  const smart = read('src/components/sections/SmartPrinciples.tsx');
-  for (const href of ['/servicii/connect', '/servicii/ai', '/servicii/produse']) assert.equal(smart.split(`href: '${href}'`).length - 1, 2, href);
-  assert.ok(read('src/app/[locale]/page.tsx').includes('<SmartPrinciples />'));
+  assert.match(home, /<Hero \/>\s*<RevealOnScroll>\s*<ServicesPreview \/>/);
   const hero = read('src/components/sections/Hero.tsx');
   assert.ok(hero.includes('href="/portofoliu"') && !hero.includes('href="#proiecte"'), 'hero projects link follows the projects to the portfolio');
   const footer = read('src/components/layout/Footer.tsx');

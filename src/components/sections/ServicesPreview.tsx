@@ -1,51 +1,57 @@
 import { Link } from '@/i18n/navigation';
 import { getLocale } from 'next-intl/server';
 import { getServices } from '@/data';
+import MotionSurface from '@/components/ui/MotionSurface';
 import ServiceIcon from '@/components/ui/ServiceIcon';
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
 
 const NEEDS: Record<'ro' | 'en', Record<string, string>> = {
   ro: {
-    ai: 'Vreau să automatizez',
-    produse: 'Vreau să construiesc un site sau un produs',
-    consultanta: 'Vreau să îmbunătățesc o aplicație',
+    ai: 'Vreau aplicații conectate sau ajutor pentru clienți',
+    produse: 'Vreau un site sau un produs',
+    consultanta: 'Vreau un plan, un audit sau mentenanță',
   },
   en: {
-    ai: 'I want to automate my work',
-    produse: 'I want to build a website or a product',
-    consultanta: 'I want to improve an application',
+    ai: 'Connect my applications or assist my customers',
+    produse: 'Build a website or product',
+    consultanta: 'Plan, assess or maintain my application',
   },
 };
 
 export default async function ServicesPreview() {
   const locale = await getLocale();
-  const language = locale === 'en' ? 'en' : 'ro';
+  const en = locale === 'en';
+  const needs = NEEDS[en ? 'en' : 'ro'];
 
   return (
     <section className="section services-preview" id="servicii" aria-labelledby="services-preview-title">
       <div className="wrap">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">{language === 'en' ? 'Solutions' : 'Soluții'}</p>
+            <p className="eyebrow">{en ? 'Solutions' : 'Soluții'}</p>
             <h2 id="services-preview-title">
-              {language === 'en' ? <>Start with what <em>you need.</em></> : <>Pornim de la ce <em>ai nevoie.</em></>}
+              {en ? 'Start with what' : 'Pornim de la ce'}<br />
+              <em>{en ? 'you need.' : 'ai nevoie.'}</em>
             </h2>
           </div>
+          <p>{en ? 'What would you like to solve? Choose the option that fits your situation.' : 'Ce vrei să rezolvi? Alege direcția care se potrivește situației tale.'}</p>
         </div>
-        <ul className="solutions-preview-grid">
-          {getServices(locale).map(service => (
-            <li key={service.slug}>
-              <Link href={`/servicii/${service.slug}`} className="solution-preview" aria-labelledby={`solution-need-${service.slug}`}>
-                <span className="solution-preview-icon"><ServiceIcon slug={service.slug} size={28} /></span>
-                <h3 id={`solution-need-${service.slug}`}>{NEEDS[language][service.slug] ?? service.need}</h3>
-                <p>{service.short}</p>
-                <span className="solution-preview-link">
-                  {service.title} <ArrowUpRightIcon size={19} aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
+        <MotionSurface className="solutions-preview-grid">
+          {getServices(locale).map((service, index) => (
+            <Link key={service.slug} href={`/servicii/${service.slug}`} className="solution-preview" aria-labelledby={`solution-title-${service.slug}`}>
+              <div className="solution-preview-top" aria-hidden="true">
+                <ServiceIcon slug={service.slug} size={30} />
+                <span className="solution-index">0{index + 1}</span>
+              </div>
+              <p className="solution-need">{needs[service.slug] ?? service.need}</p>
+              <h3 id={`solution-title-${service.slug}`}>{service.title}</h3>
+              <p>{service.short}</p>
+              <span className="solution-preview-link">
+                {en ? 'Explore the solution' : 'Vezi soluția'} <ArrowUpRightIcon size={18} aria-hidden="true" />
+              </span>
+            </Link>
           ))}
-        </ul>
+        </MotionSurface>
       </div>
     </section>
   );

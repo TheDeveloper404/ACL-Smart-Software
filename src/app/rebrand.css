@@ -128,15 +128,27 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .featured-project-meta h3 { font-size: 20px; line-height: 1.2; letter-spacing: -.03em; }
 
 /* Solutions are introduced through the client's need. */
-.solutions-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.solution-preview { display: flex; flex-direction: column; gap: 16px; height: 100%; padding: clamp(24px, 2.6vw, 40px); border: 1px solid var(--hairline-strong); border-radius: 20px; background: var(--bg-soft); color: var(--fg); transition: border-color .2s, background-color .2s; }
-.solution-preview:hover, .solution-preview:focus-visible { border-color: var(--accent); background: var(--bg-card); }
-.solution-preview-icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 4px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+.solutions-preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--hairline); }
+.solution-preview { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 28px 24px; min-width: 0; border-right: 1px solid var(--hairline); overflow: hidden; transition: background .25s; }
+.solution-preview:first-child { padding-left: 0; }
+.solution-preview:last-child { border-right: 0; padding-right: 0; }
+.solution-preview::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s; }
+.solution-preview:hover::before, .solution-preview:focus-visible::before { transform: scaleX(1); }
+.solution-preview:hover { background: var(--bg-soft); }
+.solution-preview-top { display: flex; justify-content: space-between; align-items: center; color: var(--accent); }
 .solution-index { font-size: 12px; letter-spacing: .12em; color: var(--fg-faint); }
-.solution-preview h3 { font-size: clamp(23px, 2.1vw, 32px); line-height: 1.15; }
-.solution-preview > p { margin: 0; font-size: 15px; color: var(--fg-muted); line-height: 1.6; }
-.solution-preview-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 14px; line-height: 1.4; }
-.solution-preview-link svg { flex: none; color: var(--accent); }
+.solution-preview .solution-need { font-size: 12px; color: var(--accent); margin-top: 8px; line-height: 1.6; }
+.solution-preview h3 { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.2; max-width: 18ch; }
+.solution-preview > p:not(.solution-need) { font-size: 14px; color: var(--fg-muted); line-height: 1.65; }
+.solution-preview-link { display: flex; align-items: center; gap: 12px; font-size: 13px; margin-top: auto; padding-top: 16px; min-height: 44px; }
+.solution-preview-link svg { color: var(--accent); transition: transform .25s; }
+.solution-preview:hover .solution-preview-link svg { transform: translate(3px, -3px); }
+@media (max-width: 600px) {
+  .solutions-preview-grid { grid-template-columns: minmax(0, 1fr); }
+  .solution-preview, .solution-preview:first-child, .solution-preview:last-child { padding: 24px 0; border-right: 0; }
+  .solution-preview + .solution-preview { border-top: 1px solid var(--hairline); }
+  .solution-preview h3 { max-width: none; }
+}
 
 /* One connected, keyboard-accessible six-stage journey. */
 .journey-tabs { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--hairline); gap: 16px; }
@@ -250,28 +262,6 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .split-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 600; transition: background .2s; }
 .split-cta:hover { background: #d9fb8f; }
 
-
-.smart-section { border-top: 1px solid var(--hairline); }
-.smart-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
-.smart-layout h2 { margin: 0 0 28px; font-size: clamp(40px, 5vw, 80px); line-height: 1.05; letter-spacing: -.05em; }
-.smart-rules { margin: 0; padding: 0; list-style: none; }
-.smart-rules li { padding: 16px 0 4px; border-top: 1px solid var(--hairline); }
-.smart-rules h3 { margin: 0 0 6px; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.2; }
-.smart-rules p { max-width: 55ch; margin: 0; color: var(--fg-muted); font-size: 16px; line-height: 1.6; }
-.smart-rules .text-link { display: inline-flex; min-height: 44px; align-items: center; }
-.smart-example { margin: 0; padding: clamp(24px, 3.2vw, 52px); border-radius: 20px; background: var(--accent); color: var(--accent-ink); }
-.smart-example figcaption { display: grid; gap: 10px; margin-bottom: 26px; }
-.smart-example-label { font-size: 14px; font-weight: 600; }
-.smart-example figcaption strong { font-family: var(--font-display); font-size: clamp(28px, 3vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -.04em; }
-.smart-example-steps { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-.smart-example-steps li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; }
-.smart-example-steps li:not(:last-child)::after { content: ''; position: absolute; inset: 44px auto -16px 21px; width: 2px; background: currentColor; }
-.smart-example-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 12px; }
-.smart-example-steps strong { display: block; font-size: 16px; }
-.smart-example-steps p { margin: 3px 0 0; font-size: 15px; line-height: 1.5; }
-@media (max-width: 880px) {
-  .smart-layout, .solutions-preview-grid { grid-template-columns: minmax(0, 1fr); }
-}
 
 /* Formular: pachetul ales din „Cere ofertă”. */
 .interest-field { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

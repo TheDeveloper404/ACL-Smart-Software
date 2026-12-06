@@ -32,11 +32,12 @@ test('oferta RO/EN este coerentă, fără pachetul mobil și cu audit OWASP', ()
 
 for (const locale of ['ro', 'en']) {
   const prefix = locale === 'en' ? '/en' : '';
-  test(`homepage: „Smart, adică…” și „Cod → aplicație”, fără proiecte (${locale})`, async ({ page }) => {
+  test(`homepage: soluții și „Cod → aplicație”, fără proiecte (${locale})`, async ({ page }) => {
     await page.goto(prefix || '/');
     // 2026-12-06: proiectele sunt în /portofoliu.
     await expect(page.locator('.featured-project, .home-project')).toHaveCount(0);
-    await expect(page.locator('.smart-rules li')).toHaveCount(3);
+    await expect(page.locator('.smart-section')).toHaveCount(0);
+    await expect(page.locator('#servicii .solution-preview')).toHaveCount(3);
     await page.locator('.code-to-app').scrollIntoViewIfNeeded();
     await expect(page.locator('.ctp-app-bar.is-shown')).toContainText(locale === 'en' ? 'Appointments' : 'Programări', { timeout: 15_000 });
   });
