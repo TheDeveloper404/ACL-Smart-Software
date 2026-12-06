@@ -20,10 +20,10 @@ import type { Metadata } from 'next';
 const COPY = {
   ro: {
     title: 'Dezvoltare software, AI și automatizări — Despre ACL Smart Software', description: 'ACL Smart Software, companie de dezvoltare software din Petroșani. Construim site-uri, portaluri și produse SaaS, integrăm AI și automatizăm procese.',
-    idx: 'DESPRE NOI', hero: <>Oameni implicați.<br /><em>Software cu un scop.</em></>,
-    sub: 'Suntem ACL Smart Software. Construim aplicații, adăugăm AI în produse și conectăm procese pentru companii și organizații.',
+    idx: 'DESPRE NOI', hero: <>Spunem ce construim.<br /><em>Și construim ce spunem.</em></>,
+    sub: 'ACL Smart Software construiește aplicații, integrează AI și automatizează procese pentru firme. Discuți direct cu cine scrie codul, de la prima idee până după lansare.',
     storyLabel: 'Cine suntem', storyTitle: <>Lucrăm aproape<br />de <em>problema ta.</em></>,
-    story: ["ACL Smart Software este o companie de dezvoltare software din Petroșani, specializată în integrarea AI și automatizări inteligente în aplicații web, portaluri și produse SaaS.","Construim site-uri web, portaluri și aplicații personalizate pentru companii, apoi adăugăm funcții de inteligență artificială care automatizează procesele repetitive și cresc productivitatea.","Lucrăm transparent: înțelegem problema, stabilim funcțiile și bugetul, îți arătăm progresul pe măsură ce dezvoltăm și, la lansare, îți predăm codul, accesurile și instrucțiunile de administrare."],
+    story: ["ACL Smart Software ajută companiile să își eficientizeze operațiunile prin aplicații web, portaluri, produse SaaS și automatizări bazate pe AI.","Dezvoltăm software adaptat fluxurilor tale reale și integrăm inteligența artificială acolo unde aduce valoare concretă: mai puțină muncă manuală, procese mai rapide și productivitate mai bună.","Punem accent pe transparență la fiecare pas: pornim de la problema reală, stabilim clar funcționalitățile și bugetul, îți arătăm progresul pe parcurs și, la final, îți predăm integral codul, accesurile și ghidul de administrare."],
     workTitle: 'Cu cine lucrăm', workIntro: 'Lucrăm cu persoane fizice și juridice. Proiectele noastre includ companii, organizații și instituții din aceste domenii:', industries: ['Construcții', 'Educație', 'Transport', 'Servicii IT'],
     principlesLabel: 'Colaborarea, explicată', principlesTitle: <>Ce înseamnă asta<br /><em>pentru tine.</em></>,
     principles: [
@@ -35,10 +35,10 @@ const COPY = {
   },
   en: {
     title: 'Software Development, AI and Automation — About ACL Smart Software', description: 'ACL Smart Software is a software development company in Romania. We build websites, portals and SaaS products, integrate AI and automate workflows.',
-    idx: 'ABOUT US', hero: <>Involved people.<br /><em>Software with a purpose.</em></>,
-    sub: 'We are ACL Smart Software. We build applications, add AI to products and connect workflows for businesses and organisations.',
+    idx: 'ABOUT US', hero: <>We say what we build.<br /><em>And we build what we say.</em></>,
+    sub: 'ACL Smart Software builds applications, integrates AI and automates processes for businesses. You talk directly to the person who writes the code, from the first idea to after launch.',
     storyLabel: 'Who we are', storyTitle: <>Close to the problem<br /><em>you need to solve.</em></>,
-    story: ["ACL Smart Software is a software development company based in Petroșani, Romania, specialising in AI integration and intelligent automation for web applications, portals and SaaS products.","We build websites, portals and custom applications for businesses, then add artificial intelligence features that automate repetitive processes and improve productivity.","We work transparently: we understand the problem, agree on features and budget, show you progress as we develop and, at launch, hand over the code, access and administration instructions."],
+    story: ["ACL Smart Software helps businesses streamline their operations through web applications, portals, SaaS products and AI-powered automation.","We build software around your real workflows and integrate artificial intelligence where it adds concrete value: less manual work, faster processes and better productivity.","We focus on transparency at every step: we start from the real problem, clearly agree on features and budget, show you progress along the way and, at the end, hand over all the code, access and the administration guide."],
     workTitle: 'Who we work with', workIntro: 'We work with individuals and legal entities. Our projects include businesses, organisations and institutions in these fields:', industries: ['Construction', 'Education', 'Transport', 'IT services'],
     principlesLabel: 'Working together, explained', principlesTitle: <>What this means<br /><em>for you.</em></>,
     principles: [
