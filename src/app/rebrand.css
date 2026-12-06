@@ -168,13 +168,13 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 
 /* Inner pages share the dark surface, binary field and deliberate hierarchy. */
 .page-hero, .svc-detail-hero { position: relative; padding-top: 152px; padding-bottom: 56px; border-bottom: 1px solid var(--hairline); overflow: hidden; background: var(--bg); }
+/* Hero-ul paginilor interioare: centrat, în stilul fostului hero de pe /servicii. */
+.page-hero { padding: 168px 0 80px; border-bottom: 0; text-align: center; }
+.page-hero .eyebrow { color: var(--accent); margin-bottom: 24px; }
 .page-hero .grid-bg, .svc-detail-hero .grid-bg { display: none; }
 .page-hero .wrap { position: relative; z-index: 1; }
-.page-hero:not(.page-hero-centered) .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px 64px; align-items: end; }
-.page-hero-idx { grid-column: 1 / -1; font-size: 11px; letter-spacing: .18em; color: var(--accent); margin-bottom: 0; }
-.page-hero h1 { font-size: clamp(40px, 4.8vw, 72px); line-height: 1.05; max-width: 22ch; }
-.page-hero-sub { font-size: 17px; max-width: 43ch; margin: 0; line-height: 1.7; color: var(--fg-muted); }
-.page-hero-centered .page-hero-sub { margin: 24px auto 0; }
+.page-hero h1 { font-size: clamp(40px, 5.5vw, 80px); line-height: 1.08; letter-spacing: -.045em; max-width: none; }
+.page-hero-sub { max-width: 64ch; margin: 32px auto 0; font-size: 18px; line-height: 1.75; color: var(--fg-muted); }
 .hero-beam { display: none; }
 .hero-glyphs { position: absolute; inset: 0 0 0 auto; width: 60%; padding: 72px 0 0; margin: 0; color: var(--accent); opacity: .13; font: 13px/2.1 ui-monospace, monospace; letter-spacing: .35em; white-space: pre; overflow: hidden; pointer-events: none; user-select: none; mask-image: linear-gradient(90deg, transparent, black 50%); animation: binary-drift 16s linear infinite; }
 @keyframes binary-drift { 50% { transform: translateY(-24px); opacity: .22; } }
@@ -182,10 +182,6 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .page-hero-sub { animation-delay: .1s; }
 .solutions-lead { max-width: 68ch; font-size: 18px; color: var(--fg-muted); line-height: 1.7; margin-bottom: 36px; }
 /* Services: open editorial rows, with a direct path to each offer. */
-.services-hero { padding: 168px 0 80px; text-align: center; }
-.services-hero .eyebrow { color: var(--accent); margin-bottom: 24px; }
-.services-hero h1 { font-size: clamp(40px, 5.5vw, 80px); line-height: 1.08; letter-spacing: -.045em; }
-.services-hero-intro { max-width: 64ch; margin: 32px auto 0; font-size: 18px; line-height: 1.75; color: var(--fg-muted); }
 .services-list-section { padding-top: 0; padding-bottom: 64px; }
 .solutions-overview { display: grid; grid-template-columns: 1fr; gap: 0; }
 .solutions-overview .solution-overview { display: flex; flex-direction: column; gap: 40px; min-height: 0; padding: 64px 0; border: 0; border-top: 1px solid var(--hairline); border-radius: 0; background: none; cursor: default; }
@@ -263,8 +259,8 @@ body[data-reduce-motion="true"] .logo-marquee-track li[aria-hidden="true"] { dis
 
 }
 @media (max-width: 600px) {
-  .services-hero { text-align: left; padding: 128px 0 48px; }
-  .services-hero-intro { font-size: 17px; margin-top: 24px; }
+  .page-hero { text-align: left; padding: 128px 0 48px; }
+  .page-hero-sub { font-size: 17px; margin-top: 24px; margin-left: 0; }
 
   .solutions-overview .solution-overview { gap: 28px; padding: 40px 0; }
   .solution-overview-head { grid-template-columns: minmax(0, 1fr); }
@@ -521,8 +517,7 @@ body[data-reduce-motion="true"] .logo-marquee-track li[aria-hidden="true"] { dis
  .hero-connected { grid-template-columns: 1fr; gap: 36px; } .hero { padding-top: 122px; padding-bottom: 22px; }
  .hero h1 { font-size: clamp(46px, 8vw, 64px); } .hero h1 em { max-width: 14ch; white-space: normal; }
  .hero-copy .eyebrow { font-size: 10px; margin-bottom: 22px; } .hero .hero-sub { max-width: 30ch; }
- .page-hero:not(.page-hero-centered) .wrap { grid-template-columns: 1fr; gap: 24px; }
- .page-hero, .svc-detail-hero { padding-top: 125px; padding-bottom: 36px; }
+ .svc-detail-hero { padding-top: 125px; padding-bottom: 36px; }
  .hero-glyphs { width: 100%; opacity: .1; }
  .cases { grid-template-columns: 1fr; }
 
@@ -939,12 +934,12 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 
 /* Câmp 0/1 animat (GlyphField) — toate hero-urile și footer-ul. Canvas-ul pornește invizibil (data-state="off")
    și apare doar când WebGL rulează; fără WebGL rămân fundalurile CSS existente. */
-.hero, .services-hero { position: relative; isolation: isolate; }
+.hero { position: relative; isolation: isolate; }
 .page-hero, .svc-detail-hero { isolation: isolate; }
 .glyph-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
 .glyph-field[data-state="live"], .glyph-field[data-state="static"] { opacity: 1; }
 .glyph-field-hero { mask-image: linear-gradient(90deg, #0005 0%, #0008 38%, #000 72%), linear-gradient(#000 72%, transparent); mask-composite: intersect; -webkit-mask-composite: source-in; }
-.services-hero .glyph-field { mask-image: radial-gradient(ellipse at 50% 42%, #0004 0 34%, #000 78%), linear-gradient(#000 72%, transparent); }
+.page-hero .glyph-field { mask-image: radial-gradient(ellipse at 50% 42%, #0004 0 34%, #000 78%), linear-gradient(#000 72%, transparent); }
 .page-hero:has(> .glyph-field:is([data-state="live"], [data-state="static"])) .hero-glyphs { display: none; }
 .footer-compact, .contact-section { position: relative; isolation: isolate; overflow: hidden; }
 .footer-compact > .glyph-field { mask-image: linear-gradient(transparent, #0009 30%, #000c); }

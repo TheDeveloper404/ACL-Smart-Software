@@ -388,5 +388,9 @@ test('Solutions are grouped by client need and the two assessments keep the appr
   }
   const page = read('src/app/[locale]/servicii/page.tsx');
   assert.ok(!page.includes('ConnectFeature'), 'no separate ACL Connect banner on /servicii');
+  // User (2026-12-06): „Da, centrat” — un singur hero centrat pentru paginile interioare.
+  assert.ok(page.includes('<PageHero') && !page.includes('services-hero'), '/servicii uses the shared PageHero');
+  for (const p of ['despre-noi', 'portofoliu', 'termeni', 'cookies', 'politica-confidentialitate']) assert.ok(read(`src/app/[locale]/${p}/page.tsx`).includes('<PageHero'), p);
+  assert.ok(!read('src/components/sections/PageHero.tsx').includes('centered'), 'no second hero layout');
   assert.ok(read('src/components/sections/ServicesExplorer.tsx').includes('<h2>{service.need}</h2>'));
 });

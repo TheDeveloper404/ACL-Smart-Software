@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const document = LEGAL[locale === 'en' ? 'en' : 'ro'].terms;
   return <>
-    <PageHero idx="LEGAL" title={document.title} sub={document.sub} centered />
+    <PageHero idx="LEGAL" title={document.title} sub={document.sub} />
     <LegalContent document={document} locale={locale} />
     <ContactStrip />
   </>;

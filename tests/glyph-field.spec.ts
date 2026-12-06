@@ -22,7 +22,7 @@ const PAGES = [
   { path: '/en', hero: '.hero' },
   { path: '/despre-noi', hero: '.page-hero' },
   { path: '/portofoliu', hero: '.page-hero' },
-  { path: '/servicii', hero: '.services-hero' },
+  { path: '/servicii', hero: '.page-hero' },
   { path: '/servicii/ai', hero: '.svc-detail-hero' },
   { path: '/cookies', hero: '.page-hero' },
 ];

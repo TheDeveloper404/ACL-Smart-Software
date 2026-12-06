@@ -2,7 +2,7 @@ import ServicesExplorer from '@/components/sections/ServicesExplorer';
 import { IntegrationMarquee } from '@/components/sections/Integrations';
 import { getServices } from '@/data';
 import ContactStrip from '@/components/sections/ContactStrip';
-import GlyphField from '@/components/ui/GlyphField';
+import PageHero from '@/components/sections/PageHero';
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbDocument, localeAlternates, localePath, socialMetadata } from '@/lib/seo';
 import { setRequestLocale } from 'next-intl/server';
@@ -39,7 +39,7 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
   return <>
     <JsonLd data={breadcrumbDocument([{ name: locale === 'en' ? 'Home' : 'Acasă', path: localePath(locale, '/') },
       { name: locale === 'en' ? 'Solutions' : 'Soluții', path: localePath(locale, '/servicii') }])} />
-    <header className="services-hero"><GlyphField /><div className="wrap"><p className="eyebrow">{t.idx}</p><h1>{t.hero}</h1><p className="services-hero-intro">{t.sub}</p><IntegrationMarquee locale={locale} /></div></header>
+    <PageHero idx={t.idx} title={t.hero} sub={t.sub}><IntegrationMarquee locale={locale} /></PageHero>
     <section className="section services-list-section"><div className="wrap"><ServicesExplorer services={getServices(locale)} locale={locale} /></div></section>
     <ContactStrip />
   </>;

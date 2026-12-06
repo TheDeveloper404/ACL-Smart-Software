@@ -1130,13 +1130,6 @@ section { position: relative; }
   border-bottom: 1px solid var(--hairline);
   overflow: hidden;
 }
-.page-hero-idx {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-bottom: 24px;
-}
 .page-hero h1 {
   font-size: clamp(48px, 8vw, 120px);
   font-weight: 500;
@@ -2110,15 +2103,7 @@ body[data-mode="light"][data-high-contrast="true"] {
   --hairline-strong: rgba(11, 11, 12, 0.6);
 }
 
-/* Page hero centered (legal pages) */
-.page-hero-centered .wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.page-hero-centered h1 { max-width: none; }
-.page-hero-centered .page-hero-sub { text-align: center; max-width: 52ch; }
+
 
 /* Tech 4-column grid */
 .tech-col-grid {
