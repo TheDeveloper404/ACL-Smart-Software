@@ -85,28 +85,6 @@ export const SERVICES_EN: Service[] = [
       "model": "Implementation with an agreed scope"
     },
     "timeline": "Agreed after defining the workflow",
-    "faq": [
-      {
-        "q": "What do I get beyond an AI subscription or MCP?",
-        "a": "Existing tools may already cover part or all of the workflow. We check that option first. Our service covers selecting and configuring the solution, connecting your applications, making the required adaptations and testing the complete workflow. If an existing tool meets your needs without implementation, we tell you."
-      },
-      {
-        "q": "Does every integration need AI?",
-        "a": "No. Data transfers and steps with defined rules can run through APIs and automation. We use AI to interpret enquiries and handle customer conversations where it is useful."
-      },
-      {
-        "q": "Do you build everything from scratch?",
-        "a": "We use existing platforms and connectors when they meet the requirements. Custom development covers missing connections or behavior, after checking the alternatives."
-      },
-      {
-        "q": "Can you connect any application?",
-        "a": "It depends on the access and actions each application provides. We check APIs, connectors and permissions before confirming what we can deliver."
-      },
-      {
-        "q": "What costs remain after implementation?",
-        "a": "The assistant platform, AI usage, WhatsApp, hosting or other services may have recurring costs. We identify these in the quote. Any subsequent support is agreed separately."
-      }
-    ],
     "seo": {
       "title": "AI assistants and API integrations for businesses",
       "description": "AI assistants for enquiries, appointments and online stores, connected to the apps you already use: payments, invoicing, calendar, CRM."
@@ -211,28 +189,6 @@ export const SERVICES_EN: Service[] = [
       "model": "Agreed project scope"
     },
     "timeline": "2–10 weeks, indicative",
-    "faq": [
-      {
-        "q": "What is the difference between a website and a portal?",
-        "a": "A website presents public information. A portal gives users accounts and access to features or materials according to their role."
-      },
-      {
-        "q": "Does the code remain mine?",
-        "a": "Yes. We hand over the project code and access to agreed resources together with the necessary documentation."
-      },
-      {
-        "q": "Can I see the product before launch?",
-        "a": "Yes. We show working versions along the way so you can check the workflows and give feedback."
-      },
-      {
-        "q": "What does the starting price mean?",
-        "a": "It is a reference for a project with a defined scope. The final quote depends on features, content, integrations and requirements. Hosting and other recurring costs are discussed separately."
-      },
-      {
-        "q": "How does an MVP differ from a SaaS product?",
-        "a": "An MVP is a first version for testing an idea and its main workflow. A SaaS product also includes subscription-related features such as account and payment management. We agree on the features for each project."
-      }
-    ],
     "seo": {
       "title": "Company websites, web portals and SaaS development",
       "description": "Company website from €1,200, web app or portal from €3,500, SaaS product from €4,500. Demos about every two weeks, and the code is yours."
@@ -247,6 +203,7 @@ export const SERVICES_EN: Service[] = [
       { "pkg": "security-audit", "before": "You are launching an application and don't know whether customer data is protected.", "after": "A report with the issues found, evidence for each one and the order in which to fix them." },
       { "pkg": "maintenance", "before": "Nobody is left to update and fix the application you were handed.", "after": "Periodic updates and checks, with bugs fixed within the package." },
       { "pkg": "modernization", "before": "The application runs on old technology, and every change is slow and risky.", "after": "A staged plan: what to modernise first, with tests and a rollback option." },
+      { "pkg": "data-migration", "before": "You are changing systems, but your data sits in spreadsheets and an old application, and moving it by hand is slow and error-prone.", "after": "Your data reaches the new system clean and checked, with a rollback option." },
       { "pkg": "project-consultation", "before": "You want to build something but don't know where to start.", "after": "A clear plan: what is worth building, in what order and on what budget." }
     ],
     "fact": { "value": "OWASP", "label": "ASVS and Top 10 — the standards we audit against" },
@@ -303,6 +260,21 @@ export const SERVICES_EN: Service[] = [
         "priceNote": "From €1,500 for the assessment. The migration is quoted separately, after the assessment."
       },
       {
+        "id": "data-migration",
+        "name": "Data migration",
+        "from": "Request a quote",
+        "duration": "Estimated after reviewing the data",
+        "model": "Checked transfer, with a rollback option",
+        "includes": [
+          "A review of your existing data: spreadsheets, the old application or another platform",
+          "Cleaning duplicates and incomplete records, based on agreed rules",
+          "A test migration, checked together with you",
+          "The full migration, with checks and a rollback option"
+        ],
+        "deliverable": "Your data moved to the new system and checked, plus a report of what was moved.",
+        "priceNote": "The price depends on the data volume, the number of sources and how clean the data is. We set it after reviewing the data."
+      },
+      {
         "id": "project-consultation",
         "name": "Consultation for your project",
         "from": "Request a quote",
@@ -323,24 +295,6 @@ export const SERVICES_EN: Service[] = [
       "model": "Fixed audit; optional monthly maintenance"
     },
     "timeline": "Audit: 1 day–1 week, indicative",
-    "faq": [
-      {
-        "q": "Does an audit guarantee there are no more vulnerabilities?",
-        "a": "No. The report describes checks and issues identified within the agreed scope and period. It does not guarantee that the application has no other vulnerabilities."
-      },
-      {
-        "q": "Do you need permission to test?",
-        "a": "Yes. We only assess systems with authorisation and a scope agreed before work starts."
-      },
-      {
-        "q": "Does the audit include fixes?",
-        "a": "The audit delivers the report and recommendations. Any fixes are agreed separately based on identified issues."
-      },
-      {
-        "q": "What does maintenance include?",
-        "a": "Activities, allocated time and availability are defined in the project quote and contract based on the application."
-      }
-    ],
     "seo": {
       "title": "Web security audit, maintenance and IT consulting",
       "description": "Web and API security audit based on OWASP from €1,500, monthly maintenance from €500 and consulting for new projects or existing applications."

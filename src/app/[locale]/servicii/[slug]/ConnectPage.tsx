@@ -8,7 +8,6 @@ import FlowTabs from '@/components/ui/FlowTabs';
 import GlyphField from '@/components/ui/GlyphField';
 import JsonLd from '@/components/seo/JsonLd';
 import { BASE, ORG_ID, ORGANIZATION_NODE, breadcrumbJsonLd, localePath } from '@/lib/seo';
-import FaqSection from './FaqSection';
 
 /** ACL Connect: serviciul principal — un proces conectat cap-coadă (date în `src/data/connect.ts`). */
 export default function ConnectPage({ locale }: { locale: string }) {
@@ -61,8 +60,20 @@ export default function ConnectPage({ locale }: { locale: string }) {
 
       <section className="svc-section" aria-labelledby="connect-processes-title"><div className="wrap">
         <div className="svc-section-head"><h2 id="connect-processes-title">{en ? 'Processes we' : 'Ce procese'} <em>{en ? 'connect' : 'conectăm'}</em></h2></div>
+        <p className="connect-how">{c.howItWorks}</p>
+        {/* Fiecare exemplu: ce faci azi de mână, apoi același proces conectat (cerere proprietar 2026-12-07). */}
         <MotionSurface className="integration-examples"><FlowTabs titles={c.processes.map(p => p.title)} label={en ? 'Processes' : 'Procese'}>
-          {c.processes.map(p => <FlowStrip key={p.title} steps={p.steps} label={p.title} />)}
+          {c.processes.map(p => <div key={p.title} className="connect-compare">
+            <div className="connect-manual">
+              <p className="connect-compare-label">{en ? 'Today, by hand' : 'Azi, de mână'}</p>
+              <p>{p.manual}</p>
+            </div>
+            <div className="connect-auto">
+              <p className="connect-compare-label is-accent">{en ? 'With ACL Connect' : 'Cu ACL Connect'}</p>
+              <FlowStrip steps={p.steps} label={p.title} />
+              <p className="connect-result">{en ? 'No more copying data by hand.' : 'Fără date copiate de mână.'}</p>
+            </div>
+          </div>)}
         </FlowTabs></MotionSurface>
       </div></section>
 
@@ -84,7 +95,6 @@ export default function ConnectPage({ locale }: { locale: string }) {
         </li>)}</ol>
       </div></section>
 
-      <FaqSection items={c.faq} locale={locale} />
       <Contact idx={null} />
     </div>
   );

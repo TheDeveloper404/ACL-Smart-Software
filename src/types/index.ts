@@ -39,7 +39,6 @@ export interface Service {
   packages: ServicePackage[];
   pricing: { from: string; duration: string; model: string };
   timeline: string;
-  faq: { q: string; a: string }[];
   /** Titlu (fără sufixul de brand) și descriere pentru <title>/meta, scrise pe intenția de căutare. */
   seo: { title: string; description: string };
 }
@@ -50,7 +49,6 @@ export interface PackageDetail {
   forWho: string[];
   steps: { title: string; text: string }[];
   excludes: string[];
-  faq: { q: string; a: string }[];
   seo: { title: string; description: string };
 }
 
@@ -111,7 +109,6 @@ export interface Landing {
   scenarios: { title: string; text: string }[];
   deliverables: string[];
   offers: { service: string; pkg: string }[];
-  faq: { q: string; a: string }[];
 }
 
 /** ACL Connect: serviciul principal (un proces conectat cap-coadă), pagină proprie în afara SERVICES. */
@@ -123,10 +120,12 @@ export interface ConnectContent {
   price: string;
   term: string;
   limit: string;
-  processes: { title: string; steps: { tool: string; text: string }[] }[];
+  /** Ce este serviciul, într-o frază, deasupra exemplelor. */
+  howItWorks: string;
+  /** `manual` = ce face clientul azi, de mână; `steps` = același proces conectat. */
+  processes: { title: string; manual: string; steps: { tool: string; text: string }[] }[];
   includes: string[];
   excludes: string[];
   steps: { title: string; text: string }[];
-  faq: { q: string; a: string }[];
   seo: { title: string; description: string };
 }

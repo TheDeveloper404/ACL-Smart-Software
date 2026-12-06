@@ -3,15 +3,23 @@ import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
 import { SERVICES, getServiceBySlug } from '@/data';
-import { PACKAGE_DETAILS, PACKAGE_SLUGS } from '@/data/package-details';
+import { PACKAGE_DETAILS, PACKAGE_SLUGS, PACKAGES_WITH_SUPPORT } from '@/data/package-details';
 import { offerPrice, packageDetailPath } from '@/lib/offer';
 import { BASE, ORG_ID, ORGANIZATION_NODE, breadcrumbJsonLd, localeAlternates, localePath, socialMetadata } from '@/lib/seo';
 import Contact from '@/components/sections/Contact';
 import QuoteButton from '@/components/ui/QuoteButton';
 import GlyphField from '@/components/ui/GlyphField';
 import JsonLd from '@/components/seo/JsonLd';
-import FaqSection from '../FaqSection';
 import PackageCompare from './PackageCompare';
+import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
+import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check';
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
+import { BuildingsIcon } from '@phosphor-icons/react/dist/ssr/Buildings';
+import { UsersThreeIcon } from '@phosphor-icons/react/dist/ssr/UsersThree';
+import { TargetIcon } from '@phosphor-icons/react/dist/ssr/Target';
+
+// Iconițe generice pentru „Pentru cine este” (firme, echipe, obiectiv), în ordine.
+const WHO_ICONS = [BuildingsIcon, UsersThreeIcon, TargetIcon];
 
 type Props = { params: Promise<{ locale: string; slug: string; pachet: string }> };
 
@@ -90,26 +98,40 @@ export default async function PackagePage({ params }: Props) {
       </div>
     </header>
 
-    {story && <section className="pkg-page-section"><div className="wrap pkg-page-pair">
-      <div><p className="pkg-page-label">{en ? 'The problem' : 'Problema'}</p><p className="pkg-page-statement">{story.before}</p></div>
-      <div><p className="pkg-page-label">{en ? 'The solution' : 'Soluția'}</p><p className="pkg-page-statement">{story.after}</p><p className="pkg-page-note">{pkg.deliverable}</p></div>
+    {/* Secțiunile de sub hero, ca un traseu vizual: problemă → soluție, pentru cine, ce primești, pași (cerere proprietar 2026-12-07). */}
+    {story && <section className="pkg-page-section"><div className="wrap">
+      <p className="pkg-flow-eyebrow">{en ? 'The problem → the solution' : 'Problema → soluția'}</p>
+      <div className="pkg-flow">
+        <div className="pkg-flow-card is-before">
+          <p className="pkg-flow-tag"><span className="pkg-flow-icon" aria-hidden="true"><XIcon size={14} weight="bold" /></span>{en ? 'Today' : 'Azi'}</p>
+          <p className="pkg-flow-text">{story.before}</p>
+        </div>
+        <span className="pkg-flow-arrow" aria-hidden="true"><ArrowRightIcon size={20} /></span>
+        <div className="pkg-flow-card is-after">
+          <p className="pkg-flow-tag"><span className="pkg-flow-icon" aria-hidden="true"><CheckIcon size={14} weight="bold" /></span>{en ? 'With ACL' : 'Cu ACL'}</p>
+          <p className="pkg-flow-text">{story.after}</p>
+          <p className="pkg-flow-get"><span>{en ? 'You get' : 'Primești'}</span>{pkg.deliverable}</p>
+        </div>
+      </div>
     </div></section>}
 
     <section className="pkg-page-section"><div className="wrap">
       <h2 className="pkg-page-title">{en ? 'Who it is for' : 'Pentru cine este'}</h2>
-      <ul className="pkg-page-grid">{detail.forWho.map(item => <li key={item}>{item}</li>)}</ul>
+      <ul className="pkg-who">{detail.forWho.map((item, i) => {
+        const Icon = WHO_ICONS[i % WHO_ICONS.length];
+        return <li key={item}><span className="pkg-who-icon" aria-hidden="true"><Icon size={24} weight="light" /></span><span>{item}</span></li>;
+      })}</ul>
     </div></section>
 
-    <PackageCompare includes={pkg.includes} excludes={detail.excludes} locale={locale} />
+    <PackageCompare includes={pkg.includes} excludes={detail.excludes} support={PACKAGES_WITH_SUPPORT.has(pkg.id)} locale={locale} />
 
     <section className="pkg-page-section"><div className="wrap">
       <h2 className="pkg-page-title">{en ? 'How it works' : 'Cum decurge'}</h2>
-      <ol className="pkg-page-steps">{detail.steps.map((step, i) => <li key={step.title}>
-        <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p>
+      <ol className="pkg-timeline">{detail.steps.map((step, i) => <li key={step.title}>
+        <span className="pkg-timeline-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p>
       </li>)}</ol>
     </div></section>
 
-    <FaqSection items={detail.faq} locale={locale} />
     <Contact idx={null} />
   </div>;
 }

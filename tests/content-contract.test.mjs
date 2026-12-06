@@ -58,7 +58,6 @@ test('Every solution and package has matching RO/EN identity and numeric prices'
     for (const offer of ro.packages) assert.equal(numeric(offer.from), numeric(en.packages.find(item => item.id === offer.id).from));
     for (const item of [ro, en]) {
       assert.ok(item.packages.length > 0);
-      assert.ok(item.faq.length > 0);
       assert.ok(item.packages.every(offer => offer.includes.length > 0 && offer.deliverable && offer.priceNote));
       assert.ok(item.packages.some(offer => numeric(offer.from) === numeric(item.pricing.from)), 'Category price must be an available offer');
     }
@@ -120,7 +119,8 @@ test('The merged category has one integration offer and the two approved AI assi
   // User: "eventual uneste cele doua pagini intr-una, chiar daca sunt mai putine servicii, important e sa fie ce putem livra. Dar cumva sa se deosebeasca ce ineamna integrare API si AI"
   // User (2026-12-06): „Da, aplica” — Evaluare AI de la €800 în AI și Evaluare pentru modernizare de la €1.500 în consultanță.
   // User (2026-12-06): „La 02 la servicii, poti adauga si magazine online” — pachet nou `online-store`, la Cere ofertă.
-  const counts = { ai: 4, produse: 5, consultanta: 4 };
+  // User (2026-12-07): pachet nou „Migrare de date” în consultanță, la Cere ofertă.
+  const counts = { ai: 4, produse: 5, consultanta: 5 };
   for (const [locale, services] of [['ro', SERVICES], ['en', SERVICES_EN]]) {
     for (const service of services) assert.equal(service.packages.length, counts[service.slug]);
     const combined = services.find(service => service.slug === 'ai');
@@ -247,7 +247,7 @@ test('RO landing pages link to existing offers, without their own prices or port
     for (const { service, pkg } of landing.offers) assert.ok(getServiceBySlug('ro', service).packages.some(p => p.id === pkg), `${service}#${pkg}`);
     // User (2026-12-06): „nu vreau sa apara proiectele livrate in servicii, niciunde!”
     assert.ok(!('cases' in landing), landing.slug + ' shows no portfolio projects');
-    assert.ok(landing.problems.length && landing.scenarios.length && landing.deliverables.length && landing.faq.length);
+    assert.ok(landing.problems.length && landing.scenarios.length && landing.deliverables.length);
     assert.ok(!('price' in landing) && !('packages' in landing));
   }
   const page = read('src/app/[locale]/servicii/[slug]/LandingPage.tsx');
@@ -278,7 +278,7 @@ test('Service pages omit recommendations and use one package quote action', () =
 test('ACL Connect keeps the owner decisions and matches between RO and EN', () => {
   assert.equal(CONNECT_SLUG, 'connect');
   assert.ok(!SERVICES.some(service => service.slug === CONNECT_SLUG), 'Connect stays outside the 3 categories');
-  for (const key of ['processes', 'includes', 'excludes', 'steps', 'faq']) assert.equal(CONNECT.ro[key].length, CONNECT.en[key].length, key);
+  for (const key of ['processes', 'includes', 'excludes', 'steps']) assert.equal(CONNECT.ro[key].length, CONNECT.en[key].length, key);
   assert.equal(CONNECT.ro.processes.length, 4);
   for (const c of [CONNECT.ro, CONNECT.en]) {
     assert.doesNotMatch(c.price, /€|\d/, 'no amount shown');
@@ -308,7 +308,7 @@ test('Every package except integration has its own complete RO/EN page, in the s
   const titles = new Set();
   for (const id of ids) for (const locale of ['ro', 'en']) {
     const detail = PACKAGE_DETAILS[locale][id];
-    assert.ok(detail.intro && detail.forWho.length >= 3 && detail.steps.length >= 3 && detail.excludes.length >= 2 && detail.faq.length >= 2, `${locale}/${id}`);
+    assert.ok(detail.intro && detail.forWho.length >= 3 && detail.steps.length >= 3 && detail.excludes.length >= 2, `${locale}/${id}`);
     assert.ok(detail.seo.title && detail.seo.description, `${locale}/${id} seo`);
     titles.add(locale + detail.seo.title);
     assert.doesNotMatch(JSON.stringify(detail), /\d+\s?%|clien[țt]i mulțumiți|happy clients/i, `${locale}/${id}: no invented figures`);
@@ -423,7 +423,7 @@ test('Service pages keep visitors in place: own contact form, in-page quote butt
     assert.ok(source.includes('<Contact idx={null} />'), `${file} has its own contact form`);
     assert.ok(!source.includes('/#contact'), `${file} does not send visitors to the home page form`);
   }
-  for (const file of ['src/components/sections/ServicesExplorer.tsx', 'src/app/[locale]/servicii/[slug]/FaqSection.tsx']) assert.ok(!read(file).includes('/#contact'), file);
+  for (const file of ['src/components/sections/ServicesExplorer.tsx']) assert.ok(!read(file).includes('/#contact'), file);
   assert.ok(!read('src/app/[locale]/servicii/[slug]/page.tsx').includes('#solution-'), 'back link opens /servicii at the top');
   assert.ok(read('src/app/[locale]/servicii/[slug]/page.tsx').includes('<QuoteButton pkg={pkg.name}'), 'package cards quote with the package');
   // Back sărea animat de sus până la poziție cu scroll-behavior: smooth global (măsurat în browser).
@@ -505,20 +505,52 @@ test('Service pages show no delivered projects anywhere', () => {
   }
 });
 
-test('FAQ page gathers every published question once, grouped by service, with RO/EN parity', () => {
-  // User (2026-12-06): „Fă o pagină separată de FAQ, în care să pui întrebările și răspunsurile”.
+test('FAQ page is the only place with questions, in the header, grouped by topic, with RO/EN parity', () => {
+  // User (2026-12-07): întrebările scoase de pe celelalte pagini, o pagină dedicată în meniu, întrebări cât mai reale.
   const page = read('src/app/[locale]/intrebari-frecvente/page.tsx');
-  const lib = read('src/lib/faq.ts');
   assert.ok(page.includes('getFaqGroups(locale)') && page.includes('idPrefix={`faq-${group.id}`}'), 'groups rendered with unique accordion ids');
-  assert.ok(!page.includes("'@type': 'FAQPage'") && !lib.includes('FAQPage'), 'no FAQPage schema');
-  assert.ok(lib.includes('CONNECT[lang].faq') && lib.includes('service.faq') && lib.includes('PACKAGE_DETAILS[lang][pkg.id]?.faq'), 'all FAQ sources, no new texts');
-  assert.ok(lib.includes('seen.has(key)'), 'duplicates removed');
+  assert.ok(!page.includes("'@type': 'FAQPage'") && !read('src/lib/faq.ts').includes('FAQPage'), 'no FAQPage schema');
+  assert.ok(!fs.existsSync('src/app/[locale]/servicii/[slug]/FaqSection.tsx'), 'no FAQ section component');
+  for (const file of ['src/data/services.ts', 'src/data/services.en.ts', 'src/data/connect.ts', 'src/data/package-details.ts', 'src/data/landings.ts', 'src/types/index.ts']) {
+    assert.ok(!/\bfaq\b/.test(read(file)), `${file} keeps no old FAQ data`);
+  }
+  for (const file of ['src/app/[locale]/servicii/[slug]/page.tsx', 'src/app/[locale]/servicii/[slug]/ConnectPage.tsx', 'src/app/[locale]/servicii/[slug]/LandingPage.tsx', 'src/app/[locale]/servicii/[slug]/[pachet]/page.tsx']) {
+    assert.ok(!/Faq(Section|Accordion)/.test(read(file)), `${file} has no FAQ`);
+  }
+  const nav = read('src/components/layout/Nav.tsx');
+  assert.ok(nav.includes("href: '/intrebari-frecvente'"), 'header link');
+  for (const slug of ['connect', 'ai', 'produse', 'consultanta']) assert.ok(nav.includes(`href: '/servicii/${slug}'`), `mobile submenu: ${slug}`);
   assert.ok(read('src/components/layout/Footer.tsx').includes("href: '/intrebari-frecvente'"), 'footer link');
-  assert.ok(read('src/app/[locale]/servicii/[slug]/FaqSection.tsx').includes('href="/intrebari-frecvente"'), 'service FAQ links to the full page');
   assert.ok(read('src/app/sitemap.ts').includes("bilingualEntry('/intrebari-frecvente'"), 'sitemap');
-  // Sursele au aceleași întrebări (ca număr) în RO și EN, deci pagina are aceleași grupuri în ambele limbi.
-  const { PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
-  for (const id of Object.keys(PACKAGE_DETAILS.ro)) assert.equal(PACKAGE_DETAILS.ro[id].faq.length, PACKAGE_DETAILS.en[id].faq.length, id);
-  for (const ro of SERVICES) assert.equal(ro.faq.length, SERVICES_EN.find(s => s.slug === ro.slug).faq.length, ro.slug);
-  assert.equal(CONNECT.ro.faq.length, CONNECT.en.faq.length);
+  const { FAQ } = loadTs('src/data/faq.ts');
+  assert.equal(FAQ.ro.length, FAQ.en.length);
+  const questions = new Set();
+  FAQ.ro.forEach((topic, i) => {
+    const en = FAQ.en[i];
+    assert.equal(topic.id, en.id); assert.equal(topic.href, en.href); assert.equal(topic.items.length, en.items.length, topic.id);
+    for (const item of [...topic.items, ...en.items]) {
+      assert.ok(item.q.endsWith('?') && item.a.length > 20, item.q);
+      assert.ok(!questions.has(item.q), `duplicate: ${item.q}`); questions.add(item.q);
+    }
+    if (topic.href) assert.ok(['/servicii/ai', '/servicii/connect', '/servicii/produse', '/servicii/consultanta'].includes(topic.href), topic.href);
+  });
+  // Prețurile din răspunsuri sunt cele publicate la pachete.
+  const answers = FAQ.ro.flatMap(topic => topic.items.map(item => item.a)).join(' ');
+  for (const price of ['€800', '€1.200', '€3.500', '€4.500', '€500', '€1.500']) assert.ok(answers.includes(price), price);
+  const prices = new Set(SERVICES.flatMap(service => service.packages.map(pkg => pkg.from)));
+  for (const price of ['€800', '€1.200', '€3.500', '€4.500', '€500 / lună', '€1.500']) assert.ok(prices.has(price), `package price ${price}`);
+});
+
+test('Package pages show the visual sections and the free year of support only for built packages', () => {
+  // User (2026-12-07): secțiunile de sub hero pe paginile de pachet, „mai catchy” (machetă aprobată).
+  const page = read('src/app/[locale]/servicii/[slug]/[pachet]/page.tsx');
+  for (const cls of ['pkg-flow-card is-before', 'pkg-flow-card is-after', 'pkg-flow-get', 'pkg-who', 'pkg-timeline']) assert.ok(page.includes(cls), cls);
+  const compare = read('src/app/[locale]/servicii/[slug]/[pachet]/PackageCompare.tsx');
+  assert.ok(compare.includes('pkg-get-yes') && compare.includes('pkg-get-no') && compare.includes('{support &&'), 'includes, excludes, conditional support');
+  const { PACKAGES_WITH_SUPPORT, PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
+  for (const id of PACKAGES_WITH_SUPPORT) {
+    assert.ok(PACKAGE_DETAILS.ro[id], id);
+    assert.ok(PACKAGE_DETAILS.ro[id].steps.some(step => step.text.includes('un an de suport')), `${id} promises support in its steps`);
+  }
+  for (const id of ['security-audit', 'maintenance', 'modernization', 'project-consultation', 'ai-readiness', 'data-migration']) assert.ok(!PACKAGES_WITH_SUPPORT.has(id), id);
 });

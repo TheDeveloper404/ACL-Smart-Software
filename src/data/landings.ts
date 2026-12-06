@@ -40,12 +40,6 @@ export const LANDINGS: Landing[] = [
       { service: 'produse', pkg: 'mvp-saas' },
       { service: 'produse', pkg: 'product-mvp' },
     ],
-    faq: [
-      { q: 'Cât costă o aplicație web la comandă?', a: 'O aplicație web sau un portal pornește de la €3.500 pentru fluxurile principale și rolurile agreate, iar un produs SaaS de la €4.500. Prețul final depinde de funcții, integrări și conținut și îl stabilim după ce clarificăm prima versiune.' },
-      { q: 'Cât durează dezvoltarea?', a: 'Orientativ, 5–8 săptămâni pentru o aplicație web sau un portal și 6–10 săptămâni pentru prima versiune a unui produs SaaS. Termenul exact apare în ofertă, după definirea scopului.' },
-      { q: 'Codul rămâne al meu?', a: 'Da. La predare primești codul proiectului, accesul la resursele agreate și documentația necesară.' },
-      { q: 'Ce se întâmplă după lansare?', a: 'Primești un an de suport gratuit pentru utilizare și remedierea erorilor produsului livrat. Funcționalitățile noi și mentenanța continuă se stabilesc separat.' },
-    ],
   },
   {
     slug: 'integrari-api',
@@ -78,12 +72,6 @@ export const LANDINGS: Landing[] = [
       'Documentarea fluxului și a accesurilor folosite',
     ],
     offers: [{ service: 'ai', pkg: 'integration' }],
-    faq: [
-      { q: 'Cât costă o integrare API?', a: 'Depinde de aplicațiile implicate și de numărul de pași din flux. Verificăm întâi API-urile și conectorii disponibili, apoi îți trimitem oferta. Abonamentele serviciilor externe (n8n, Make, facturare) se discută separat.' },
-      { q: 'Puteți conecta orice aplicație?', a: 'Depinde de accesul oferit de fiecare aplicație și de acțiunile disponibile. Verificăm API-urile, conectorii și permisiunile înainte să confirmăm ce putem livra.' },
-      { q: 'Ce se întâmplă când o aplicație nu răspunde?', a: 'Stabilim împreună ce se reîncearcă, ce se oprește și cine este anunțat, apoi testăm aceste cazuri înainte de lansare.' },
-      { q: 'Aveți nevoie de AI pentru o integrare?', a: 'Nu. Transferul datelor și pașii cu reguli stabilite funcționează prin API și automatizări. AI-ul îl folosim doar unde trebuie interpretate cereri sau conversații.' },
-    ],
   },
   {
     slug: 'mentenanta-suport',
@@ -120,12 +108,6 @@ export const LANDINGS: Landing[] = [
       { service: 'consultanta', pkg: 'maintenance' },
       { service: 'consultanta', pkg: 'security-audit' },
       { service: 'consultanta', pkg: 'project-consultation' },
-    ],
-    faq: [
-      { q: 'Preluați aplicații construite de alții?', a: 'Da. Pornim cu o evaluare a codului, a accesurilor și a găzduirii. După evaluare îți spunem ce putem prelua și ce recomandăm să reparăm întâi.' },
-      { q: 'Cât costă mentenanța?', a: 'Mentenanța pornește de la €500 pe lună. Activitățile, timpul alocat și disponibilitatea se stabilesc în ofertă; nu include intervenții nelimitate.' },
-      { q: 'Pot cere doar o remediere punctuală?', a: 'Da. Descrie problema în formularul de contact și îți spunem cum o verificăm și ce estimare are.' },
-      { q: 'Mutați aplicația pe alt hosting?', a: 'Da, după ce verificăm cerințele aplicației și accesul la serverul actual și la cel nou. Costurile de găzduire se discută separat.' },
     ],
   },
 ];
