@@ -478,6 +478,11 @@ test('Projects live in the portfolio; home shows solutions after the hero', () =
   const grid = read('src/app/[locale]/portofoliu/PortofoliuGrid.tsx');
   assert.ok(grid.includes('{c.problem}') && grid.includes('c.how.map') && grid.includes('id={projectAnchor(c.slug)}'), 'portfolio rows: problem, built, how, stable anchors');
   assert.match(home, /<Hero \/>\s*<RevealOnScroll>\s*<ServicesPreview \/>/);
+  assert.match(home, /<ServicesPreview \/>\s*<\/RevealOnScroll>\s*<RevealOnScroll>\s*<Contact \/>/);
+  const about = read('src/app/[locale]/despre-noi/page.tsx');
+  assert.ok(about.includes('href="/servicii/produse#work-steps-title"'));
+  const service = read('src/app/[locale]/servicii/[slug]/page.tsx');
+  assert.ok(service.includes('id="work-steps-title"'));
   const hero = read('src/components/sections/Hero.tsx');
   assert.ok(hero.includes('href="/portofoliu"') && !hero.includes('href="#proiecte"'), 'hero projects link follows the projects to the portfolio');
   const footer = read('src/components/layout/Footer.tsx');

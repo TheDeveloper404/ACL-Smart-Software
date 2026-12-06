@@ -93,7 +93,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     </div></section>
     <section className="section collaboration-section"><div className="wrap">
       <div className="section-heading"><div><p className="eyebrow">{t.principlesLabel}</p><h2>{t.principlesTitle}</h2></div>
-        <Link href="/#proces" className="text-link">{t.processLink}<ArrowUpRightIcon size={18} aria-hidden="true" /></Link></div>
+        <Link href="/servicii/produse#work-steps-title" className="text-link">{t.processLink}<ArrowUpRightIcon size={18} aria-hidden="true" /></Link></div>
       <MotionSurface className="collaboration-list">{t.principles.map((principle, i) => { const Icon = icons[i]; return <article className="collaboration-item" key={principle.title}>
         <div className="collaboration-symbol"><Icon size={30} weight="light" aria-hidden="true" /><span>0{i + 1}</span></div>
         <div><h3>{principle.title}</h3><p>{principle.desc}</p></div><span className="collaboration-proof">{principle.proof}</span>
