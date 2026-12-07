@@ -270,7 +270,8 @@ export default async function ServiceDetailPage({ params }: Props) {
               <thead><tr>
                 <td />
                 {COMPARE_IDS.map(id => svc.packages.find(pkg => pkg.id === id)).map(pkg => pkg && <th scope="col" key={pkg.id}>
-                  <a href={'#' + pkg.id}>{pkg.name}</a>
+                  {/* Numele pachetului deschide pagina lui, ca peste tot pe site (cerere proprietar 2026-12-07). */}
+                  <Link href={packageHref(slug, pkg)}>{pkg.name}</Link>
                   <span>{offerPrice(pkg.from) ? `${copy.from} ${pkg.from}` : pkg.from}</span>
                 </th>)}
               </tr></thead>
