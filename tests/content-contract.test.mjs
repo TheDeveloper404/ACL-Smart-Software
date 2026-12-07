@@ -426,6 +426,7 @@ test('Service pages keep visitors in place: own contact form, in-page quote butt
   for (const file of ['src/components/sections/ServicesExplorer.tsx']) assert.ok(!read(file).includes('/#contact'), file);
   assert.ok(!read('src/app/[locale]/servicii/[slug]/page.tsx').includes('#solution-'), 'back link opens /servicii at the top');
   assert.ok(read('src/app/[locale]/servicii/[slug]/page.tsx').includes('<QuoteButton pkg={pkg.name}'), 'package cards quote with the package');
+  assert.ok(!read('src/app/[locale]/servicii/[slug]/page.tsx').includes("href={'#' + pkg.id}"), 'compare table names open the package page');
   // Back sărea animat de sus până la poziție cu scroll-behavior: smooth global (măsurat în browser).
   assert.doesNotMatch(read('src/app/globals.css'), /html\s*\{\s*scroll-behavior:\s*smooth/);
   const quote = read('src/components/ui/QuoteButton.tsx');
@@ -481,7 +482,8 @@ test('Projects live in the portfolio; home shows solutions after the hero', () =
   }
   const grid = read('src/app/[locale]/portofoliu/PortofoliuGrid.tsx');
   assert.ok(grid.includes('{c.problem}') && grid.includes('c.how.map') && grid.includes('id={projectAnchor(c.slug)}'), 'portfolio rows: problem, built, how, stable anchors');
-  assert.match(home, /<Hero \/>\s*<RevealOnScroll>\s*<ServicesPreview \/>/);
+  // 2026-12-07: între hero și Soluții vine secțiunea cu problema de după lansare.
+  assert.match(home, /<Hero \/>\s*<RevealOnScroll>\s*<HomeProblem \/>\s*<\/RevealOnScroll>\s*<RevealOnScroll>\s*<ServicesPreview \/>/);
   assert.match(home, /<ServicesPreview \/>\s*<\/RevealOnScroll>\s*<RevealOnScroll>\s*<Process \/>/);
   const about = read('src/app/[locale]/despre-noi/page.tsx');
   assert.ok(about.includes('href="/#proces"'));
@@ -553,4 +555,16 @@ test('Package pages show the visual sections and the free year of support only f
     assert.ok(PACKAGE_DETAILS.ro[id].steps.some(step => step.text.includes('un an de suport')), `${id} promises support in its steps`);
   }
   for (const id of ['security-audit', 'maintenance', 'modernization', 'project-consultation', 'ai-readiness', 'data-migration']) assert.ok(!PACKAGES_WITH_SUPPORT.has(id), id);
+});
+
+test('Home shows the after-launch problem between the hero and Solutions, both sides in the HTML', () => {
+  // User (2026-12-07): problemă înainte de Soluții, „La mulți” / „La ACL”, cardul 3 cu „Răspunde același om”.
+  const home = read('src/app/[locale]/page.tsx');
+  assert.ok(home.indexOf('<Hero />') < home.indexOf('<HomeProblem />') && home.indexOf('<HomeProblem />') < home.indexOf('<ServicesPreview />'), 'order');
+  const section = read('src/components/sections/HomeProblem.tsx');
+  assert.ok(section.includes('Răspunde același om.') && section.includes('The same person answers.'));
+  assert.ok(!/an de suport/.test(section), 'no support-year claim here');
+  assert.ok(section.includes('<noscript>'), 'both sides visible without JavaScript');
+  const compare = read('src/components/ui/ProblemCompare.tsx');
+  assert.ok(compare.includes('aria-pressed={active === side}') && compare.includes("sides.map(side => <div key={side} className={`problem-col"), 'both columns rendered, toggle with aria-pressed');
 });

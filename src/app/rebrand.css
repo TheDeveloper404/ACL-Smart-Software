@@ -1225,3 +1225,44 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 @media (max-width: 480px) {
   .work-steps[data-count="4"] { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Acasă, între hero și Soluții: „La mulți” / „La ACL” (2026-12-07). Desktop: două coloane; mobil: comutator. */
+.home-problem h2 { max-width: 24ch; font-size: clamp(30px, 3.25vw, 50px); line-height: 1.1; }
+.home-problem .eyebrow { margin-bottom: 16px; }
+.home-problem-sub { max-width: 52ch; margin: 18px 0 0; color: var(--fg-muted); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; }
+.problem-compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 80px); margin-top: 40px; }
+.problem-toggle { display: none; }
+.problem-col { display: flex; flex-direction: column; gap: 16px; }
+.problem-col-title { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.problem-col.is-many .problem-col-title { color: #e58b7c; }
+.problem-col.is-acl .problem-col-title { color: var(--accent); }
+.problem-steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.problem-card { display: flex; align-items: center; gap: 14px; min-height: 70px; padding: 16px 20px; border-radius: 14px; font-size: 17px; line-height: 1.45; }
+.is-many .problem-card { border: 1px solid #e58b7c55; background: linear-gradient(145deg, #241817, #151111); color: #f1e1de; }
+.is-acl .problem-card { border: 1px solid #c8f17788; background: linear-gradient(145deg, #1f2a14, #121a0d); color: var(--fg); }
+.problem-card-n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 13px; font-weight: 700; }
+.is-many .problem-card-n { border: 1px solid #e58b7c; background: #3a1f1b; color: #e58b7c; }
+.is-acl .problem-card-n { background: var(--accent); color: var(--accent-ink); }
+.problem-verdict { align-self: center; display: grid; place-items: center; width: 40px; height: 40px; margin-top: 4px; border-radius: 50%; }
+.is-many .problem-verdict { border: 1px solid #e58b7c; background: #3a1f1b; color: #e58b7c; }
+.is-acl .problem-verdict { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 24px -6px var(--accent); }
+.home-problem-bridge { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 48px 0 0; color: var(--fg); font-family: var(--font-display); font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -.02em; }
+.home-problem-bridge svg { color: var(--accent); }
+@keyframes problem-card-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (min-width: 761px) { .problem-card { animation: problem-card-in linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; } }
+}
+@media (max-width: 760px) {
+  .problem-compare { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .problem-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--hairline-strong); border-radius: 999px; background: #121512; }
+  .problem-toggle-btn { min-height: 44px; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--fg-muted); font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .problem-toggle-btn.is-many[aria-pressed="true"] { border-color: #e58b7c; background: #3a1f1b; color: #f3b3a7; }
+  .problem-toggle-btn.is-acl[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .problem-col-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .problem-compare[data-active="many"] .problem-col.is-acl, .problem-compare[data-active="acl"] .problem-col.is-many { display: none; }
+  .problem-card { min-height: 0; padding: 16px; font-size: 16px; animation: problem-card-in .35s ease-out both; }
+  .problem-card:nth-child(2) { animation-delay: .12s; }
+  .problem-card:nth-child(3) { animation-delay: .24s; }
+  .home-problem-bridge { margin-top: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .problem-card { animation: none !important; } }
