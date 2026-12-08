@@ -9,7 +9,7 @@ import GlyphField from '@/components/ui/GlyphField';
 import JsonLd from '@/components/seo/JsonLd';
 import { BASE, ORG_ID, ORGANIZATION_NODE, breadcrumbJsonLd, localePath } from '@/lib/seo';
 
-/** ACL Connect: serviciul principal — un proces conectat cap-coadă (date în `src/data/connect.ts`). */
+/** Smart Connect: serviciul principal — un proces conectat cap-coadă (date în `src/data/connect.ts`). */
 export default function ConnectPage({ locale }: { locale: string }) {
   const en = locale === 'en';
   const c = en ? CONNECT.en : CONNECT.ro;
@@ -51,7 +51,7 @@ export default function ConnectPage({ locale }: { locale: string }) {
                 <div className="meta-row"><span className="k">{en ? 'Timeline' : 'Durată'}</span><span className="v">{c.term}</span></div>
                 <div className="meta-row"><span className="k">{en ? 'Scope' : 'Scop'}</span><span className="v">{c.limit}</span></div>
               </div>
-              <QuoteButton pkg="ACL Connect" className="cta" service={CONNECT_SLUG}>{en ? 'Request a quote →' : 'Cere ofertă →'}</QuoteButton>
+              <QuoteButton pkg="Smart Connect" className="cta" service={CONNECT_SLUG}>{en ? 'Request a quote →' : 'Cere ofertă →'}</QuoteButton>
               <p className="svc-price-note">{en ? 'The price depends on the process and is set after the analysis.' : 'Prețul depinde de proces și se stabilește după analiză.'}</p>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function ConnectPage({ locale }: { locale: string }) {
               <p>{p.manual}</p>
             </div>
             <div className="connect-auto">
-              <p className="connect-compare-label is-accent">{en ? 'With ACL Connect' : 'Cu ACL Connect'}</p>
+              <p className="connect-compare-label is-accent">{en ? 'With Smart Connect' : 'Cu Smart Connect'}</p>
               <FlowStrip steps={p.steps} label={p.title} />
               <p className="connect-result">{en ? 'No more copying data by hand.' : 'Fără date copiate de mână.'}</p>
             </div>

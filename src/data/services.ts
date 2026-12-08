@@ -13,7 +13,7 @@ export const SERVICES: Service[] = [
       { "pkg": "shop-assistant", "before": "Clienții magazinului întreabă mereu unde e comanda sau ce produs li se potrivește.", "after": "Asistentul recomandă produse din catalog și arată fiecărui client doar statusul comenzii lui." },
       { "pkg": "ai-readiness", "before": "Ai auzit de AI, dar nu știi dacă merită pentru firma ta.", "after": "Primești o recomandare clară: unde ajută AI, cât costă lunar și ce construim mai întâi." }
     ],
-    "fact": { "value": "3", "label": "aplicații conectate în pachetul ACL Connect de bază" },
+    "fact": { "value": "3", "label": "aplicații conectate în pachetul Smart Connect de bază" },
     "short": "Legăm aplicațiile pe care le folosești deja — plăți, facturare, calendar, CRM, magazin — și punem un asistent AI să preia cererile clienților.",
     "tags": [
       "Integrări API",

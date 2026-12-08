@@ -19,7 +19,7 @@ export default function Footer() {
     { href: '/intrebari-frecvente', label: en ? 'FAQ' : 'Întrebări frecvente' },
   ];
   const solutions = [
-    { href: '/servicii/connect', label: 'ACL Connect' },
+    { href: '/servicii/connect', label: 'Smart Connect' },
     { href: '/servicii/ai', label: en ? 'API integrations and AI assistants' : 'Integrări API și asistenți AI' },
     { href: '/servicii/produse', label: en ? 'Websites, portals and SaaS' : 'Site-uri, portaluri și SaaS' },
     { href: '/servicii/consultanta', label: en ? 'Consultation, audit and maintenance' : 'Consultanță, audit și mentenanță' },

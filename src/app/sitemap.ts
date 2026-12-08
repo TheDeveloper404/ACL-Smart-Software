@@ -6,7 +6,7 @@ import { BASE } from '@/lib/seo';
 import { packageDetailPath } from '@/lib/offer';
 
 const SITE_LAUNCH = new Date('2026-10-20');
-// Ultima modificare de conținut (2026-12-07): meta AI/local, industrii, ACL Connect „Azi / Cu Connect”,
+// Ultima modificare de conținut (2026-12-07): meta AI/local, industrii, Smart Connect „Azi / Cu Smart Connect”,
 // pachetul „Migrare de date”, secțiunile vizuale ale pachetelor, FAQ mutat pe pagina dedicată.
 const CONTENT_UPDATE = new Date('2026-12-07');
 

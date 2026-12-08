@@ -27,13 +27,13 @@ const NAV_ITEMS: Record<'ro' | 'en', { id: string; label: string; short?: string
 // Pe mobil, sub „Soluții”, fiecare serviciu cu linkul lui (cerere proprietar 2026-12-07). Aceleași etichete ca în footer.
 const SERVICE_LINKS: Record<'ro' | 'en', { href: string; label: string }[]> = {
   ro: [
-    { href: '/servicii/connect', label: 'ACL Connect' },
+    { href: '/servicii/connect', label: 'Smart Connect' },
     { href: '/servicii/ai', label: 'Integrări API și asistenți AI' },
     { href: '/servicii/produse', label: 'Site-uri, portaluri și SaaS' },
     { href: '/servicii/consultanta', label: 'Consultanță, audit și mentenanță' },
   ],
   en: [
-    { href: '/servicii/connect', label: 'ACL Connect' },
+    { href: '/servicii/connect', label: 'Smart Connect' },
     { href: '/servicii/ai', label: 'API integrations and AI assistants' },
     { href: '/servicii/produse', label: 'Websites, portals and SaaS' },
     { href: '/servicii/consultanta', label: 'Consultation, audit and maintenance' },

@@ -119,7 +119,7 @@ function OfferRow({ service, pkg, href, slug }: { service: string; pkg: ServiceP
       <small>{priced ? pkg.duration : 'Estimare după discuție'}</small>
     </div>
     {page
-      ? <Link href={page} className="pkg-cta">Vezi ACL Connect <span aria-hidden="true">→</span></Link>
+      ? <Link href={page} className="pkg-cta">Vezi Smart Connect <span aria-hidden="true">→</span></Link>
       : <QuoteButton pkg={pkg.name} className="pkg-cta" service={slug}>Cere ofertă <span aria-hidden="true">→</span></QuoteButton>}
   </li>;
 }

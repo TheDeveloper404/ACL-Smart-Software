@@ -82,7 +82,7 @@ for (const prefix of ['', '/en']) {
     await expect(page.locator('.integration-chips li')).toHaveCount(18);
     await expect(page.locator('.flow-tabs .flow-strip')).toHaveCount(3);
     // User: "Carduri de pret + tabel comparativ" -> grupurile AI devin etichete pe card.
-    // 2026-12-06: pachetele sunt celule bento; celula mare = ACL Connect (integration).
+    // 2026-12-06: pachetele sunt celule bento; celula mare = Smart Connect (integration).
     await expect(page.locator('.pkg-card')).toHaveCount(4);
     await expect(page.locator('.pkg-card').first()).toHaveAttribute('id', 'integration');
     for (const id of ['integration', 'customer-assistant', 'shop-assistant', 'ai-readiness']) {

@@ -111,7 +111,7 @@ export interface Landing {
   offers: { service: string; pkg: string }[];
 }
 
-/** ACL Connect: serviciul principal (un proces conectat cap-coadă), pagină proprie în afara SERVICES. */
+/** Smart Connect: serviciul principal (un proces conectat cap-coadă), pagină proprie în afara SERVICES. */
 export interface ConnectContent {
   title: string;
   tagline: string;

@@ -68,8 +68,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <JsonLd data={breadcrumbDocument([{ name: locale === 'en' ? 'Home' : 'Acasă', path: localePath(locale, '/') }, { name: locale === 'en' ? 'About us' : 'Despre noi', path: localePath(locale, '/despre-noi') }])} />
     <PageHero idx={t.idx} title={t.hero} sub={t.sub} />
     <section className="section about-story"><div className="wrap">
-      <div className="section-heading"><div><p className="eyebrow">{t.storyLabel}</p><h2>{t.storyTitle}</h2></div></div>
-      <div className="about-story-grid"><div className="story-copy">{t.story.map(p => <p key={p}>{p}</p>)}</div>
+      <div className="about-story-grid"><div>
+          <div className="section-heading"><div><p className="eyebrow">{t.storyLabel}</p><h2>{t.storyTitle}</h2></div></div>
+          <div className="story-copy">{t.story.map(p => <p key={p}>{p}</p>)}</div>
+        </div>
         <MotionSurface className="industry-surface">
           <aside className="story-work industry-card">
             <h3>{t.workTitle}</h3><p>{t.workIntro}</p>

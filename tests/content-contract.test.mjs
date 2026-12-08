@@ -275,7 +275,7 @@ test('Service pages omit recommendations and use one package quote action', () =
   assert.doesNotMatch(detail, /Preț și durată|Price and timeline/);
 });
 
-test('ACL Connect keeps the owner decisions and matches between RO and EN', () => {
+test('Smart Connect keeps the owner decisions and matches between RO and EN', () => {
   assert.equal(CONNECT_SLUG, 'connect');
   assert.ok(!SERVICES.some(service => service.slug === CONNECT_SLUG), 'Connect stays outside the 3 categories');
   for (const key of ['processes', 'includes', 'excludes', 'steps']) assert.equal(CONNECT.ro[key].length, CONNECT.en[key].length, key);
@@ -290,7 +290,7 @@ test('ACL Connect keeps the owner decisions and matches between RO and EN', () =
   assert.ok(read('src/components/layout/Footer.tsx').includes("'/servicii/connect'"));
 });
 
-test('Package links: integration goes to ACL Connect, every other package to its own page', () => {
+test('Package links: integration goes to Smart Connect, every other package to its own page', () => {
   // User (2026-12-06): „pt fiecare serviciu, trebuie pagina separata si explicat serviciu”; URL sub categorie (aprobat).
   const { packageHref } = loadTs('src/lib/offer.ts');
   const ai = getServiceBySlug('ro', 'ai').packages;
@@ -396,7 +396,7 @@ test('Commercial headings, home/default titles and the share image stay geograph
 });
 
 test('Solutions are grouped by client need and the two assessments keep the approved prices', () => {
-  // User (2026-12-06): pagina Soluții „pare la grămadă”; grupuri pe situația clientului, fără banner ACL Connect separat.
+  // User (2026-12-06): pagina Soluții „pare la grămadă”; grupuri pe situația clientului, fără banner Smart Connect separat.
   const needs = { ro: ['Vrei mai puțină muncă manuală', 'Construiești ceva nou', 'Ai deja o aplicație'], en: ['You want less manual work', 'You are building something new', 'You already have an application'] };
   for (const [locale, services] of [['ro', SERVICES], ['en', SERVICES_EN]]) {
     assert.deepEqual(Array.from(services, service => service.need), needs[locale]);
@@ -407,7 +407,7 @@ test('Solutions are grouped by client need and the two assessments keep the appr
     assert.equal(services.find(service => service.slug === 'consultanta').packages[0].id, 'security-audit', 'audit stays first: the detail hero reads packages[0]');
   }
   const page = read('src/app/[locale]/servicii/page.tsx');
-  assert.ok(!page.includes('ConnectFeature'), 'no separate ACL Connect banner on /servicii');
+  assert.ok(!page.includes('ConnectFeature'), 'no separate Smart Connect banner on /servicii');
   // User (2026-12-06): „Da, centrat” — un singur hero centrat pentru paginile interioare.
   assert.ok(page.includes('<PageHero') && !page.includes('services-hero'), '/servicii uses the shared PageHero');
   for (const p of ['despre-noi', 'portofoliu', 'termeni', 'cookies', 'politica-confidentialitate']) assert.ok(read(`src/app/[locale]/${p}/page.tsx`).includes('<PageHero'), p);
@@ -466,7 +466,7 @@ test('Every package has a real client problem (used on its page), with RO/EN par
   const explorer = read('src/components/sections/ServicesExplorer.tsx');
   // User (2026-12-06): „revino la stilul cu carduri pe servicii” — cardurile duc la paginile dedicate ale pachetelor.
   assert.ok(explorer.includes('className="solution-packages"') && explorer.includes('packageHref(service.slug, pkg)'), '/servicii: package cards linking to package pages');
-  assert.ok(!explorer.includes('solution-package-badge'), 'no ACL Connect pill');
+  assert.ok(!explorer.includes('solution-package-badge'), 'no Smart Connect pill');
   const detail = read('src/app/[locale]/servicii/[slug]/page.tsx');
   assert.ok(detail.includes('className="pkg-card rise"') && detail.includes('packageHref(slug, pkg)'), 'category pages: package cards + link to the package page');
   for (const removed of ['ServiceSplit', 'EditorialIntro', 'ServicesShell', 'FlowDiagram', 'ServiceBento']) assert.ok(!detail.includes(removed) && !explorer.includes(removed), removed);

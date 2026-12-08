@@ -9,17 +9,17 @@ import JsonLd from '@/components/seo/JsonLd';
 import type { Metadata } from 'next';
 import { BASE, localeAlternates, socialMetadata } from '@/lib/seo';
 
-// Snippet-ul din Google pentru Acasă: ce facem, cu ACL Connect (≤60 / ≤160 caractere).
+// Snippet-ul din Google pentru Acasă: ce facem, cu Smart Connect (≤60 / ≤160 caractere).
 // Titlul rămâne fără oraș. Descrierea (vizibilă doar în rezultatele Google, nu pe pagină) e axată pe AI
 // și numește zona locală (decizie proprietar 2026-12-07).
 const HOME_META = {
   ro: {
     title: 'ACL Smart Software: integrare AI și automatizări',
-    description: 'Integrăm AI în firma ta: asistenți AI, integrări API și automatizări cu ACL Connect, pentru firme din Petroșani, Valea Jiului, Hunedoara și toată România.',
+    description: 'Integrăm AI în firma ta: asistenți AI, integrări API și automatizări cu Smart Connect, pentru firme din Petroșani, Valea Jiului, Hunedoara și toată România.',
   },
   en: {
     title: 'ACL Smart Software: AI integration and automation',
-    description: 'AI integration for your business: AI assistants, API integrations and ACL Connect automation, for companies in Petroșani, the Jiu Valley, Hunedoara and Romania.',
+    description: 'AI integration for your business: AI assistants, API integrations and Smart Connect automation, for companies in Petroșani, Jiu Valley, Hunedoara and Romania.',
   },
 };
 

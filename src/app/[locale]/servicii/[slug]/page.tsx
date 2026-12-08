@@ -256,7 +256,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   : <ul className="pkg-includes">{pkg.includes.map((it) => <li key={it}>{it}</li>)}</ul>}
                 {!compareRows && <p className="pkg-price-scope">{pkg.priceNote}</p>}
                 {page
-                  ? <Link href={page} className="pkg-cta">{en ? 'Explore ACL Connect' : 'Vezi ACL Connect'} <span aria-hidden="true">→</span></Link>
+                  ? <Link href={page} className="pkg-cta">{en ? 'Explore Smart Connect' : 'Vezi Smart Connect'} <span aria-hidden="true">→</span></Link>
                   : <>
                     <QuoteButton pkg={pkg.name} className="pkg-cta" service={slug}>{copy.pkgCta} <span aria-hidden="true">→</span></QuoteButton>
                     <Link href={packageHref(slug, pkg)} className="pkg-more">{en ? 'Learn more' : 'Află mai mult'}</Link>

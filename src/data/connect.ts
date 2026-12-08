@@ -2,11 +2,11 @@ import type { ConnectContent } from '@/types';
 
 export const CONNECT_SLUG = 'connect';
 
-// ACL Connect — decizii proprietar (2026-12-03): 4 procese exemplu, 3-4 săptămâni,
+// Smart Connect — decizii proprietar (2026-12-03): 4 procese exemplu, 3-4 săptămâni,
 // „Cere ofertă” fără sumă, până la 3 aplicații conectate în pachetul de bază.
 export const CONNECT: Record<'ro' | 'en', ConnectContent> = {
   ro: {
-    title: 'ACL Connect',
+    title: 'Smart Connect',
     tagline: 'Un proces conectat cap-coadă. Datele nu se mai copiază de mână.',
     intro: 'Alegi un proces care îți consumă timp — plăți, programări, oferte sau comenzi. Îl analizăm, conectăm aplicațiile pe care le folosești deja și îți predăm procesul funcțional, verificat și documentat.',
     howItWorks: 'Alegi un proces pe care azi îl faci de mână, în mai multe aplicații. Îl conectăm o singură dată, apoi rulează singur, de fiecare dată când apare o plată, un mesaj, o cerere sau o comandă.',
@@ -38,12 +38,12 @@ export const CONNECT: Record<'ro' | 'en', ConnectContent> = {
       { title: 'Lansare și suport', text: 'Procesul pornește, primești documentația și un an de suport.' },
     ],
     seo: {
-      title: 'ACL Connect: automatizarea unui proces cap-coadă',
+      title: 'Smart Connect: automatizarea unui proces cap-coadă',
       description: 'Conectăm un proces al firmei tale, de la plată la factură sau de la cerere la ofertă, în 3-4 săptămâni, cu până la 3 aplicații și un an de suport.',
     },
   },
   en: {
-    title: 'ACL Connect',
+    title: 'Smart Connect',
     tagline: 'One process, connected end to end. No more copying data by hand.',
     intro: 'Pick a process that takes up your time — payments, appointments, quotes or orders. We analyse it, connect the applications you already use and hand over a working, checked and documented process.',
     howItWorks: 'Pick a process you do by hand today, across several applications. We connect it once, then it runs on its own every time a payment, message, request or order comes in.',
@@ -75,7 +75,7 @@ export const CONNECT: Record<'ro' | 'en', ConnectContent> = {
       { title: 'Launch and support', text: 'The process goes live, you get the documentation and one year of support.' },
     ],
     seo: {
-      title: 'ACL Connect: one business process, end to end',
+      title: 'Smart Connect: one business process, end to end',
       description: 'We connect one of your business processes, from payment to invoice or request to quote, in 3-4 weeks, with up to 3 applications and one year of support.',
     },
   },
