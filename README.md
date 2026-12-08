@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ACL Smart Software — site
 
-## Getting Started
+Site-ul firmei ACL Smart Software SRL (RO/EN): https://acl-smartsoftware.ro
 
-First, run the development server:
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript 5 · Tailwind CSS 4 · next-intl · Resend (formularul de
+contact) · Playwright (teste e2e). Găzduit pe Vercel, DNS prin Cloudflare.
+
+## Pornire locală
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Formularul de contact (`src/app/api/contact/route.ts`) cere `RESEND_API_KEY` în `.env.local`; fără
+ea, trimiterea eșuează.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Comenzi
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comandă | Ce face |
+|---|---|
+| `npm run dev` | Server de dezvoltare |
+| `npm run build` | Build de producție |
+| `npm run lint` | ESLint |
+| `npm test` | Teste Playwright |
+| `npm run test:content` | Teste de conținut (Node) |
+| `npm run test:security` | Teste de securitate ale formularului și ale consimțământului (Node) |
+| `npm run verify:content` | Verificări de conținut |
 
-## Learn More
+## CI
 
-To learn more about Next.js, take a look at the following resources:
+`.github/workflows/`: `ci.yml` (gitleaks, `npm audit`, type-check, lint, testele Node, build), `codeql.yml`,
+`semgrep.yml`, alerta Dependabot pe Slack. Dependabot (`.github/dependabot.yml`): lunar, doar patch/minor.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structură
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/app/[locale]/   paginile RO/EN (Acasă, servicii, portofoliu, despre-noi, întrebări frecvente, legale)
+src/app/api/contact formularul de contact (Resend), validare în src/lib/contact-validation.ts
+src/data/           servicii, pachete, întrebări frecvente
+tests/              teste Playwright și Node
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contractul formularului e în documentația internă (`docs/`, în `.gitignore`).
