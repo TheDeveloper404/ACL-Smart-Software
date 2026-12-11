@@ -139,9 +139,12 @@ body[data-reduce-motion="true"] .chat-panel, body[data-reduce-motion="true"] .ch
 .chat-msg.is-user { align-self: flex-end; background: var(--accent-soft); }
 .chat-msg.is-error { align-self: stretch; max-width: none; border: 1px solid var(--hairline-strong); color: var(--fg-muted); }
 .chat-msg a { color: var(--accent); text-decoration: underline; }
-.chat-form { display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-top: 1px solid var(--hairline); }
-.chat-form textarea { flex: 1; resize: none; min-height: 44px; max-height: 120px; padding: 11px 12px; border: 1px solid var(--hairline-strong); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; }
-.chat-form button { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 8px; background: var(--accent); color: var(--accent-ink); }
+.chat-form { padding: 12px; border-top: 1px solid var(--hairline); }
+/* Butonul de trimitere sta in interiorul campului, in dreapta. */
+.chat-input { display: flex; align-items: flex-end; gap: 4px; padding: 4px; border: 1px solid var(--hairline-strong); border-radius: 12px; background: var(--bg); }
+.chat-input:focus-within { border-color: var(--accent); }
+.chat-form textarea { flex: 1; resize: none; min-height: 40px; max-height: 120px; padding: 9px 8px 9px 10px; border: 0; outline: none; background: transparent; color: var(--fg); font: inherit; font-size: 16px; }
+.chat-form button { flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 9px; background: var(--accent); color: var(--accent-ink); }
 .chat-form button:disabled { opacity: .4; cursor: not-allowed; }
 .chat-note { padding: 0 12px 12px; font-size: 11px; color: var(--fg-muted); }
 .chat-note a { color: inherit; text-decoration: underline; }

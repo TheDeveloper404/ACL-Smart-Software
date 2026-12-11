@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
+import { withBotId } from 'botid/next/config';
 
 const nextConfig: NextConfig = {
   images: {
@@ -85,4 +86,6 @@ const nextConfig: NextConfig = {
 };
 
 const withNextIntl = createNextIntlPlugin();
-export default withNextIntl(nextConfig);
+// withBotId adauga rewrite-urile spre serviciul Vercel BotID (/149e9513-…/…). Fara ele, verificarea din browser
+// ajungea la paginile Next (raspuns HTML) si fiecare mesaj catre Smarty esua (2026-12-11, verificat in productie).
+export default withBotId(withNextIntl(nextConfig));

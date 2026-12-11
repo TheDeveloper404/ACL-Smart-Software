@@ -238,12 +238,14 @@ export default function ChatAssistant() {
         <div ref={end} />
       </div>
       <form className="chat-form" onSubmit={send}>
-        <textarea
-          ref={field} rows={1} value={input} maxLength={MAX_CHAT_MESSAGE_CHARS} placeholder={t.placeholder} aria-label={t.placeholder}
-          onChange={event => setInput(event.target.value)}
-          onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) { event.preventDefault(); void send(); } }}
-        />
-        <button type="submit" aria-label={t.send} disabled={busy || !input.trim()}><PaperPlaneRightIcon size={20} weight="fill" aria-hidden="true" /></button>
+        <div className="chat-input">
+          <textarea
+            ref={field} rows={1} value={input} maxLength={MAX_CHAT_MESSAGE_CHARS} placeholder={t.placeholder} aria-label={t.placeholder}
+            onChange={event => setInput(event.target.value)}
+            onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) { event.preventDefault(); void send(); } }}
+          />
+          <button type="submit" aria-label={t.send} disabled={busy || !input.trim()}><PaperPlaneRightIcon size={20} weight="fill" aria-hidden="true" /></button>
+        </div>
       </form>
       <p className="chat-note">{t.note} <a href={t.privacyHref}>{t.privacy}</a></p>
     </aside>}

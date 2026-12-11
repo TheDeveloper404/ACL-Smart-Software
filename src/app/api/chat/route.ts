@@ -131,12 +131,14 @@ function sameOrigin(request: Request): boolean {
 export async function POST(request: Request) {
   try {
     if (!sameOrigin(request)) {
+      console.warn('Chat 403: origin mismatch');
       return NextResponse.json({ error: 'Cerere respinsă.' }, { status: 403 });
     }
 
     // Vercel BotID: scripturile, `curl` si browserele automate sunt respinse inainte de limite si de apelul AI.
     const { isBot } = await checkBotId();
     if (isBot) {
+      console.warn('Chat 403: BotID');
       return NextResponse.json({ error: 'Cerere respinsă.' }, { status: 403 });
     }
 
