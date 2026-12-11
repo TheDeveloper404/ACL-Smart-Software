@@ -16,11 +16,11 @@ const REQUEST_TIMEOUT_MS = 30_000;
 
 // Limite in memorie (per instanta Vercel), peste regula Vercel Firewall „Rate limit AI chat”:
 // - max 20 de mesaje pe ora per IP (IPv6: per retea /64, pe care un singur client o are de obicei intreaga);
-// - max 1000 de mesaje pe ora in total, plasa de siguranta: scripturile sunt oprite inainte de BotID,
-//   deci limita o pot atinge doar browsere reale de pe zeci de IP-uri.
+// - max 300 de mesaje pe ora in total: la un atac din multe IP-uri chat-ul se opreste cel mult o ora,
+//   nu pana la resetarea lunara a creditului OpenRouter (BotID nu blocheaza, vezi POST).
 const rateMap = new Map<string, { count: number; reset: number }>();
 const LIMIT = 20;
-const GLOBAL_LIMIT = 1000;
+const GLOBAL_LIMIT = 300;
 const WINDOW_MS = 60 * 60 * 1000;
 const PRUNE_EVERY_MS = 10 * 60 * 1000;
 let globalWindow = { count: 0, reset: 0 };
@@ -135,12 +135,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Cerere respinsă.' }, { status: 403 });
     }
 
-    // Vercel BotID: scripturile, `curl` si browserele automate sunt respinse inainte de limite si de apelul AI.
+    // Vercel BotID doar in log, nu blocheaza: site-ul trece prin proxy-ul Cloudflare inainte de Vercel, iar
+    // BotID a marcat ca bot un iPhone real (2026-12-11, logurile din productie). Protectia ramane: Origin,
+    // limitele de mai jos, regula Vercel Firewall si limita de credit a cheii OpenRouter.
     const { isBot } = await checkBotId();
-    if (isBot) {
-      console.warn('Chat 403: BotID');
-      return NextResponse.json({ error: 'Cerere respinsă.' }, { status: 403 });
-    }
+    if (isBot) console.warn('Chat: BotID verdict bot (log only)');
 
     const ip = clientIp(request);
     if (!checkRate(ip)) {

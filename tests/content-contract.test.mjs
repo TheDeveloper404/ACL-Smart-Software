@@ -610,11 +610,11 @@ test('AI assistant is helpful about the business but refuses jokes and off-busin
   assert.match(reminderPrompt('en'), /no jokes or off-business topics/);
 });
 
-test('BotID protects POST /api/chat only when the assistant is enabled', () => {
+test('BotID client runs on POST /api/chat only when the assistant is enabled; server verdict is log-only', () => {
   const client = read('src/instrumentation-client.ts');
   assert.ok(client.includes("process.env.NEXT_PUBLIC_AI_CHAT_ENABLED === '1'") && client.includes("{ path: '/api/chat', method: 'POST' }"));
   const route = read('src/app/api/chat/route.ts');
-  assert.ok(route.indexOf('checkBotId()') > route.indexOf('sameOrigin(request)') && route.indexOf('checkBotId()') < route.indexOf('checkRate(ip)'), 'order: Origin, BotID, limits');
+  assert.ok(route.includes("if (isBot) console.warn('Chat: BotID verdict bot (log only)');"), 'BotID is log-only behind the Cloudflare proxy');
 });
 
 test('Smarty: the assistant is named Smarty and sends people who want a quick answer to WhatsApp (RO + EN)', () => {
