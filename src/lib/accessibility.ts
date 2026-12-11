@@ -12,3 +12,9 @@ export function applyA11y(prefs: A11yPrefs) {
   document.body.dataset.largeText = String(prefs.largeText);
   document.body.dataset.highContrast = String(prefs.highContrast);
 }
+
+/** Panoul de accesibilitate se deschide din linkul din footer (evenimentul il asculta `ThemePanel`). */
+export const OPEN_A11Y_EVENT = 'acl-open-accessibility';
+export function openAccessibilityPanel() {
+  window.dispatchEvent(new Event(OPEN_A11Y_EVENT));
+}

@@ -7,6 +7,7 @@ import { EnvelopeSimpleIcon } from '@phosphor-icons/react/dist/ssr/EnvelopeSimpl
 import { PhoneIcon } from '@phosphor-icons/react/dist/ssr/Phone';
 import { MapPinIcon } from '@phosphor-icons/react/dist/ssr/MapPin';
 import CookieSettingsButton from './CookieSettingsButton';
+import AccessibilityButton from './AccessibilityButton';
 import GlyphField from '@/components/ui/GlyphField';
 
 export default function Footer() {
@@ -58,6 +59,7 @@ export default function Footer() {
         <Link href="/termeni">{en ? 'Terms and conditions' : 'Termeni și condiții'}</Link>
         <Link href="/cookies">{en ? 'Cookie policy' : 'Politică Cookies'}</Link>
         <CookieSettingsButton />
+        <AccessibilityButton />
         <a href="https://anpc.ro" target="_blank" rel="noopener noreferrer">ANPC</a>
       </div>
     </div>

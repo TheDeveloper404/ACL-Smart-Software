@@ -94,6 +94,7 @@ export default function ChatAssistant() {
   const [error, setError] = useState<'failed' | 'rate' | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const request = useRef<AbortController | null>(null);
   const [greet, setGreet] = useState<'waiting' | 'shown' | 'done'>('waiting');
@@ -101,7 +102,13 @@ export default function ChatAssistant() {
   const [held, setHeld] = useState(false);
   const [still, setStill] = useState(false);
 
-  useEffect(() => { if (open) field.current?.focus(); }, [open]);
+  // Pe telefon (ecran tactil) focusul merge pe fereastra, nu pe camp: tastatura si saltul iOS spre camp
+  // apar doar cand vizitatorul atinge campul. Pe desktop, focus direct in camp.
+  useEffect(() => {
+    if (!open) return;
+    if (window.matchMedia('(pointer: fine)').matches) field.current?.focus();
+    else panel.current?.focus();
+  }, [open]);
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [messages, status, error]);
   useEffect(() => () => request.current?.abort(), []);
 
@@ -200,7 +207,7 @@ export default function ChatAssistant() {
         <button type="button" className="chat-greet-close" aria-label={t.dismissGreet} onClick={hideGreet}><XIcon size={18} aria-hidden="true" /></button>
       </div>
     </div>}
-    {open && <aside id="chat-panel" className="chat-panel" role="dialog" aria-label={t.title} onKeyDown={event => { if (event.key === 'Escape') dismiss(); }}>
+    {open && <aside ref={panel} tabIndex={-1} id="chat-panel" className="chat-panel" role="dialog" aria-label={t.title} onKeyDown={event => { if (event.key === 'Escape') dismiss(); }}>
       <div className="chat-header">
         <span className="chat-title"><Smarty size={32} state={status === 'waiting' ? 'thinking' : status === 'streaming' ? 'talking' : 'idle'} /><span><strong>{t.title}</strong><small>{t.subtitle}</small></span></span>
         <span className="chat-header-actions">

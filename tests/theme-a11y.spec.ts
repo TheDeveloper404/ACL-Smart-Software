@@ -6,15 +6,21 @@ test.describe('Theme Panel', () => {
     await page.waitForLoadState('networkidle');
   });
 
-  test('butonul de personalizare este vizibil', async ({ page }) => {
-    await expect(page.locator('.theme-panel-toggle')).toBeVisible();
+  // 2026-12-11: setarile de accesibilitate se deschid din footer, nu din butonul plutitor.
+  const a11yLink = (page: import('@playwright/test').Page) => page.locator('footer').getByRole('button', { name: 'Accesibilitate' });
+
+  test('linkul de accesibilitate din footer este vizibil, iar butonul plutitor nu mai exista', async ({ page }) => {
+    await a11yLink(page).scrollIntoViewIfNeeded();
+    await expect(a11yLink(page)).toBeVisible();
+    await expect(page.locator('.theme-panel-toggle')).toHaveCount(0);
   });
 
   test('panoul se deschide și închide', async ({ page }) => {
-    await page.locator('.theme-panel-toggle').click();
+    await a11yLink(page).click();
     await expect(page.locator('.theme-panel')).toBeVisible();
     await page.locator('.theme-panel button[aria-label="Închide"]').click();
     await expect(page.locator('.theme-panel')).not.toBeVisible();
+    await expect(a11yLink(page)).toBeFocused();
   });
 
   test('identitatea rămâne dark și lime inclusiv cu preferințe vechi', async ({ page }) => {
@@ -22,12 +28,12 @@ test.describe('Theme Panel', () => {
     await page.reload();
     await expect(page.locator('body')).toHaveAttribute('data-mode', 'dark');
     await expect(page.locator('body')).toHaveAttribute('data-palette', 'lime');
-    await page.locator('.theme-panel-toggle').click();
+    await a11yLink(page).click();
     await expect(page.locator('.palette-swatch, .theme-radio')).toHaveCount(0);
   });
 
   test('toggle reduce motion funcționează', async ({ page }) => {
-    await page.locator('.theme-panel-toggle').click();
+    await a11yLink(page).click();
     await page.locator('.theme-panel').waitFor({ state: 'visible' });
     const toggle = page.locator('.a11y-toggle').first();
     await toggle.click();
