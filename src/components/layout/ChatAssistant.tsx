@@ -75,13 +75,44 @@ function Smarty({ size, state = 'idle' }: { size: number; state?: SmartyState })
   );
 }
 
-export function withLinks(text: string): ReactNode {
+/** Href-ul unui link [text](adresa) din raspuns: doar spre site-ul nostru, WhatsApp-ul nostru sau emailul nostru. */
+function safeHref(url: string): string | null {
+  if (/^https:\/\/acl-smartsoftware\.ro(?:[/?#][^\s]*)?$/.test(url)) return url;
+  if (/^https:\/\/wa\.me\/40758154490(?:[?#][^\s]*)?$/.test(url)) return url;
+  if (url === 'mailto:office@acl-smartsoftware.ro') return url;
+  return null;
+}
+
+function link(href: string, label: string, key: string) {
+  const external = href.startsWith(WHATSAPP);
+  return <a key={key} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{label}</a>;
+}
+
+/** Adresele goale ale noastre devin linkuri; restul ramane text. */
+function bareLinks(text: string, prefix: string): ReactNode[] {
   return text.split(LINK).map((part, i) => {
-    if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
+    if (i % 2 === 0) return <Fragment key={`${prefix}-${i}`}>{part}</Fragment>;
     const href = part.startsWith('office@') ? `mailto:${part}` : part.replace(/[.,;:!?]+$/, '');
-    const external = href.startsWith(WHATSAPP);
-    return <a key={i} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{part}</a>;
+    return link(href, part, `${prefix}-${i}`);
   });
+}
+
+// Linkuri cu text, scrise de model ca [text](adresa). Adresa nepermisa nu devine link: ramane doar textul.
+const MD_LINK = /\[([^\]\n]{1,80})\]\(([^)\s]+)\)/g;
+
+export function withLinks(text: string): ReactNode {
+  const out: ReactNode[] = [];
+  let last = 0;
+  let n = 0;
+  for (const match of text.matchAll(MD_LINK)) {
+    out.push(...bareLinks(text.slice(last, match.index), `t${n}`));
+    const href = safeHref(match[2]);
+    out.push(href ? link(href, match[1], `m${n}`) : <Fragment key={`m${n}`}>{match[1]}</Fragment>);
+    last = match.index + match[0].length;
+    n++;
+  }
+  out.push(...bareLinks(text.slice(last), `t${n}`));
+  return out;
 }
 
 export default function ChatAssistant() {

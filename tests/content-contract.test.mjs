@@ -630,3 +630,17 @@ test('Smarty: the assistant is named Smarty and sends people who want a quick an
   assert.ok(read('src/components/layout/ClientOnly.tsx').includes('<ThemePanel showWhatsApp={!CHAT_ENABLED} />'), 'floating WhatsApp hidden only while Smarty is on');
   assert.match(read('src/app/rebrand.css'), /\.chat-form textarea \{[^}]*font-size: 16px/, 'no iOS zoom on focus');
 });
+
+test('Smarty answers like a consultant: 2-3 sentences, one forward question, link labels, examples and richer site context (RO + EN)', () => {
+  const { systemPrompt, buildKnowledge } = loadTs('src/lib/chat-knowledge.ts');
+  const ro = systemPrompt('ro');
+  for (const rule of ['Răspunsul are 2–3 propoziții', 'Încheie cu o singură întrebare', 'Fără formule goale ca „Cu ce altceva te pot ajuta?”', 'scrise ca [text scurt](adresă)', 'nu scrie niciodată adresa goală', 'Exemple de răspunsuri bune']) assert.ok(ro.includes(rule), `ro: ${rule}`);
+  const en = systemPrompt('en');
+  for (const rule of ['Answers are 2–3 sentences', 'End with one question', 'No empty closers', 'written as [short text](address)', 'never write a bare address', 'Examples of good answers']) assert.ok(en.includes(rule), `en: ${rule}`);
+  const { PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
+  for (const locale of ['ro', 'en']) {
+    const k = buildKnowledge(locale);
+    for (const detail of Object.values(PACKAGE_DETAILS[locale])) assert.ok(k.includes(detail.forWho[0]), `${locale}: forWho of every package page`);
+    assert.ok(k.includes(locale === 'en' ? '## Delivered projects' : '## Proiecte livrate') && k.includes(locale === 'en' ? '## How we work' : '## Cum lucrăm'));
+  }
+});
