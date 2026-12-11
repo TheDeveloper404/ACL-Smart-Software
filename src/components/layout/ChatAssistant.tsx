@@ -102,6 +102,13 @@ export default function ChatAssistant() {
   const [held, setHeld] = useState(false);
   const [still, setStill] = useState(false);
 
+  // Pe telefon, cat chat-ul e deschis, pagina din spate nu se mai deruleaza.
+  useEffect(() => {
+    if (!open || !window.matchMedia('(max-width: 640px)').matches) return;
+    document.documentElement.classList.add('chat-lock');
+    return () => document.documentElement.classList.remove('chat-lock');
+  }, [open]);
+
   // Pe telefon (ecran tactil) focusul merge pe fereastra, nu pe camp: tastatura si saltul iOS spre camp
   // apar doar cand vizitatorul atinge campul. Pe desktop, focus direct in camp.
   useEffect(() => {
@@ -207,6 +214,7 @@ export default function ChatAssistant() {
         <button type="button" className="chat-greet-close" aria-label={t.dismissGreet} onClick={hideGreet}><XIcon size={18} aria-hidden="true" /></button>
       </div>
     </div>}
+    {open && <div className="chat-backdrop" aria-hidden="true" onClick={dismiss} />}
     {open && <aside ref={panel} tabIndex={-1} id="chat-panel" className="chat-panel" role="dialog" aria-label={t.title} onKeyDown={event => { if (event.key === 'Escape') dismiss(); }}>
       <div className="chat-header">
         <span className="chat-title"><Smarty size={32} state={status === 'waiting' ? 'thinking' : status === 'streaming' ? 'talking' : 'idle'} /><span><strong>{t.title}</strong><small>{t.subtitle}</small></span></span>

@@ -39,14 +39,20 @@ test.describe('Asistent AI', () => {
     await expect(page.locator('.chat-greet')).toHaveCount(0);
   });
 
-  test('campul de text are minimum 16px (fara zoom pe iPhone) si pe telefon fereastra e panou de jos', async ({ page }) => {
+  test('pe telefon: camp de 16px (fara zoom iOS), fereastra mai mica, pagina blocata, fundalul inchide chat-ul', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('.chat-btn').click();
     const field = page.locator('#chat-panel textarea');
     expect(parseFloat(await field.evaluate(el => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
     const box = await page.locator('#chat-panel').boundingBox();
-    expect(box?.x).toBe(0);
-    expect(box?.width).toBe(390);
+    expect(box?.x).toBe(10);
+    expect(box?.width).toBe(370);
+    expect(box?.height).toBeLessThanOrEqual(844 * 0.7 + 1);
+    // Pagina din spate nu se deruleaza cat chat-ul e deschis; inchiderea o deblocheaza.
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
+    await page.locator('.chat-backdrop').click({ position: { x: 5, y: 5 } });
+    await expect(page.locator('#chat-panel')).toHaveCount(0);
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
   });
 
   test('din pastila: trimite, arata punctul animat, apoi raspunsul cu link doar spre site-ul nostru', async ({ page }) => {
