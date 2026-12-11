@@ -109,13 +109,23 @@ export default function Nav() {
   // direct spre ruta țintă — spre deosebire de `<Link locale=...>`, care la RO (implicită,
   // neprefixată) trece printr-un hop `/ro/...` → redirect 307 spre `/...`, o navigare hard
   // care resetează scroll-ul și dă flash vizibil.
+  // Logo pe Acasă: Link spre aceeași rută nu derulează, deci urcăm explicit în topul paginii.
+  const goTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== '/') return;
+    event.preventDefault();
+    setMenuOpen(false);
+    if (window.location.hash) history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.dataset.reduceMotion === 'true';
+    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+  };
+
   const switchLocale = () => router.replace(pathname, { locale: otherLocale, scroll: false });
 
   return (
     <>
       <nav className={`nav${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-menu-open' : ''}`} aria-label={t.nav}>
         <div className="nav-inner">
-          <Link href="/" className="brand" aria-label={t.brand}>
+          <Link href="/" className="brand" aria-label={t.brand} onClick={goTop}>
             <div className="brand-mark" aria-hidden="true">&gt;_</div>
             <div className="brand-name"><span className="brand-acl">ACL</span> <span className="sub">Smart Software</span></div>
           </Link>

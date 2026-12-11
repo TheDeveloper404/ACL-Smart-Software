@@ -17,6 +17,11 @@ npm run dev        # http://localhost:3000
 Formularul de contact (`src/app/api/contact/route.ts`) cere `RESEND_API_KEY` în `.env.local`; fără
 ea, trimiterea eșuează.
 
+Asistentul AI (`src/app/api/chat/route.ts`, OpenRouter) cere `OPENROUTER_API_KEY` și `AI_CHAT_MODEL`
+(ex. `anthropic/claude-haiku-5.5`); fără ele, `/api/chat` răspunde 503. Butonul apare doar cu
+`NEXT_PUBLIC_AI_CHAT_ENABLED=1`. Vercel BotID (`src/instrumentation-client.ts` + `checkBotId()`) merge doar pe
+Vercel: local (`npm run dev`) raspunde mereu „om”, iar in productie `curl` primeste 403.
+
 ## Comenzi
 
 | Comandă | Ce face |

@@ -35,7 +35,7 @@ export default function Footer() {
     <div className="footer-grid">
       <div className="footer-brand">
         <Link href="/" className="brand" aria-label={en ? 'ACL Smart Software — home' : 'ACL Smart Software — acasă'}>
-          <div className="brand-mark" style={{ width: 36, height: 36, fontSize: 13, fontFamily: 'var(--font-mono)', letterSpacing: '-0.05em' }} aria-hidden="true">&gt;_</div>
+          <div className="brand-mark" aria-hidden="true">&gt;_</div>
           <div className="brand-name"><span className="brand-acl">ACL</span> <span className="sub">Smart Software</span></div>
         </Link>
         <p>{en ? 'Smart software. Simple business.' : 'Software smart. Afaceri simple.'}</p>

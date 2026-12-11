@@ -42,8 +42,12 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
           "text": "Site-ul reține preferința de limbă, setările de accesibilitate și alegerea ta privind cookie-urile. Vercel Web Analytics și Speed Insights pornesc numai cu acordul tău. Detalii în Politica Cookies."
         },
         {
-          "title": "10. Modificări",
-          "text": "Această politică poate fi actualizată. Versiunea 2026-11-24, ultima actualizare: 24 noiembrie 2026."
+          "title": "10. Asistentul AI",
+          "text": "Pe site poți folosi un asistent AI care răspunde la întrebări despre serviciile noastre, pe baza informațiilor publicate pe site. Mesajele pe care le scrii sunt transmise prin Vercel către OpenRouter Inc. (SUA), care le trimite furnizorului modelului AI pentru generarea răspunsului. Temeiul este interesul nostru legitim de a răspunde întrebărilor vizitatorilor sau demersurile făcute la cererea ta înainte de un contract (art. 6 alin. (1) lit. f) și b) GDPR). Noi nu salvăm conversațiile: ele rămân doar în pagina deschisă și dispar la închiderea sau reîncărcarea ei. Pentru limitarea abuzurilor, adresa IP este ținută doar în memoria temporară a serverului. Te rugăm să nu scrii date personale în conversație. Răspunsurile sunt generate automat, pot conține erori și nu reprezintă o ofertă. Pentru a deosebi vizitatorii reali de programele automate, cât timp asistentul este activ, paginile site-ului încarcă scriptul Vercel BotID, care verifică semnale tehnice ale browserului la trimiterea unui mesaj către asistent. Temeiul este interesul nostru legitim de a preveni abuzurile (art. 6 alin. (1) lit. f) GDPR)."
+        },
+        {
+          "title": "11. Modificări",
+          "text": "Această politică poate fi actualizată. Versiunea 2026-11-24, ultima actualizare: 11 decembrie 2026."
         }
       ]
     },
@@ -166,8 +170,12 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
           "text": "The site remembers your language preference, accessibility settings and cookie choice. Vercel Web Analytics and Speed Insights start only with your consent. See the Cookie Policy for details."
         },
         {
-          "title": "10. Changes",
-          "text": "This policy may be updated. Version 2026-11-24, last updated 24 November 2026."
+          "title": "10. AI assistant",
+          "text": "You can use an AI assistant on the site that answers questions about our services, based on the information published on the site. The messages you write are sent through Vercel to OpenRouter Inc. (USA), which forwards them to the AI model provider to generate the answer. The legal basis is our legitimate interest in answering visitors' questions, or steps taken at your request before a contract (Art. 6(1)(f) and (b) GDPR). We do not save conversations: they stay only in the open page and disappear when you close or reload it. To limit abuse, the IP address is kept only in the server's temporary memory. Please do not write personal data in the conversation. Answers are generated automatically, may contain errors and are not an offer. To tell real visitors from automated programs, while the assistant is active, the site's pages load the Vercel BotID script, which checks technical browser signals when a message is sent to the assistant. The legal basis is our legitimate interest in preventing abuse (Art. 6(1)(f) GDPR)."
+        },
+        {
+          "title": "11. Changes",
+          "text": "This policy may be updated. Version 2026-11-24, last updated 11 December 2026."
         }
       ]
     },
