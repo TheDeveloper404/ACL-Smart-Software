@@ -616,3 +616,17 @@ test('BotID protects POST /api/chat only when the assistant is enabled', () => {
   const route = read('src/app/api/chat/route.ts');
   assert.ok(route.indexOf('checkBotId()') > route.indexOf('sameOrigin(request)') && route.indexOf('checkBotId()') < route.indexOf('checkRate(ip)'), 'order: Origin, BotID, limits');
 });
+
+test('Smarty: the assistant is named Smarty and sends people who want a quick answer to WhatsApp (RO + EN)', () => {
+  const { systemPrompt } = loadTs('src/lib/chat-knowledge.ts');
+  const ro = systemPrompt('ro');
+  assert.ok(ro.startsWith('Te numești Smarty'));
+  assert.ok(ro.includes('recomandă WhatsApp (https://wa.me/40758154490) ca varianta cea mai rapidă'));
+  const en = systemPrompt('en');
+  assert.ok(en.startsWith('Your name is Smarty'));
+  assert.ok(en.includes('recommend WhatsApp (https://wa.me/40758154490) as the fastest option'));
+  const ui = read('src/components/layout/ChatAssistant.tsx');
+  assert.ok(ui.includes("title: 'Smarty'") && ui.includes('className="chat-wa"'), 'Smarty title and WhatsApp link in the chat header');
+  assert.ok(read('src/components/layout/ClientOnly.tsx').includes('<ThemePanel showWhatsApp={!CHAT_ENABLED} />'), 'floating WhatsApp hidden only while Smarty is on');
+  assert.match(read('src/app/rebrand.css'), /\.chat-form textarea \{[^}]*font-size: 16px/, 'no iOS zoom on focus');
+});

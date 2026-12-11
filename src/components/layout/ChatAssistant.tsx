@@ -3,14 +3,16 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useLocale } from 'next-intl';
 import { PaperPlaneRightIcon } from '@phosphor-icons/react/dist/ssr/PaperPlaneRight';
+import { WhatsappLogoIcon } from '@phosphor-icons/react/dist/ssr/WhatsappLogo';
 import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
 import { MAX_CHAT_ASSISTANT_CHARS, MAX_CHAT_MESSAGES, MAX_CHAT_MESSAGE_CHARS, type ChatMessage } from '@/lib/chat-validation';
 import { hasDecided, subscribeConsent } from '@/lib/consent';
 
 // Asistentul AI de pe site (v1): raspunde din continutul site-ului prin `/api/chat`.
 // Conversatia sta doar in starea React: fara localStorage, fara cookie, dispare la reincarcare.
-// Intampinare: o pastila „AI” in stanga-jos; o data la incarcarea site-ului, la 5 s dupa alegerea
-// privind cookie-urile, iese din ea un card care se scrie litera cu litera si se strange la loc dupa 10 s.
+// Smarty sta in coloana din dreapta-jos, in locul butonului WhatsApp (WhatsApp ramane in antetul ferestrei).
+// Intampinare: o data la incarcarea site-ului, la 5 s dupa alegerea privind cookie-urile, langa buton
+// apare un card care se scrie litera cu litera si se strange la loc dupa 10 s.
 
 const GREET_DELAY_MS = 5_000;
 const GREET_VISIBLE_MS = 10_000;
@@ -18,18 +20,18 @@ const TYPE_STEP_MS = 30;
 
 const COPY = {
   ro: {
-    open: 'Deschide asistentul AI', title: 'Asistent AI', close: 'Închide',
-    greet: 'Salut! Ai o întrebare despre prețuri sau pachete?', ask: 'Întreabă AI-ul', dismissGreet: 'Ascunde mesajul',
-    welcome: 'Salut! Te ajut cu informații despre serviciile, pachetele și prețurile ACL Smart Software. Ce vrei să afli?',
+    open: 'Deschide Smarty, asistentul AI', title: 'Smarty', subtitle: 'asistent AI', close: 'Închide', whatsapp: 'Scrie-ne pe WhatsApp',
+    greet: 'Salut! Sunt Smarty. Ai o întrebare despre prețuri sau pachete?', ask: 'Întreabă-l pe Smarty', dismissGreet: 'Ascunde mesajul',
+    welcome: 'Salut! Sunt Smarty, asistentul AI al ACL Smart Software. Te ajut cu informații despre servicii, pachete și prețuri. Ce vrei să afli?',
     placeholder: 'Scrie o întrebare…', send: 'Trimite',
     note: 'Răspunsuri generate de AI. Nu scrie date personale.', privacy: 'Confidențialitate', privacyHref: '/politica-confidentialitate',
     failed: 'Asistentul nu poate răspunde acum. Scrie-ne prin', rate: 'Ai trimis multe mesaje. Încearcă mai târziu sau scrie-ne prin',
     form: 'formular', formHref: '/#contact', or: 'sau pe',
   },
   en: {
-    open: 'Open the AI assistant', title: 'AI assistant', close: 'Close',
-    greet: 'Hi! Any questions about prices or packages?', ask: 'Ask the AI', dismissGreet: 'Hide the message',
-    welcome: 'Hi! I can help with information about ACL Smart Software services, packages and prices. What would you like to know?',
+    open: 'Open Smarty, the AI assistant', title: 'Smarty', subtitle: 'AI assistant', close: 'Close', whatsapp: 'Message us on WhatsApp',
+    greet: "Hi! I'm Smarty. Any questions about prices or packages?", ask: 'Ask Smarty', dismissGreet: 'Hide the message',
+    welcome: "Hi! I'm Smarty, the AI assistant of ACL Smart Software. I can help with services, packages and prices. What would you like to know?",
     placeholder: 'Type a question…', send: 'Send',
     note: 'AI-generated answers. Do not share personal data.', privacy: 'Privacy', privacyHref: '/en/politica-confidentialitate',
     failed: 'The assistant cannot answer right now. Reach us through the', rate: 'You sent many messages. Try again later or reach us through the',
@@ -44,6 +46,34 @@ const WHATSAPP = 'https://wa.me/40758154490';
 // mereu pe acl-smartsoftware.ro: din `acl-smartsoftware.ro.evil.com` sau `acl-smartsoftware.ro@evil.com` doar
 // partea noastra devine link, restul ramane text. Numarul WhatsApp si emailul nu pot continua cu alte caractere.
 const LINK = /(https:\/\/acl-smartsoftware\.ro(?![\w-])(?:[/?#][^\s)*\]"'<>]*)?|https:\/\/wa\.me\/40758154490(?![\w/])|(?<![\w.+-])office@acl-smartsoftware\.ro(?![\w-]|\.\w))/g;
+
+// Smarty: monitor pixel art 16x16 cu fata `>_`, desenat pentru site. Ochii, `>` si cursorul sunt straturi
+// separate, animate din CSS dupa stare: repaus (se leagana, clipeste, cursorul palpaie), gandeste (cat
+// asteapta raspunsul), vorbeste (cat curge raspunsul), salut (la intampinare). Fara miscare cu miscare redusa.
+type SmartyState = 'idle' | 'thinking' | 'talking' | 'happy';
+const SMARTY_COLORS: Record<string, string> = { D: '#101214', G: '#aeb7c2', H: '#e3e8ee', S: '#5d6671' };
+const SMARTY_BODY: [number, number, number, string][] = [[2,1,12,'G'],[1,2,1,'G'],[2,2,1,'H'],[3,2,10,'D'],[13,2,2,'G'],[1,3,1,'G'],[2,3,12,'D'],[14,3,1,'G'],[1,4,1,'G'],[2,4,2,'D'],[6,4,4,'D'],[12,4,2,'D'],[14,4,1,'G'],[1,5,1,'G'],[2,5,2,'D'],[6,5,4,'D'],[12,5,2,'D'],[14,5,1,'G'],[1,6,1,'G'],[2,6,12,'D'],[14,6,1,'G'],[1,7,1,'G'],[2,7,4,'D'],[7,7,7,'D'],[14,7,1,'G'],[1,8,1,'G'],[2,8,5,'D'],[8,8,6,'D'],[14,8,1,'G'],[1,9,1,'G'],[2,9,4,'D'],[7,9,2,'D'],[12,9,2,'D'],[14,9,1,'G'],[1,10,2,'G'],[3,10,10,'D'],[13,10,2,'G'],[2,11,12,'G'],[6,12,4,'S'],[4,13,8,'S'],[4,14,1,'S'],[11,14,1,'S'],[3,15,2,'S'],[11,15,2,'S']];
+const SMARTY_EYES: [number, number, number][] = [[4,4,2],[10,4,2],[4,5,2],[10,5,2]];
+const SMARTY_PROMPT: [number, number, number][] = [[6,7,1],[7,8,1],[6,9,1]];
+const SMARTY_CURSOR: [number, number, number][] = [[9,9,3]];
+const SMARTY_GLOW = '#c6f24e';
+
+function pixels(list: [number, number, number][], fill: string) {
+  return list.map(([x, y, w]) => <rect key={`${x}-${y}`} x={x} y={y} width={w} height={1} fill={fill} />);
+}
+
+function Smarty({ size, state = 'idle' }: { size: number; state?: SmartyState }) {
+  return (
+    <svg className="smarty" data-state={state} width={size} height={size} viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
+      <g className="smarty-bot">
+        {SMARTY_BODY.map(([x, y, w, c]) => <rect key={`${x}-${y}`} x={x} y={y} width={w} height={1} fill={SMARTY_COLORS[c]} />)}
+        <g className="smarty-eyes">{pixels(SMARTY_EYES, SMARTY_GLOW)}</g>
+        <g className="smarty-prompt">{pixels(SMARTY_PROMPT, SMARTY_GLOW)}</g>
+        <g className="smarty-cursor">{pixels(SMARTY_CURSOR, SMARTY_GLOW)}</g>
+      </g>
+    </svg>
+  );
+}
 
 export function withLinks(text: string): ReactNode {
   return text.split(LINK).map((part, i) => {
@@ -156,14 +186,14 @@ export default function ChatAssistant() {
   const shownGreet = still ? t.greet : t.greet.slice(0, typed);
 
   return <>
-    <button type="button" ref={toggle} className="chat-btn" hidden={open || greeting} aria-label={t.open} aria-expanded={open} aria-controls="chat-panel" onClick={openChat}>
-      <span className="chat-dot is-static" aria-hidden="true" />AI
+    <button type="button" ref={toggle} className="chat-btn" hidden={open} aria-label={t.open} aria-expanded={open} aria-controls="chat-panel" onClick={openChat}>
+      <Smarty size={34} />
     </button>
     <p className="visually-hidden" role="status">{greeting ? t.greet : ''}</p>
     {greeting && <div className={`chat-greet${still ? ' is-still' : ''}`} onMouseEnter={() => setHeld(true)} onFocus={() => setHeld(true)}>
       <p className="chat-greet-text" aria-hidden="true">
-        <span className={`chat-dot${still ? ' is-static' : ''}`} />
-        <span>{shownGreet}</span>
+        <Smarty size={30} state="happy" />
+        <span>{shownGreet}{!still && typed < t.greet.length && <span className="chat-dot" />}</span>
       </p>
       <div className="chat-greet-actions">
         <button type="button" className="chat-greet-ask" onClick={openChat}>{t.ask}</button>
@@ -172,8 +202,11 @@ export default function ChatAssistant() {
     </div>}
     {open && <aside id="chat-panel" className="chat-panel" role="dialog" aria-label={t.title} onKeyDown={event => { if (event.key === 'Escape') dismiss(); }}>
       <div className="chat-header">
-        <span className="chat-title"><span className="chat-dot is-static" aria-hidden="true" />{t.title}</span>
-        <button type="button" aria-label={t.close} onClick={dismiss}><XIcon size={20} aria-hidden="true" /></button>
+        <span className="chat-title"><Smarty size={32} state={status === 'waiting' ? 'thinking' : status === 'streaming' ? 'talking' : 'idle'} /><span><strong>{t.title}</strong><small>{t.subtitle}</small></span></span>
+        <span className="chat-header-actions">
+          <a className="chat-wa" href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp}><WhatsappLogoIcon size={18} weight="fill" aria-hidden="true" /><span>WhatsApp</span></a>
+          <button type="button" aria-label={t.close} onClick={dismiss}><XIcon size={20} aria-hidden="true" /></button>
+        </span>
       </div>
       <div className="chat-log" role="log" aria-live="polite" aria-busy={busy}>
         <p className="chat-msg is-assistant">{t.welcome}</p>

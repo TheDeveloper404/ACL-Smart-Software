@@ -67,9 +67,11 @@ test.describe('Accesibilitate', () => {
     await expect(page.locator('nav[aria-label]')).toBeVisible();
   });
 
-  test('WhatsApp button are aria-label', async ({ page }) => {
+  test('WhatsApp are aria-label (butonul plutitor sau, cu Smarty activ, linkul din fereastra de chat)', async ({ page }) => {
     await page.goto('/');
-    const waBtn = page.locator('a.wa-btn');
+    // Cu NEXT_PUBLIC_AI_CHAT_ENABLED=1, Smarty ia locul butonului WhatsApp; WhatsApp ramane in antetul chat-ului.
+    if (await page.locator('.chat-btn').count() > 0) await page.locator('.chat-btn').click();
+    const waBtn = page.locator('a.wa-btn, #chat-panel a.chat-wa').first();
     await expect(waBtn).toHaveAttribute('aria-label');
     await expect(waBtn).toHaveAttribute('rel', /noopener/);
   });

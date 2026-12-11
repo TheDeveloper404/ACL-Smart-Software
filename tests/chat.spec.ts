@@ -18,9 +18,10 @@ test.describe('Asistent AI', () => {
     await page.locator('.cookie-banner').getByRole('button', { name: 'Refuză toate' }).click();
     const card = page.locator('.chat-greet');
     await expect(card).toBeVisible({ timeout: 8_000 });
-    await expect(page.locator('.chat-btn')).toBeHidden();
-    await expect(card.locator('.chat-greet-text')).toHaveText('Salut! Ai o întrebare despre prețuri sau pachete?');
-    await expect(page.getByRole('status').filter({ hasText: 'Salut! Ai o întrebare' })).toHaveCount(1);
+    await expect(page.locator('.chat-btn')).toBeVisible();
+    await expect(page.locator('a.wa-btn')).toHaveCount(0);
+    await expect(card.locator('.chat-greet-text')).toHaveText('Salut! Sunt Smarty. Ai o întrebare despre prețuri sau pachete?');
+    await expect(page.getByRole('status').filter({ hasText: 'Salut! Sunt Smarty.' })).toHaveCount(1);
 
     await card.getByRole('button', { name: 'Ascunde mesajul' }).click();
     await expect(card).toHaveCount(0);
@@ -28,11 +29,24 @@ test.describe('Asistent AI', () => {
     await expect(page.locator('.chat-btn')).toBeFocused();
   });
 
-  test('„Întreabă AI-ul” din card deschide chat-ul', async ({ page }) => {
+  test('„Întreabă-l pe Smarty” din card deschide chat-ul, cu WhatsApp in antet', async ({ page }) => {
     await page.locator('.cookie-banner').getByRole('button', { name: 'Refuză toate' }).click();
-    await page.locator('.chat-greet').getByRole('button', { name: 'Întreabă AI-ul' }).click({ timeout: 8_000 });
-    await expect(page.locator('#chat-panel')).toBeVisible();
+    await page.locator('.chat-greet').getByRole('button', { name: 'Întreabă-l pe Smarty' }).click({ timeout: 8_000 });
+    const panel = page.locator('#chat-panel');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('.chat-title strong')).toHaveText('Smarty');
+    await expect(panel.getByRole('link', { name: 'Scrie-ne pe WhatsApp' })).toHaveAttribute('href', 'https://wa.me/40758154490');
     await expect(page.locator('.chat-greet')).toHaveCount(0);
+  });
+
+  test('campul de text are minimum 16px (fara zoom pe iPhone) si pe telefon fereastra e panou de jos', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.chat-btn').click();
+    const field = page.locator('#chat-panel textarea');
+    expect(parseFloat(await field.evaluate(el => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+    const box = await page.locator('#chat-panel').boundingBox();
+    expect(box?.x).toBe(0);
+    expect(box?.width).toBe(390);
   });
 
   test('din pastila: trimite, arata punctul animat, apoi raspunsul cu link doar spre site-ul nostru', async ({ page }) => {

@@ -12,7 +12,7 @@ const CHAT_ENABLED = process.env.NEXT_PUBLIC_AI_CHAT_ENABLED === '1';
 export default function ClientOnly() {
   return (
     <>
-      <ThemePanel />
+      <ThemePanel showWhatsApp={!CHAT_ENABLED} />
       {CHAT_ENABLED && <ChatAssistant />}
       <CookieBanner />
     </>
