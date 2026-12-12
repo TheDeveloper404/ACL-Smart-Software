@@ -636,11 +636,47 @@ test('Smarty answers like a consultant: 2-3 sentences, one forward question, lin
   const ro = systemPrompt('ro');
   for (const rule of ['Răspunsul are 2–3 propoziții', 'Încheie cu o singură întrebare', 'Fără formule goale ca „Cu ce altceva te pot ajuta?”', 'scrise ca [text scurt](adresă)', 'nu scrie niciodată adresa goală', 'Exemple de răspunsuri bune']) assert.ok(ro.includes(rule), `ro: ${rule}`);
   const en = systemPrompt('en');
-  for (const rule of ['Answers are 2–3 sentences', 'End with one question', 'No empty closers', 'written as [short text](address)', 'never write a bare address', 'Examples of good answers']) assert.ok(en.includes(rule), `en: ${rule}`);
+  for (const rule of ['Answers are 2–3 short sentences', 'End with one question', 'No empty closers', 'written as [short text](address)', 'never write a bare address', 'Examples of good answers']) assert.ok(en.includes(rule), `en: ${rule}`);
   const { PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
   for (const locale of ['ro', 'en']) {
     const k = buildKnowledge(locale);
     for (const detail of Object.values(PACKAGE_DETAILS[locale])) assert.ok(k.includes(detail.forWho[0]), `${locale}: forWho of every package page`);
     assert.ok(k.includes(locale === 'en' ? '## Delivered projects' : '## Proiecte livrate') && k.includes(locale === 'en' ? '## How we work' : '## Cum lucrăm'));
   }
+});
+
+test('Smarty knows Smart Connect and the RO landing pages, and talks like a small company with Liviu, not a "team" (RO + EN)', () => {
+  // User (2026-12-12): Smarty nu stia de Smart Connect („ACL Connect”) si suna a multinationala; tonul urmeaza WhatsappAI.
+  const { buildKnowledge, systemPrompt, reminderPrompt } = loadTs('src/lib/chat-knowledge.ts');
+  const { CONNECT } = loadTs('src/data/connect.ts');
+  const { LANDINGS } = loadTs('src/data/landings.ts');
+  for (const locale of ['ro', 'en']) {
+    const k = buildKnowledge(locale);
+    const connect = CONNECT[locale];
+    assert.ok(k.includes(`## ${connect.title}`) && k.includes('/servicii/connect') && k.includes(connect.term) && k.includes(connect.limit), `${locale}: Smart Connect`);
+    for (const process of connect.processes) assert.ok(k.includes(process.title), `${locale}: ${process.title}`);
+  }
+  const ro = buildKnowledge('ro');
+  for (const landing of LANDINGS) assert.ok(ro.includes(`## ${landing.title}`) && ro.includes(`/servicii/${landing.slug}`), `ro: ${landing.slug}`);
+  const roPrompt = systemPrompt('ro');
+  for (const rule of ['ACL Smart Software e o firmă mică', 'Liviu e singurul om la care te referi', 'nu saluta din nou', '„ACL Connect”', 'Logo, identitate vizuală și rebranding grafic nu facem', 'Nu spune „în datele mele”']) assert.ok(roPrompt.includes(rule), `ro: ${rule}`);
+  assert.ok(!roPrompt.includes('echipa ACL') && !roPrompt.includes('ca un om din echipă'), 'ro: no big-team wording');
+  const enPrompt = systemPrompt('en');
+  for (const rule of ['ACL Smart Software is a small company', 'Liviu is the only person you refer to', 'do not greet again', '"ACL Connect"', 'We do not do logos, visual identity or graphic rebranding', 'Do not say "in my data"']) assert.ok(enPrompt.includes(rule), `en: ${rule}`);
+  assert.ok(!enPrompt.includes('the ACL team') && !enPrompt.includes('like someone from the team'), 'en: no big-team wording');
+  assert.match(reminderPrompt('ro'), /discuția directă e cu Liviu/);
+  assert.match(reminderPrompt('en'), /the direct talk is with Liviu/);
+});
+
+test('Smarty history: privacy section 10 and the storage list match what the code does (tab storage, Slack, 90 days), and the cleanup runs daily', () => {
+  const legal = read('src/data/legal.ts');
+  assert.ok(!legal.includes('Noi nu salvăm conversațiile') && !legal.includes('We do not save conversations'), 'old "we do not save" text removed');
+  for (const part of ['Session Storage', 'Slack Technologies, LLC, SUA', 'mascate automat', 'Le păstrăm 90 de zile, apoi sunt șterse automat', 'acl-smarty-v1: Session Storage']) assert.ok(legal.includes(part), `ro: ${part}`);
+  for (const part of ['Slack Technologies, LLC, USA', 'masked automatically', 'We keep them for 90 days, after which they are deleted automatically', 'acl-smarty-v1: Session Storage']) assert.ok(legal.includes(part), `en: ${part}`);
+  assert.ok(read('src/components/layout/ChatAssistant.tsx').includes("const STORAGE_KEY = 'acl-smarty-v1';"), 'same storage key as in the policy');
+  assert.ok(read('src/lib/chat-transcript.ts').includes('export const RETENTION_DAYS = 90;'), 'same retention as in the policy');
+  const vercel = JSON.parse(read('vercel.json'));
+  assert.deepEqual(vercel.functions['src/app/api/smarty-cleanup/route.ts'].experimentalTriggers, [{ type: 'schedule/v1beta' }]);
+  assert.equal(vercel.schedules['smarty-cleanup'].function, 'api/smarty-cleanup');
+  assert.equal(vercel.schedules['smarty-cleanup'].schedule, '0 3 * * *');
 });

@@ -75,10 +75,10 @@ test('Share metadata has exact localized URLs and 1200x630 images',()=>{const{so
 // Asistentul AI (`/api/chat`): validare, limita, prompt, flux SSE → text, erori fara datele vizitatorului.
 function sseResponse(parts,extra=''){const body=parts.map(p=>'data: '+JSON.stringify({choices:[{delta:{content:p}}]})+'\n\n').join('')+': OPENROUTER PROCESSING\n\n'+extra+'data: [DONE]\n\n';return new Response(body,{status:200,headers:{'content-type':'text/event-stream'}});}
 function chatFixture({env={OPENROUTER_API_KEY:'k-test',AI_CHAT_MODEL:'test/model'},reply,throws,isBot=false}={}){
- const calls=[];const alerts=[];const logs=[];
+ const calls=[];const alerts=[];const logs=[];const afters=[];const exchanges=[];
  const fetch=async(url,init)=>{calls.push({url,init,body:JSON.parse(init.body)});if(throws)throw new Error('SECRET-VISITOR-TEXT');return reply?reply():sseResponse(['Salut',' din test']);};
- const route=loadSource('src/app/api/chat/route.ts',{'next/server':{NextResponse:{json:(body,options)=>Response.json(body,options)}},'@/lib/client-ip':loadSource('src/lib/client-ip.ts'),'@/lib/contact-validation':loadSource('src/lib/contact-validation.ts'),'@/lib/chat-validation':loadSource('src/lib/chat-validation.ts'),'@/lib/chat-knowledge':{systemPrompt:locale=>'SYSTEM-PROMPT-'+locale,reminderPrompt:locale=>'REMINDER-'+locale},'@/lib/slack-alert':{notifySlack:async(key,text)=>{alerts.push([key,text]);}},'botid/server':{checkBotId:async()=>({isBot,isHuman:!isBot,bypassed:false})}},{process:{env},console:{log(){},warn:(...args)=>logs.push(args),error:(...args)=>logs.push(args)},fetch,AbortSignal,TextEncoder,ReadableStream,URL});
- return{post:route.POST,calls,alerts,logs};
+ const route=loadSource('src/app/api/chat/route.ts',{'next/server':{after:fn=>{afters.push(fn);},NextResponse:{json:(body,options)=>Response.json(body,options)}},'@/lib/chat-transcript':{postChatExchange:async exchange=>{exchanges.push(exchange);}},'@/lib/client-ip':loadSource('src/lib/client-ip.ts'),'@/lib/contact-validation':loadSource('src/lib/contact-validation.ts'),'@/lib/chat-validation':loadSource('src/lib/chat-validation.ts'),'@/lib/chat-knowledge':{systemPrompt:locale=>'SYSTEM-PROMPT-'+locale,reminderPrompt:locale=>'REMINDER-'+locale},'@/lib/slack-alert':{notifySlack:async(key,text)=>{alerts.push([key,text]);}},'botid/server':{checkBotId:async()=>({isBot,isHuman:!isBot,bypassed:false})}},{process:{env},console:{log(){},warn:(...args)=>logs.push(args),error:(...args)=>logs.push(args)},fetch,AbortSignal,TextEncoder,ReadableStream,URL,setTimeout,Promise});
+ return{post:route.POST,calls,alerts,logs,afters,exchanges};
 }
 const chatValid={locale:'ro',messages:[{role:'user',content:'SECRET-VISITOR-TEXT Cât costă un site?'}]};
 function chatRequest(body,headers={}){return new Request('http://localhost/api/chat',{method:'POST',headers:{'content-type':'application/json','origin':'http://localhost','x-forwarded-for':'192.0.2.20',...headers},body:typeof body==='string'?body:JSON.stringify(body)});}
@@ -108,4 +108,78 @@ test('Chat: a BotID "bot" verdict is only logged (Cloudflare proxy in front make
 test('Chat Origin check uses the first x-forwarded-host value',async()=>{const f=chatFixture();assert.equal((await f.post(chatRequest(chatValid,{origin:'https://acl-smartsoftware.ro','x-forwarded-host':'acl-smartsoftware.ro, internal.local'}))).status,200);assert.equal((await f.post(chatRequest(chatValid,{origin:'https://evil.example.com','x-forwarded-host':'acl-smartsoftware.ro, evil.example.com'}))).status,403);});
 test('Chat links: only our domain, our WhatsApp number and our email become links, and href never leaves them',()=>{const{renderToStaticMarkup}=runtimeRequire('react-dom/server');const React=runtimeRequire('react');const stub=()=>null;const mod=loadSource('src/components/layout/ChatAssistant.tsx',{'next-intl':{useLocale:()=>'ro'},'@phosphor-icons/react/dist/ssr/PaperPlaneRight':{PaperPlaneRightIcon:stub},'@phosphor-icons/react/dist/ssr/X':{XIcon:stub},'@phosphor-icons/react/dist/ssr/WhatsappLogo':{WhatsappLogoIcon:stub},'@/lib/chat-validation':{MAX_CHAT_MESSAGES:12,MAX_CHAT_MESSAGE_CHARS:1000,MAX_CHAT_ASSISTANT_CHARS:4000},'@/lib/consent':{hasDecided:()=>false,subscribeConsent:()=>()=>{}}});const html=t=>renderToStaticMarkup(React.createElement(React.Fragment,null,mod.withLinks(t)));const hrefs=t=>[...html(t).matchAll(/href="([^"]*)"/g)].map(m=>m[1]);assert.deepEqual(hrefs('Vezi https://acl-smartsoftware.ro/servicii/ai.'),['https://acl-smartsoftware.ro/servicii/ai']);for(const evil of['https://acl-smartsoftware.ro.evil.com/x','https://acl-smartsoftware.ro@evil.com','https://acl-smartsoftware.rocks.com','https://evil.com/?https://acl-smartsoftware.ro'])for(const h of hrefs(evil))assert.ok(/^https:\/\/acl-smartsoftware\.ro([/?#]|$)/.test(h),evil+' -> '+h);assert.deepEqual(hrefs('**https://acl-smartsoftware.ro/servicii/ai**'),['https://acl-smartsoftware.ro/servicii/ai']);assert.deepEqual(hrefs('"https://acl-smartsoftware.ro/#contact"'),['https://acl-smartsoftware.ro/#contact']);assert.deepEqual(hrefs('https://wa.me/407581544901234'),[]);assert.deepEqual(hrefs('Scrie pe https://wa.me/40758154490.'),['https://wa.me/40758154490']);assert.deepEqual(hrefs('xoffice@acl-smartsoftware.ro office@acl-smartsoftware.ro.evil.com'),[]);assert.deepEqual(hrefs('Email: office@acl-smartsoftware.ro.'),['mailto:office@acl-smartsoftware.ro']);assert.doesNotMatch(html('<img src=x onerror=alert(1)>'),/<img/);assert.deepEqual(hrefs('Vezi [pachetul](https://acl-smartsoftware.ro/servicii/ai) sau [scrie-ne](https://wa.me/40758154490) ori [mail](mailto:office@acl-smartsoftware.ro).'),['https://acl-smartsoftware.ro/servicii/ai','https://wa.me/40758154490','mailto:office@acl-smartsoftware.ro']);assert.match(html('[vezi pachetul](https://acl-smartsoftware.ro/servicii/ai)'),/>vezi pachetul<\/a>/);for(const bad of['[click](https://evil.com)','[x](https://acl-smartsoftware.ro@evil.com)','[x](https://acl-smartsoftware.ro.evil.com/a)','[x](javascript:alert(1))','[x](https://wa.me/407581544901)','[x](mailto:x@evil.com)']){assert.deepEqual(hrefs(bad),[],bad);assert.match(html(bad),/click|x/);assert.doesNotMatch(html(bad),/evil|javascript/,bad);}});
 test('Chat network failure returns a generic 500 with an alert and no internal detail',async()=>{const f=chatFixture({throws:true});const r=await f.post(chatRequest(chatValid));assert.equal(r.status,500);assert.doesNotMatch(JSON.stringify(await r.json()),/SECRET-VISITOR-TEXT/);assert.deepEqual(f.alerts.map(a=>a[0]),['chat-error']);assert.doesNotMatch(JSON.stringify([...f.logs,...f.alerts]),/SECRET-VISITOR-TEXT/);});
+
+// Smarty pe Slack (2026-12-12): fiecare schimb ajunge pe #acl-smarty, cu emailuri/telefoane mascate, sters dupa 90 de zile.
+function transcriptFixture(handler) {
+  const calls = [];
+  const fetch = async (url, init) => { calls.push({ method: url.split('/').pop(), body: init.body }); return Response.json(handler ? handler(url.split('/').pop(), init.body) : { ok: true }); };
+  const mod = loadSource('src/lib/chat-transcript.ts', {}, { process: { env: {} }, fetch, AbortSignal, console: { error() {}, log() {} } });
+  return { mod, calls };
+}
+test('Smarty transcript: emails and phone numbers are masked, Slack markup is escaped, prices stay', () => {
+  const { mod } = transcriptFixture();
+  assert.equal(mod.maskPersonalData('Scrie-mi la ana.pop@firma.ro sau 0758 154 490, ori +40 (758) 154-490. Pretul e €1.200.'), 'Scrie-mi la [email] sau [telefon], ori [telefon]. Pretul e €1.200.');
+  assert.equal(mod.escapeSlack('<!channel> & <https://evil.example|click>'), '&lt;!channel&gt; &amp; &lt;https://evil.example|click&gt;');
+  const text = mod.formatExchange({ locale: 'ro', cid: 'ab12cd34', question: 'Sunati-ma la 0722123456 <!here>', answer: 'Liviu iti raspunde pe WhatsApp.', interrupted: true });
+  assert.match(text, /conv `ab12cd34` · RO/);
+  assert.ok(text.includes('[telefon] &lt;!here&gt;') && text.includes('(intrerupt)') && !text.includes('0722123456'));
+});
+test('Smarty transcript: no token or channel = no request; otherwise one postMessage without link previews', async () => {
+  const { mod, calls } = transcriptFixture();
+  await mod.postChatExchange({ locale: 'ro', cid: null, question: 'q', answer: 'a', interrupted: false }, { SLACK_BOT_TOKEN: 'xoxb-test' });
+  assert.equal(calls.length, 0);
+  await mod.postChatExchange({ locale: 'en', cid: null, question: 'q', answer: 'a', interrupted: false }, { SLACK_BOT_TOKEN: 'xoxb-test', SLACK_CHAT_CHANNEL: 'C1' });
+  assert.equal(calls.length, 1);
+  const body = JSON.parse(calls[0].body);
+  assert.equal(body.channel, 'C1');
+  assert.equal(body.unfurl_links, false);
+  assert.match(body.text, /conv `fara-id` · EN/);
+});
+test('Smarty cleanup deletes only this bot\'s messages older than 90 days, at most 200 per run', async () => {
+  const now = Date.UTC(2026, 11, 12);
+  const history = [{ ts: '1.1', bot_id: 'BME' }, { ts: '2.2', bot_id: 'BOTHER' }, { ts: '3.3' }, { ts: '4.4', bot_id: 'BME' }];
+  const { mod, calls } = transcriptFixture((method) => {
+    if (method === 'auth.test') return { ok: true, bot_id: 'BME' };
+    if (method === 'conversations.history') return { ok: true, messages: history, response_metadata: { next_cursor: '' } };
+    return { ok: true };
+  });
+  const result = await mod.deleteOldExchanges({ SLACK_BOT_TOKEN: 'xoxb-test', SLACK_CHAT_CHANNEL: 'C1' }, now);
+  assert.deepEqual({ ...result }, { deleted: 2 });
+  const historyCall = new URLSearchParams(calls.find(c => c.method === 'conversations.history').body);
+  assert.equal(historyCall.get('latest'), String(Math.floor((now - 90 * 86400000) / 1000)));
+  assert.deepEqual(calls.filter(c => c.method === 'chat.delete').map(c => new URLSearchParams(c.body).get('ts')), ['1.1', '4.4']);
+  const many = transcriptFixture((method) => method === 'auth.test' ? { ok: true, bot_id: 'BME' } : method === 'conversations.history' ? { ok: true, messages: Array.from({ length: 250 }, (_, i) => ({ ts: String(i), bot_id: 'BME' })) } : { ok: true });
+  assert.equal((await many.mod.deleteOldExchanges({ SLACK_BOT_TOKEN: 'x', SLACK_CHAT_CHANNEL: 'C1' }, now)).deleted, many.mod.MAX_DELETES_PER_RUN);
+  const missing = transcriptFixture((method) => method === 'auth.test' ? { ok: true, bot_id: 'BME' } : { ok: false, error: 'missing_scope' });
+  assert.deepEqual({ ...(await missing.mod.deleteOldExchanges({ SLACK_BOT_TOKEN: 'x', SLACK_CHAT_CHANNEL: 'C1' }, now)) }, { deleted: 0, error: 'missing_scope' });
+});
+test('Chat cid: a valid id is kept, an invalid one is dropped without rejecting the message', () => {
+  const { validateChatInput } = loadSource('src/lib/chat-validation.ts');
+  const messages = [{ role: 'user', content: 'Hi' }];
+  assert.equal(validateChatInput({ locale: 'ro', messages, cid: 'ab12cd34' }).cid, 'ab12cd34');
+  for (const cid of ['AB12CD34', 'ab12', '<!channel>', 42, undefined]) assert.equal(validateChatInput({ locale: 'ro', messages, cid }).cid, null);
+});
+test('Chat sends the exchange to Slack after the answer: only the last question, the full answer and the cid; rejected requests send nothing', async () => {
+  const f = chatFixture();
+  const body = { locale: 'ro', cid: 'ab12cd34', messages: [{ role: 'user', content: 'FAKE-OLD-QUESTION' }, { role: 'assistant', content: 'FAKE-OLD-ANSWER' }, { role: 'user', content: 'Cat costa un site?' }] };
+  const r = await f.post(chatRequest(body));
+  assert.equal(f.afters.length, 1);
+  assert.equal(await r.text(), 'Salut din test');
+  await f.afters[0]();
+  assert.deepEqual(f.exchanges.map(e => ({ ...e })), [{ locale: 'ro', cid: 'ab12cd34', question: 'Cat costa un site?', answer: 'Salut din test', interrupted: false }]);
+  const rejected = chatFixture();
+  await rejected.post(chatRequest({ locale: 'ro', messages: [] }));
+  await rejected.post(chatRequest(chatValid, { origin: 'https://evil.example' }));
+  assert.equal(rejected.afters.length, 0);
+});
+test('Chat marks the Slack exchange as interrupted when the stream fails mid-answer', async () => {
+  const f = chatFixture({ reply: () => sseResponse(['Partial'], 'data: ' + JSON.stringify({ error: { code: 502 } }) + '\n\n') });
+  const r = await f.post(chatRequest(chatValid));
+  const reader = r.body.getReader();
+  await reader.read();
+  await assert.rejects(reader.read());
+  await f.afters[0]();
+  assert.equal(f.exchanges[0].answer, 'Partial');
+  assert.equal(f.exchanges[0].interrupted, true);
+});
 })();

@@ -9,10 +9,42 @@ import { MAX_CHAT_ASSISTANT_CHARS, MAX_CHAT_MESSAGES, MAX_CHAT_MESSAGE_CHARS, ty
 import { hasDecided, subscribeConsent } from '@/lib/consent';
 
 // Asistentul AI de pe site (v1): raspunde din continutul site-ului prin `/api/chat`.
-// Conversatia sta doar in starea React: fara localStorage, fara cookie, dispare la reincarcare.
+// Conversatia sta in `sessionStorage` (cheia `acl-smarty-v1`), scrisa doar dupa primul mesaj trimis: ramane la
+// reincarcare si la schimbarea paginii, dispare la inchiderea tab-ului. Fara localStorage, fara cookie.
 // Smarty sta in coloana din dreapta-jos, in locul butonului WhatsApp (WhatsApp ramane in antetul ferestrei).
 // Intampinare: o data la incarcarea site-ului, la 5 s dupa alegerea privind cookie-urile, langa buton
 // apare un card care se scrie litera cu litera si se strange la loc dupa 10 s.
+
+const STORAGE_KEY = 'acl-smarty-v1';
+const STORED_MESSAGES = 30;
+
+type StoredChat = { id: string; messages: ChatMessage[] };
+
+/** Conversatia salvata in tab; orice valoare stricata sau un browser care blocheaza stocarea = conversatie noua. */
+function loadChat(): StoredChat | null {
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw) as Partial<StoredChat>;
+    if (typeof data.id !== 'string' || !/^[a-z0-9]{8}$/.test(data.id) || !Array.isArray(data.messages)) return null;
+    const messages = data.messages.filter((m): m is ChatMessage => !!m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string');
+    return { id: data.id, messages: messages.slice(-STORED_MESSAGES) };
+  } catch {
+    return null;
+  }
+}
+
+function saveChat(chat: StoredChat) {
+  try {
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ id: chat.id, messages: chat.messages.slice(-STORED_MESSAGES) }));
+  } catch {
+    // Safari privat sau stocare plina: conversatia ramane doar in pagina, ca inainte.
+  }
+}
+
+function newChatId(): string {
+  return crypto.randomUUID().replace(/-/g, '').slice(0, 8);
+}
 
 const GREET_DELAY_MS = 5_000;
 const GREET_VISIBLE_MS = 10_000;
@@ -119,7 +151,9 @@ export default function ChatAssistant() {
   const locale = useLocale() === 'en' ? 'en' : 'ro';
   const t = COPY[locale];
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  // Componenta e incarcata doar in browser (`ssr: false` in ClientOnly.tsx): conversatia din tab se citeste direct.
+  const [stored] = useState(loadChat);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => stored?.messages ?? []);
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<'idle' | 'waiting' | 'streaming'>('idle');
   const [error, setError] = useState<'failed' | 'rate' | null>(null);
@@ -128,6 +162,7 @@ export default function ChatAssistant() {
   const panel = useRef<HTMLElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const request = useRef<AbortController | null>(null);
+  const chatId = useRef<string | null>(stored?.id ?? null);
   const [greet, setGreet] = useState<'waiting' | 'shown' | 'done'>('waiting');
   const [typed, setTyped] = useState(0);
   const [held, setHeld] = useState(false);
@@ -149,6 +184,12 @@ export default function ChatAssistant() {
   }, [open]);
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [messages, status, error]);
   useEffect(() => () => request.current?.abort(), []);
+
+  // Se salveaza doar cand nu se mai scrie raspunsul, nu la fiecare bucata din flux.
+  useEffect(() => {
+    if (status !== 'idle' || !chatId.current || !messages.length) return;
+    saveChat({ id: chatId.current, messages });
+  }, [messages, status]);
 
   // Cardul porneste doar dupa alegerea privind cookie-urile, ca sa nu se suprapuna cu bannerul.
   useEffect(() => {
@@ -190,6 +231,8 @@ export default function ChatAssistant() {
     const text = input.trim();
     if (!text || status !== 'idle') return;
     const history: ChatMessage[] = [...messages, { role: 'user', content: text }];
+    chatId.current ??= newChatId();
+    const cid = chatId.current;
     setMessages(history);
     setInput('');
     setError(null);
@@ -201,7 +244,7 @@ export default function ChatAssistant() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // Raspunsurile vechi foarte lungi sunt scurtate, ca serverul sa nu respinga istoricul.
-        body: JSON.stringify({ locale, messages: history.slice(-MAX_CHAT_MESSAGES).map(m => m.role === 'assistant' ? { ...m, content: m.content.slice(0, MAX_CHAT_ASSISTANT_CHARS) } : m) }),
+        body: JSON.stringify({ locale, cid, messages: history.slice(-MAX_CHAT_MESSAGES).map(m => m.role === 'assistant' ? { ...m, content: m.content.slice(0, MAX_CHAT_ASSISTANT_CHARS) } : m) }),
         signal: controller.signal,
       });
       if (!response.ok || !response.body) throw new Error(response.status === 429 ? 'rate' : 'failed');

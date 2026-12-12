@@ -10,11 +10,14 @@ export const MAX_CHAT_MESSAGE_CHARS = 1000;
 export const MAX_CHAT_ASSISTANT_CHARS = 4000;
 
 export type ChatMessage = { role: 'user' | 'assistant'; content: string };
-export type ChatRequest = { locale: ChatLocale; messages: ChatMessage[] };
+/** `cid`: id-ul conversatiei din browser (8 caractere), doar pentru gruparea mesajelor pe Slack. */
+export type ChatRequest = { locale: ChatLocale; messages: ChatMessage[]; cid: string | null };
+
+const CID_PATTERN = /^[a-z0-9]{8}$/;
 
 export function validateChatInput(input: unknown): ChatRequest | null {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
-  const { locale, messages } = input as Record<string, unknown>;
+  const { locale, messages, cid } = input as Record<string, unknown>;
   if (locale !== 'ro' && locale !== 'en') return null;
   // Istoric lung = cost mai mare per cerere: clientul trimite doar ultimele MAX_CHAT_MESSAGES.
   if (!Array.isArray(messages) || messages.length === 0 || messages.length > MAX_CHAT_MESSAGES) return null;
@@ -31,5 +34,6 @@ export function validateChatInput(input: unknown): ChatRequest | null {
   }
 
   if (valid[valid.length - 1].role !== 'user') return null;
-  return { locale, messages: valid };
+  // Un `cid` lipsa sau invalid nu respinge cererea: doar nu grupeaza mesajul pe Slack.
+  return { locale, messages: valid, cid: typeof cid === 'string' && CID_PATTERN.test(cid) ? cid : null };
 }

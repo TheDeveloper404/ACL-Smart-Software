@@ -1,11 +1,12 @@
 import { isIP } from 'node:net';
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { checkBotId } from 'botid/server';
 import { clientIp } from '@/lib/client-ip';
 import { ContactInputError, readContactJson } from '@/lib/contact-validation';
 import { validateChatInput } from '@/lib/chat-validation';
 import { reminderPrompt, systemPrompt } from '@/lib/chat-knowledge';
 import { notifySlack } from '@/lib/slack-alert';
+import { postChatExchange } from '@/lib/chat-transcript';
 
 // Asistentul AI de pe site: OpenRouter (API OpenAI-compatible), acelasi model de client ca in WhatsappAI
 // (`apps/api/src/modules/ai/llm.client.ts`), aici cu `stream: true`. Raspunsul pleaca la browser ca text
@@ -13,6 +14,8 @@ import { notifySlack } from '@/lib/slack-alert';
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const REQUEST_TIMEOUT_MS = 30_000;
+/** Cat asteapta trimiterea pe Slack terminarea raspunsului (peste timeout-ul cererii catre OpenRouter). */
+const SLACK_WAIT_MS = REQUEST_TIMEOUT_MS + 5_000;
 
 // Limite in memorie (per instanta Vercel), peste regula Vercel Firewall „Rate limit AI chat”:
 // - max 20 de mesaje pe ora per IP (IPv6: per retea /64, pe care un singur client o are de obicei intreaga);
@@ -58,13 +61,25 @@ function checkRate(ip: string, now = Date.now()): boolean {
   return true;
 }
 
-/** Scoate textul din fluxul SSE OpenRouter (`data: {...}` pe linie, `data: [DONE]` la final). */
-function sseToText(body: ReadableStream<Uint8Array>, model: string): ReadableStream<Uint8Array> {
+type StreamEnd = { answer: string; interrupted: boolean };
+
+/**
+ * Scoate textul din fluxul SSE OpenRouter (`data: {...}` pe linie, `data: [DONE]` la final).
+ * `onEnd` primeste o singura data raspunsul strans (pentru Slack), si cand fluxul se opreste inainte de final.
+ */
+function sseToText(body: ReadableStream<Uint8Array>, model: string, onEnd: (end: StreamEnd) => void): ReadableStream<Uint8Array> {
   const reader = body.getReader();
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
   let buffer = '';
   let ended = false;
+  let answer = '';
+  let reported = false;
+  const report = (interrupted: boolean) => {
+    if (reported) return;
+    reported = true;
+    onEnd({ answer, interrupted });
+  };
 
   return new ReadableStream<Uint8Array>({
     async pull(controller) {
@@ -72,7 +87,7 @@ function sseToText(body: ReadableStream<Uint8Array>, model: string): ReadableStr
         while (true) {
           const newline = buffer.indexOf('\n');
           if (newline === -1) {
-            if (ended) { controller.close(); return; }
+            if (ended) { report(false); controller.close(); return; }
             const { done, value } = await reader.read();
             // La sfarsit, si ultima linie fara newline trece prin acelasi parser.
             if (done) { ended = true; buffer += decoder.decode() + '\n'; continue; }
@@ -84,13 +99,14 @@ function sseToText(body: ReadableStream<Uint8Array>, model: string): ReadableStr
           // Liniile fara `data:` sunt comentarii SSE (ex. `: OPENROUTER PROCESSING`).
           if (!line.startsWith('data:')) continue;
           const data = line.slice(5).trim();
-          if (data === '[DONE]') { await reader.cancel(); controller.close(); return; }
+          if (data === '[DONE]') { report(false); await reader.cancel(); controller.close(); return; }
           const chunk = JSON.parse(data) as { choices?: Array<{ delta?: { content?: string | null } }>; error?: { code?: number | string } };
           if (chunk.error) throw new Error(`stream error code ${chunk.error.code ?? 'unknown'}`);
           const text = chunk.choices?.[0]?.delta?.content;
-          if (text) { controller.enqueue(encoder.encode(text)); return; }
+          if (text) { answer += text; controller.enqueue(encoder.encode(text)); return; }
         }
       } catch (error) {
+        report(true);
         // AbortError = vizitatorul a inchis pagina: nu e o defectiune, fara log si alerta.
         if (!(error instanceof Error && error.name === 'AbortError')) {
           // Fara continutul conversatiei in loguri: doar tipul erorii si modelul.
@@ -104,6 +120,7 @@ function sseToText(body: ReadableStream<Uint8Array>, model: string): ReadableStr
       }
     },
     async cancel() {
+      report(true);
       await reader.cancel().catch(() => {});
     },
   });
@@ -195,7 +212,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Asistentul nu a putut răspunde.' }, { status: 502 });
     }
 
-    return new Response(sseToText(res.body, model), {
+    // Schimbul ajunge pe Slack dupa raspuns (`after`), fara sa intarzie chat-ul. Doar ultima intrebare: restul
+    // istoricului vine din browser si poate fi falsificat. Daca fluxul nu se termina (ex. functia e oprita),
+    // dupa SLACK_WAIT_MS se trimite doar intrebarea, marcata intrerupta.
+    let finish: (end: StreamEnd) => void = () => {};
+    const ended = new Promise<StreamEnd>(resolve => { finish = resolve; });
+    const stream = sseToText(res.body, model, end => finish(end));
+    const question = input.messages[input.messages.length - 1].content;
+    after(async () => {
+      const end = await Promise.race([ended, new Promise<StreamEnd>(resolve => setTimeout(() => resolve({ answer: '', interrupted: true }), SLACK_WAIT_MS))]);
+      await postChatExchange({ locale: input.locale, cid: input.cid, question, answer: end.answer, interrupted: end.interrupted });
+    });
+
+    return new Response(stream, {
       headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
     });
   } catch (err) {

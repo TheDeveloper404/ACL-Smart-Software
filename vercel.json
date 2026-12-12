@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/api/smarty-cleanup/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "smarty-cleanup": {
+      "schedule": "0 3 * * *",
+      "timezone": "Europe/Bucharest",
+      "function": "api/smarty-cleanup"
+    }
+  }
+}

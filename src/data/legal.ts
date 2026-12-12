@@ -43,11 +43,11 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
         },
         {
           "title": "10. Asistentul AI",
-          "text": "Pe site poți folosi un asistent AI care răspunde la întrebări despre serviciile noastre, pe baza informațiilor publicate pe site. Mesajele pe care le scrii sunt transmise prin Vercel către OpenRouter Inc. (SUA), care le trimite furnizorului modelului AI pentru generarea răspunsului. Temeiul este interesul nostru legitim de a răspunde întrebărilor vizitatorilor sau demersurile făcute la cererea ta înainte de un contract (art. 6 alin. (1) lit. f) și b) GDPR). Noi nu salvăm conversațiile: ele rămân doar în pagina deschisă și dispar la închiderea sau reîncărcarea ei. Pentru limitarea abuzurilor, adresa IP este ținută doar în memoria temporară a serverului. Te rugăm să nu scrii date personale în conversație. Răspunsurile sunt generate automat, pot conține erori și nu reprezintă o ofertă. Pentru a deosebi vizitatorii reali de programele automate, cât timp asistentul este activ, paginile site-ului încarcă scriptul Vercel BotID, care verifică semnale tehnice ale browserului la trimiterea unui mesaj către asistent. Temeiul este interesul nostru legitim de a preveni abuzurile (art. 6 alin. (1) lit. f) GDPR)."
+          "text": "Pe site poți folosi un asistent AI care răspunde la întrebări despre serviciile noastre, pe baza informațiilor publicate pe site. Mesajele pe care le scrii sunt transmise prin Vercel către OpenRouter Inc. (SUA), care le trimite furnizorului modelului AI pentru generarea răspunsului. Temeiul este interesul nostru legitim de a răspunde întrebărilor vizitatorilor sau demersurile făcute la cererea ta înainte de un contract (art. 6 alin. (1) lit. f) și b) GDPR). Conversația rămâne în browserul tău, în stocarea filei (Session Storage), cât timp fila este deschisă: o regăsești dacă reîncarci pagina sau treci pe altă pagină a site-ului și dispare când închizi fila. Ca să putem răspunde cererilor și să îmbunătățim răspunsurile asistentului, fiecare întrebare și răspunsul primit ajung, cu adresele de email și numerele de telefon mascate automat, într-un canal privat de Slack (Slack Technologies, LLC, SUA), unde le citește doar ACL Smart Software. Le păstrăm 90 de zile, apoi sunt șterse automat. Temeiul este același interes legitim. Pentru limitarea abuzurilor, adresa IP este ținută doar în memoria temporară a serverului. Te rugăm să nu scrii date personale în conversație. Răspunsurile sunt generate automat, pot conține erori și nu reprezintă o ofertă. Pentru a deosebi vizitatorii reali de programele automate, cât timp asistentul este activ, paginile site-ului încarcă scriptul Vercel BotID, care verifică semnale tehnice ale browserului la trimiterea unui mesaj către asistent. Temeiul este interesul nostru legitim de a preveni abuzurile (art. 6 alin. (1) lit. f) GDPR)."
         },
         {
           "title": "11. Modificări",
-          "text": "Această politică poate fi actualizată. Versiunea 2026-11-24, ultima actualizare: 11 decembrie 2026."
+          "text": "Această politică poate fi actualizată. Versiunea 2026-11-24, ultima actualizare: 12 decembrie 2026."
         }
       ]
     },
@@ -99,7 +99,7 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
         },
         {
           "title": "Ce folosim fără acord (strict necesare)",
-          "text": "NEXT_LOCALE: cookie propriu, setat de server pentru a reține limba în care este afișat site-ul (detectată din browser sau aleasă de tine); expiră la închiderea browserului. acl-a11y-v1: Local Storage, creat doar când schimbi o setare din panoul de accesibilitate; rămâne până îl ștergi. acl-cookie-consent: Local Storage, păstrează alegerea ta, versiunea politicii și momentul alegerii; alegerea este valabilă 12 luni. Nu conțin date de identificare și nu sunt folosite pentru măsurare. Protecție împotriva roboților (Cloudflare Inc., SUA): pe fiecare pagină, Cloudflare inserează un script (/cdn-cgi/challenge-platform/) care analizează semnale tehnice din browser pentru a deosebi vizitatorii de roboți și poate seta cookie-urile cf_clearance (rezultatul verificării, valabil circa 15 minute) și __cf_bm (expiră după 30 de minute de inactivitate), conform documentației Cloudflare. Le folosim doar pentru securitatea site-ului, nu pentru măsurare sau marketing."
+          "text": "NEXT_LOCALE: cookie propriu, setat de server pentru a reține limba în care este afișat site-ul (detectată din browser sau aleasă de tine); expiră la închiderea browserului. acl-a11y-v1: Local Storage, creat doar când schimbi o setare din panoul de accesibilitate; rămâne până îl ștergi. acl-smarty-v1: Session Storage, creat doar când trimiți un mesaj asistentului AI; păstrează conversația până închizi fila. acl-cookie-consent: Local Storage, păstrează alegerea ta, versiunea politicii și momentul alegerii; alegerea este valabilă 12 luni. Nu conțin date de identificare și nu sunt folosite pentru măsurare. Protecție împotriva roboților (Cloudflare Inc., SUA): pe fiecare pagină, Cloudflare inserează un script (/cdn-cgi/challenge-platform/) care analizează semnale tehnice din browser pentru a deosebi vizitatorii de roboți și poate seta cookie-urile cf_clearance (rezultatul verificării, valabil circa 15 minute) și __cf_bm (expiră după 30 de minute de inactivitate), conform documentației Cloudflare. Le folosim doar pentru securitatea site-ului, nu pentru măsurare sau marketing."
         },
         {
           "title": "Ce folosim doar cu acordul tău",
@@ -119,7 +119,7 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
         },
         {
           "title": "Versiune",
-          "text": "Versiunea 2026-11-24, ultima actualizare: 24 noiembrie 2026."
+          "text": "Versiunea 2026-11-24, ultima actualizare: 12 decembrie 2026."
         },
         {
           "title": "Contact",
@@ -171,11 +171,11 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
         },
         {
           "title": "10. AI assistant",
-          "text": "You can use an AI assistant on the site that answers questions about our services, based on the information published on the site. The messages you write are sent through Vercel to OpenRouter Inc. (USA), which forwards them to the AI model provider to generate the answer. The legal basis is our legitimate interest in answering visitors' questions, or steps taken at your request before a contract (Art. 6(1)(f) and (b) GDPR). We do not save conversations: they stay only in the open page and disappear when you close or reload it. To limit abuse, the IP address is kept only in the server's temporary memory. Please do not write personal data in the conversation. Answers are generated automatically, may contain errors and are not an offer. To tell real visitors from automated programs, while the assistant is active, the site's pages load the Vercel BotID script, which checks technical browser signals when a message is sent to the assistant. The legal basis is our legitimate interest in preventing abuse (Art. 6(1)(f) GDPR)."
+          "text": "You can use an AI assistant on the site that answers questions about our services, based on the information published on the site. The messages you write are sent through Vercel to OpenRouter Inc. (USA), which forwards them to the AI model provider to generate the answer. The legal basis is our legitimate interest in answering visitors' questions, or steps taken at your request before a contract (Art. 6(1)(f) and (b) GDPR). The conversation stays in your browser, in the tab's storage (Session Storage), while the tab is open: you find it again if you reload the page or move to another page of the site, and it disappears when you close the tab. So that we can answer requests and improve the assistant's answers, each question and the answer it received are sent, with email addresses and phone numbers masked automatically, to a private Slack channel (Slack Technologies, LLC, USA), where only ACL Smart Software reads them. We keep them for 90 days, after which they are deleted automatically. The legal basis is the same legitimate interest. To limit abuse, the IP address is kept only in the server's temporary memory. Please do not write personal data in the conversation. Answers are generated automatically, may contain errors and are not an offer. To tell real visitors from automated programs, while the assistant is active, the site's pages load the Vercel BotID script, which checks technical browser signals when a message is sent to the assistant. The legal basis is our legitimate interest in preventing abuse (Art. 6(1)(f) GDPR)."
         },
         {
           "title": "11. Changes",
-          "text": "This policy may be updated. Version 2026-11-24, last updated 11 December 2026."
+          "text": "This policy may be updated. Version 2026-11-24, last updated 12 December 2026."
         }
       ]
     },
@@ -227,7 +227,7 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
         },
         {
           "title": "What we use without consent (strictly necessary)",
-          "text": "NEXT_LOCALE: first-party cookie set by the server to remember the language the site is shown in (detected from your browser or selected by you); it expires when you close the browser. acl-a11y-v1: Local Storage, created only when you change a setting in the accessibility panel; it remains until you delete it. acl-cookie-consent: Local Storage, keeps your choice, the policy version and when you made the choice; the choice is valid for 12 months. They contain no identifying data and are not used for measurement. Bot protection (Cloudflare Inc., USA): on every page, Cloudflare inserts a script (/cdn-cgi/challenge-platform/) that analyses technical browser signals to tell visitors from bots and may set the cf_clearance cookie (the check result, valid for about 15 minutes) and the __cf_bm cookie (expires after 30 minutes of inactivity), according to Cloudflare's documentation. We use them only to keep the site secure, not for measurement or marketing."
+          "text": "NEXT_LOCALE: first-party cookie set by the server to remember the language the site is shown in (detected from your browser or selected by you); it expires when you close the browser. acl-a11y-v1: Local Storage, created only when you change a setting in the accessibility panel; it remains until you delete it. acl-smarty-v1: Session Storage, created only when you send a message to the AI assistant; it keeps the conversation until you close the tab. acl-cookie-consent: Local Storage, keeps your choice, the policy version and when you made the choice; the choice is valid for 12 months. They contain no identifying data and are not used for measurement. Bot protection (Cloudflare Inc., USA): on every page, Cloudflare inserts a script (/cdn-cgi/challenge-platform/) that analyses technical browser signals to tell visitors from bots and may set the cf_clearance cookie (the check result, valid for about 15 minutes) and the __cf_bm cookie (expires after 30 minutes of inactivity), according to Cloudflare's documentation. We use them only to keep the site secure, not for measurement or marketing."
         },
         {
           "title": "What we use only with your consent",
@@ -247,7 +247,7 @@ export const LEGAL: Record<'ro' | 'en', Record<'privacy' | 'terms' | 'cookies', 
         },
         {
           "title": "Version",
-          "text": "Version 2026-11-24, last updated 24 November 2026."
+          "text": "Version 2026-11-24, last updated 12 December 2026."
         },
         {
           "title": "Contact",
