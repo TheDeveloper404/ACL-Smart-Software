@@ -193,7 +193,7 @@ export async function POST(request: Request) {
         provider: { data_collection: 'deny' },
         stream: true,
         max_tokens: 400,
-        temperature: 0.3,
+        temperature: 0.5,
         reasoning: { enabled: false },
       }),
       // Vizitatorul care inchide pagina opreste si generarea (nu platim tokeni pe care nu-i citeste nimeni).

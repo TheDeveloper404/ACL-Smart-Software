@@ -631,12 +631,17 @@ test('Smarty: the assistant is named Smarty and sends people who want a quick an
   assert.match(read('src/app/rebrand.css'), /\.chat-form textarea \{[^}]*font-size: 16px/, 'no iOS zoom on focus');
 });
 
-test('Smarty answers like a consultant: 2-3 sentences, one forward question, link labels, examples and richer site context (RO + EN)', () => {
-  const { systemPrompt, buildKnowledge } = loadTs('src/lib/chat-knowledge.ts');
+test('Smarty answers like a consultant in a real conversation: short, no repeats, question only when useful, link labels, multi-turn example and richer site context (RO + EN)', () => {
+  // User (2026-12-12, test pe telefon): Smarty era rigid, repeta pretul si punea mereu o intrebare la final.
+  const { systemPrompt, reminderPrompt, buildKnowledge } = loadTs('src/lib/chat-knowledge.ts');
   const ro = systemPrompt('ro');
-  for (const rule of ['Răspunsul are 2–3 propoziții', 'Încheie cu o singură întrebare', 'Fără formule goale ca „Cu ce altceva te pot ajuta?”', 'scrise ca [text scurt](adresă)', 'nu scrie niciodată adresa goală', 'Exemple de răspunsuri bune']) assert.ok(ro.includes(rule), `ro: ${rule}`);
+  for (const rule of ['de obicei 1–3 propoziții', 'E o conversație, nu un șir de răspunsuri separate', 'le dai o singură dată în conversație', 'pornește de la răspunsul lui', 'Pune o întrebare la final doar când', 'încheie fără întrebare', 'Variază formulările', 'Poți folosi cunoștințe generale', 'Fără formule goale ca „Cu ce altceva te pot ajuta?”', 'scrise ca [text scurt](adresă)', 'nu scrie niciodată adresa goală', 'Exemple de răspunsuri bune', 'O conversație cu mai multe mesaje']) assert.ok(ro.includes(rule), `ro: ${rule}`);
+  for (const old of ['Răspunsul are 2–3 propoziții', 'Încheie cu o singură întrebare']) assert.ok(!ro.includes(old), `ro: old rigid rule gone: ${old}`);
   const en = systemPrompt('en');
-  for (const rule of ['Answers are 2–3 short sentences', 'End with one question', 'No empty closers', 'written as [short text](address)', 'never write a bare address', 'Examples of good answers']) assert.ok(en.includes(rule), `en: ${rule}`);
+  for (const rule of ['usually 1–3 sentences', 'This is a conversation, not a series of separate answers', 'once per conversation', 'start from their answer', 'Ask a question at the end only when', 'end without a question', 'Vary your wording', 'You may use general knowledge', 'No empty closers', 'written as [short text](address)', 'never write a bare address', 'Examples of good answers', 'A conversation with several messages']) assert.ok(en.includes(rule), `en: ${rule}`);
+  for (const old of ['Answers are 2–3 short sentences', 'End with one question']) assert.ok(!en.includes(old), `en: old rigid rule gone: ${old}`);
+  assert.ok(!reminderPrompt('ro').includes('o întrebare la final') && reminderPrompt('ro').includes('fără să repeți ce ai spus deja'), 'ro reminder: no forced question');
+  assert.ok(!reminderPrompt('en').includes('one question at the end') && reminderPrompt('en').includes('without repeating what you already said'), 'en reminder: no forced question');
   const { PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
   for (const locale of ['ro', 'en']) {
     const k = buildKnowledge(locale);
