@@ -31,7 +31,6 @@ section[id], article[id] { scroll-margin-top: 100px; }
 .nav-links a { font-size: 14px; }
 .nav-cta { border: 1px solid var(--accent) !important; border-radius: 999px !important; background: transparent !important; color: var(--accent) !important; padding: 11px 19px !important; min-height: 44px; }
 .nav-cta::after { display: none; }
-.nav-lang { border: 1px solid var(--hairline-strong); border-radius: 7px; min-width: 44px; min-height: 44px; padding: 8px; font-size: 12px; }
 .nav-mobile-toggle { width: 44px; height: 44px; flex-shrink: 0; }
 .brand-mark { font-family: ui-monospace, monospace; }
 .mobile-menu { background: var(--bg); }
@@ -1315,7 +1314,13 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .nav-links a:not(.nav-cta)::after { left: var(--link-px); right: var(--link-px); width: auto; bottom: 3px; }
 .nav-links a:not(.nav-cta):not(.is-active):hover::after { transform: scaleX(0); }
 .nav-links .nav-cta { margin-left: 14px; }
-.nav-links .nav-lang { margin-left: 8px; }
+.nav-links .nav-lang { margin-left: 10px; }
+/* Comutator de limbă tip pastilă: RO | EN, limba curentă cu fundal plin (2026-12-14). */
+.nav-lang { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--hairline-strong); border-radius: 999px; background: rgba(240,245,235,.04); }
+.nav-lang button { min-width: 40px; height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--fg-muted); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.nav-lang button:hover { color: var(--fg); }
+.nav-lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); cursor: default; }
+.nav-lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nav-pill {
   position: absolute; top: 0; left: 0; z-index: 0; border-radius: 999px; pointer-events: none; opacity: 0;
   background: rgba(240,245,235,.08); border: 1px solid var(--hairline);
@@ -1376,17 +1381,6 @@ body[data-reduce-motion="true"] .nav-inner, body[data-reduce-motion="true"] .nav
 .contact-terminal .contact-direct .contact-info a.contact-book-link { display: inline-flex; justify-content: center; gap: 8px; width: fit-content; min-height: 40px; padding: 8px 16px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; transition: background .2s, color .2s; }
 .contact-terminal .contact-direct .contact-info a.contact-book-link:hover, .contact-terminal .contact-direct .contact-info a.contact-book-link:focus-visible { background: var(--accent); color: var(--accent-ink); }
 
-/* Banda „Ți-ai făcut aplicația cu AI?” pe Acasă (2026-12-14). */
-.ai-built-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: clamp(28px, 4vw, 56px); border: 1px solid var(--accent); border-radius: 24px; background: linear-gradient(135deg, #171d14, var(--bg) 70%); }
-.ai-built-copy h2 { margin-top: 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.15; letter-spacing: -.03em; }
-.ai-built-copy > p:not(.eyebrow) { margin-top: 16px; color: var(--fg-muted); font-size: 17px; line-height: 1.7; max-width: 52ch; }
-.ai-built-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.ai-built .ai-built-book { border-color: var(--accent); color: var(--accent); }
-.ai-built .ai-built-book:hover, .ai-built .ai-built-book:focus-visible { background: var(--accent); color: var(--accent-ink); }
-.ai-built-checks { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.ai-built-checks li { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-card); font-size: 15px; line-height: 1.45; }
-.ai-built-icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 10px; background: #c8f1771a; color: var(--accent); }
-@media (max-width: 900px) { .ai-built-panel { grid-template-columns: minmax(0, 1fr); } }
 
 .service-detail-page .pkg-page-hero { padding-bottom: clamp(18px, 2.4vw, 36px); }
 .service-detail-page .pkg-page-hero .svc-pricing-card .meta { display: grid; }
@@ -1513,3 +1507,77 @@ body[data-reduce-motion="true"] .snowfall { display: none; }
 /* Căciulă de Moș Crăciun (SantaHat) pe pătratul logo-ului din Nav și footer, 1 dec – 7 ian. Statică. */
 .nav .brand-mark, .footer .brand-mark { position: relative; }
 .santa-hat { position: absolute; top: -14px; left: -8px; width: 26px; height: 22px; rotate: -20deg; pointer-events: none; filter: drop-shadow(0 1px 1px #0006); }
+
+/* Secțiunile pachetului ca elemente vizuale (proprietar, 2026-12-14). Copia de dinainte e păstrată pentru undo. */
+/* 1. „Ce primești” ca jurnal de terminal: ✓ verde, rândurile se aprind la scroll (static la reduce-motion). */
+.pkg-facts .pkg-log { gap: 10px; padding: 0; list-style: none; font-family: var(--terminal-font, ui-monospace, monospace); }
+.pkg-facts .pkg-log li { display: flex; align-items: flex-start; gap: 12px; color: var(--fg); font-size: clamp(14px, 1.05vw, 16px); line-height: 1.55; }
+.pkg-log-ok { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 6px; background: #c8f17722; color: var(--accent); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pkg-facts .pkg-log li { animation: pkg-log-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+@keyframes pkg-log-in { from { opacity: .25; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+body[data-reduce-motion="true"] .pkg-facts .pkg-log li { animation: none; }
+
+/* 2. „Te regăsești?” cu carduri și iconițe, unul sub altul, cu aceeași înălțime pe toate paginile (proprietar, 2026-12-14).
+   Nu se mai întind după coloana de preț: acolo înălțimea diferea de la un pachet la altul. */
+.pkg-facts .pkg-log + .pkg-facts-group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+.pkg-facts .pkg-fit { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(84px, auto); gap: 10px; padding: 0; list-style: none; }
+.pkg-facts .pkg-fit li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-card); color: var(--fg); line-height: 1.45; }
+.pkg-fit-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: #c8f1771a; color: var(--accent); }
+
+/* 3. „Preț și limite” ca bon: prețul sus, ✕ pentru ce nu e inclus, ↑ pentru ce urcă prețul. */
+.pkg-facts .pkg-ticket-price { display: flex; flex-direction: column; gap: 2px; margin: 0 0 18px; padding: 14px 16px; border: 1px dashed var(--hairline-strong); border-radius: 12px; }
+.pkg-ticket-price span { color: var(--fg-muted); font-size: 13px; }
+.pkg-ticket-price strong { color: var(--accent); font-family: var(--font-display); font-size: clamp(26px, 2.4vw, 34px); font-weight: 600; letter-spacing: -.02em; }
+.pkg-facts .pkg-x, .pkg-facts .pkg-up { gap: 8px; padding: 0; list-style: none; }
+.pkg-facts .pkg-x li, .pkg-facts .pkg-up li { display: flex; align-items: flex-start; gap: 10px; }
+.pkg-x-mark, .pkg-up-mark { display: grid; place-items: center; flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; }
+.pkg-x-mark { background: #ffffff10; color: var(--fg-faint); }
+.pkg-up-mark { background: #c8f1771a; color: var(--accent); }
+
+/* 4. „Predare și suport” ca linie de timp. */
+.pkg-facts .pkg-handover-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.pkg-handover-steps li { position: relative; display: grid; gap: 10px; color: var(--fg); line-height: 1.5; }
+.pkg-handover-steps li::before { content: ''; position: absolute; top: 14px; left: 32px; right: -16px; height: 1px; background: var(--hairline-strong); }
+.pkg-handover-steps li:last-child::before { display: none; }
+.pkg-handover-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 700; }
+
+/* 5. „Ce verifici în ofertă” ca checklist interactiv. */
+.pkg-offer-check ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+.pkg-offer-check label { display: flex; align-items: flex-start; gap: 10px; min-height: 40px; padding: 8px 10px; border-radius: 10px; color: var(--fg-muted); line-height: 1.5; cursor: pointer; transition: background .2s, color .2s; }
+.pkg-offer-check label:hover { background: #ffffff08; }
+.pkg-offer-check input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; }
+.pkg-offer-check input:checked + span { color: var(--fg); }
+.pkg-offer-check-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 14px 0 0; color: var(--fg-muted); font-size: 14px; }
+.pkg-offer-check-status strong { padding: 6px 12px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; }
+@media (max-width: 760px) {
+  .pkg-offer-check ul { grid-template-columns: minmax(0, 1fr); }
+  .pkg-handover-steps li::before { display: none; }
+}
+
+/* Schimbarea limbii (2026-12-14): crossfade scurt al paginii in loc de remontarea brusca;
+   sectiunile deja vizibile nu-si mai reiau animatia de intrare (`.is-instant`, din RevealOnScroll). */
+.reveal.in.is-instant { animation: none; }
+::view-transition { pointer-events: none; }
+::view-transition-group(.locale-fade) { animation-duration: 260ms; animation-timing-function: ease-out; }
+::view-transition-old(.locale-fade), ::view-transition-new(.locale-fade) { animation-duration: 260ms; animation-timing-function: ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.locale-fade), ::view-transition-old(.locale-fade), ::view-transition-new(.locale-fade) { animation: none; }
+}
+html:has(body[data-reduce-motion="true"])::view-transition-group(.locale-fade),
+html:has(body[data-reduce-motion="true"])::view-transition-old(.locale-fade),
+html:has(body[data-reduce-motion="true"])::view-transition-new(.locale-fade) { animation: none; }
+
+/* Hero Acasa (2026-12-14): titlul pe doua randuri, „Construim software.” / „Conectăm procese.” (la fel in EN);
+   coloana cu animatia putin mai ingusta, iar marimea titlului urmeaza latimea coloanei ca randurile sa incapa.
+   Sub 761px titlul se rupe natural (coloana unica, ecran ingust). */
+.hero h1 .hero-line { display: block; }
+@media (min-width: 761px) {
+  .hero-connected { grid-template-columns: 1.1fr .9fr; }
+  .hero-copy { container-type: inline-size; }
+  .hero h1 { font-size: min(82px, 9cqi); }
+  .hero h1 .hero-line, .hero h1 em { white-space: nowrap; }
+}

@@ -192,12 +192,12 @@ test.describe('Consimțământ cookies — Legea 506/2004 art. 4 (Legea 219/2026
 
   test('acces direct pe o pagină internă: banner și default-deny; cu acord valid, scripturile pornesc', async ({ page, context }) => {
     const hits = await intercept(context);
-    await page.goto('/servicii/ai');
+    await page.goto('/servicii/connect');
     await expect(banner(page)).toBeVisible();
     await settle(page);
     expect(hits).toEqual([]);
     await seed(page, record());
-    await page.goto('/servicii/produse');
+    await page.goto('/servicii/produse/site-de-prezentare');
     await expect.poll(() => hits.length).toBe(2);
     await expect(banner(page)).toBeHidden();
   });
@@ -206,7 +206,7 @@ test.describe('Consimțământ cookies — Legea 506/2004 art. 4 (Legea 219/2026
     const hits = await intercept(context);
     await page.goto('/');
     await banner(page).getByRole('button', { name: 'Refuză toate' }).click();
-    const switcher = page.locator('.nav-lang');
+    const switcher = page.locator('.nav-lang').getByRole('button', { name: 'English' });
     if (await switcher.isVisible()) await switcher.click();
     else await page.goto('/en');
     await expect(page).toHaveURL('/en');

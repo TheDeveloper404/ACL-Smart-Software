@@ -237,16 +237,14 @@ export const SERVICES_EN: Service[] = [
         "name": "AI-built app check",
         "from": "€199",
         "duration": "2–3 business days",
-        "model": "Fixed check, no production access",
+        "model": "Fixed check, no access to your live app",
         "includes": [
-          "Keys and passwords left in the code or visible in the browser",
-          "Database access rules: can one customer see another customer's data?",
-          "Accounts and roles: who may see and change what",
-          "Payments and personal data (GDPR)",
-          "Backup: what happens if the app goes down or data is deleted",
-          "Monthly costs that grow with your users: AI usage and hosting"
+          "A clear verdict: ready to launch, fix first or risky",
+          "Customer data",
+          "Accounts and payments",
+          "Costs and backups"
         ],
-        "deliverable": "A list of the issues found, ordered by severity, and what we recommend fixing first.",
+        "deliverable": "Find out whether your app is ready to launch and what to fix first.",
         "priceNote": "From €199 for the app check. Fixes are quoted separately; if you then choose the full audit or the fixes, the amount is deducted from the quote."
       },
       {

@@ -2,7 +2,6 @@ import { setRequestLocale } from 'next-intl/server';
 import Hero from '@/components/sections/Hero';
 import HomeProblem from '@/components/sections/HomeProblem';
 import ServicesPreview from '@/components/sections/ServicesPreview';
-import AiBuiltCheck from '@/components/sections/AiBuiltCheck';
 import Process from '@/components/sections/Process';
 import Contact from '@/components/sections/Contact';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
@@ -105,9 +104,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </RevealOnScroll>
       <RevealOnScroll>
         <ServicesPreview />
-      </RevealOnScroll>
-      <RevealOnScroll>
-        <AiBuiltCheck />
       </RevealOnScroll>
       <RevealOnScroll>
         <Process />

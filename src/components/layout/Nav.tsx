@@ -4,6 +4,7 @@ import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
 import { Fragment, useState, useEffect, useRef } from 'react';
 import SantaHat from '@/components/ui/SantaHat';
+import { LOCALE_SWITCH_TYPE, markLocaleSwitch } from '@/lib/locale-switch';
 
 // `raw: true` = ancoră `<a>` simplă în loc de `Link` din i18n/navigation (pentru rute care
 // nu au variantă de locale). Momentan nefolosit, dar păstrat pentru rute RO-only viitoare.
@@ -29,21 +30,23 @@ const NAV_ITEMS: Record<'ro' | 'en', { id: string; label: string; short?: string
 const SERVICE_LINKS: Record<'ro' | 'en', { href: string; label: string }[]> = {
   ro: [
     { href: '/servicii/connect', label: 'Smart Connect' },
-    { href: '/servicii/ai', label: 'Integrări API și asistenți AI' },
-    { href: '/servicii/produse', label: 'Site-uri, portaluri și SaaS' },
-    { href: '/servicii/consultanta', label: 'Consultanță, audit și mentenanță' },
+    { href: '/servicii#solution-ai', label: 'Integrări API și asistenți AI' },
+    { href: '/servicii#solution-produse', label: 'Site-uri, portaluri și SaaS' },
+    { href: '/servicii#solution-consultanta', label: 'Consultanță, audit și mentenanță' },
   ],
   en: [
     { href: '/servicii/connect', label: 'Smart Connect' },
-    { href: '/servicii/ai', label: 'API integrations and AI assistants' },
-    { href: '/servicii/produse', label: 'Websites, portals and SaaS' },
-    { href: '/servicii/consultanta', label: 'Consultation, audit and maintenance' },
+    { href: '/servicii#solution-ai', label: 'API integrations and AI assistants' },
+    { href: '/servicii#solution-produse', label: 'Websites, portals and SaaS' },
+    { href: '/servicii#solution-consultanta', label: 'Consultation, audit and maintenance' },
   ],
 };
 
+const LANGS = [{ code: 'ro', name: 'Română' }, { code: 'en', name: 'English' }] as const;
+
 const COPY = {
-  ro: { brand: 'ACL Smart Software — acasă', cta: 'Discută proiectul →', open: 'Deschide meniu', close: 'Închide meniu', nav: 'Navigare principală', menu: 'Meniu mobil' },
-  en: { brand: 'ACL Smart Software — home', cta: 'Discuss your project →', open: 'Open menu', close: 'Close menu', nav: 'Main navigation', menu: 'Mobile menu' },
+  ro: { brand: 'ACL Smart Software — acasă', cta: 'Discută proiectul →', open: 'Deschide meniu', close: 'Închide meniu', nav: 'Navigare principală', menu: 'Meniu mobil', lang: 'Limba site-ului' },
+  en: { brand: 'ACL Smart Software — home', cta: 'Discuss your project →', open: 'Open menu', close: 'Close menu', nav: 'Main navigation', menu: 'Mobile menu', lang: 'Site language' },
 };
 
 export default function Nav() {
@@ -128,7 +131,11 @@ export default function Nav() {
     window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
   };
 
-  const switchLocale = () => router.replace(pathname, { locale: otherLocale, scroll: false });
+  const switchLocale = (next: 'ro' | 'en') => {
+    if (next === locale) return;
+    markLocaleSwitch();
+    router.replace(pathname, { locale: next, scroll: false, transitionTypes: [LOCALE_SWITCH_TYPE] });
+  };
 
   return (
     <>
@@ -166,12 +173,24 @@ export default function Nav() {
                 {item.short ?? item.label}
               </Link>
             ))}
+            {/* Comutator RO | EN ca pastilă cu limba curentă marcată (2026-12-14), înaintea butonului de contact. */}
+            <div className="nav-lang" role="group" aria-label={t.lang}>
+              {LANGS.map(lang => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  lang={lang.code}
+                  aria-label={lang.name}
+                  aria-pressed={lang.code === locale}
+                  onClick={() => switchLocale(lang.code)}
+                >
+                  {lang.code.toUpperCase()}
+                </button>
+              ))}
+            </div>
             <Link href="/#contact" className="nav-cta">
               {t.cta}
             </Link>
-            <button type="button" onClick={switchLocale} className="nav-lang" aria-label={otherLocale === 'en' ? 'Switch to English' : 'Comută pe română'}>
-              {otherLocale.toUpperCase()}
-            </button>
           </div>
 
           <button
@@ -227,7 +246,7 @@ export default function Nav() {
           <Link href="/#contact" className="btn btn-primary btn-cta" onClick={() => closeIfCurrent('/#contact')}>
             {t.cta}
           </Link>
-          <button type="button" className="lang-switch" onClick={switchLocale}>
+          <button type="button" className="lang-switch" onClick={() => switchLocale(otherLocale)}>
             {otherLocale === 'en' ? 'English' : 'Română'}
           </button>
         </div>

@@ -38,7 +38,7 @@ export default function ConnectPage({ locale }: { locale: string }) {
         scope={{ label: en ? 'Scope' : 'Scop', value: c.limit }}
         note={en ? 'The final price depends on the process and is set after the analysis.' : 'Prețul final depinde de proces și se stabilește după analiză.'} />
 
-      <PackageSummary pkgId="integration" locale={locale} includes={c.includes} excludes={c.excludes} support={c.support}>
+      <PackageSummary pkgId="integration" locale={locale} includes={c.includes} excludes={c.excludes} forWho={c.forWho} support={c.support} price={c.price}>
         <section className="connect-processes" aria-labelledby="connect-processes-title">
           <h3 id="connect-processes-title">{en ? 'Processes we connect' : 'Ce procese conectăm'}</h3>
           <div className="connect-process-labels" aria-hidden="true">

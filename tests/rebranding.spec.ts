@@ -48,21 +48,16 @@ for (const locale of ['ro', 'en']) {
     const security = page.locator('#solution-consultanta');
     await expect(security).toBeVisible();
     await expect(security.locator('.solution-packages a')).toHaveCount(6);
-    await security.locator('.service-detail-link').click();
-    await expect(page).toHaveURL(`${prefix}/servicii/consultanta`);
-    const authorization = page.getByRole('button', { name: locale === 'en' ? 'Authorization' : 'Autorizare', exact: true });
-    await authorization.click();
-    await expect(authorization).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#audit-domain')).toContainText('IDOR');
-    await expect(page.locator('#security-audit .pkg-price')).toContainText(locale === 'en' ? '€799' : '3.999 lei');
-    await expect(page.locator('#security-audit .pkg-cta')).toContainText(locale === 'en' ? 'Learn more' : 'Află mai mult');
-    await page.locator('#security-audit .pkg-cta').click();
+    // 2026-12-14: fără pagina de categorie; pachetul se deschide direct din /servicii.
+    await expect(security.locator('.service-detail-link')).toHaveCount(0);
+    await expect(security).toContainText(locale === 'en' ? '€799' : '3.999 lei');
+    await security.locator(`a[href="${prefix}/servicii/consultanta/audit-securitate-cod"]`).click();
     await expect(page).toHaveURL(`${prefix}/servicii/consultanta/audit-securitate-cod`);
     await expect(page.locator('main form')).toHaveCount(0);
   });
 
   test(`dark pe toate paginile și fără overflow (${locale})`, async ({ page }) => {
-    for (const path of ['', '/servicii', '/servicii/produse', '/servicii/ai', '/servicii/infrastructura', '/servicii/consultanta', '/portofoliu', '/despre-noi', '/politica-confidentialitate', '/termeni', '/cookies']) {
+    for (const path of ['', '/servicii', '/servicii/connect', '/servicii/produse/site-de-prezentare', '/portofoliu', '/despre-noi', '/politica-confidentialitate', '/termeni', '/cookies']) {
       await page.goto(`${prefix}${path}` || '/');
       await expect(page.locator('body')).toHaveAttribute('data-mode', 'dark');
       await expect(page.locator('body')).toHaveAttribute('data-palette', 'lime');
@@ -108,8 +103,8 @@ test('pachet AI: detaliile de preț se citesc direct din card', async ({ page, i
   const included = summary.getByRole('region', { name: 'Ce primești', exact: true });
   const pricing = summary.getByRole('region', { name: 'Preț și limite', exact: true });
   const handover = summary.getByRole('region', { name: 'Predare și suport', exact: true });
-  await expect(included.getByRole('heading', { name: 'Când îți este util', exact: true })).toBeVisible();
-  await expect(pricing.getByRole('heading', { name: 'În afara pachetului', exact: true })).toBeVisible();
+  await expect(included.getByRole('heading', { name: 'Te regăsești?', exact: true })).toBeVisible();
+  await expect(pricing.getByRole('heading', { name: 'Nu e inclus', exact: true })).toBeVisible();
   await expect(handover.getByText('Un an de suport gratuit', { exact: false })).toBeVisible();
   await expect(summary.locator('details, select')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Rulează exemplul', exact: true })).toHaveCount(0);
@@ -156,7 +151,7 @@ test('pachet AI: detaliile de preț se citesc direct din card', async ({ page, i
   await expect(processes.locator('button, details, select')).toHaveCount(0);
   const connectPricing = summary.getByRole('region', { name: 'Preț și limite', exact: true });
   await expect(connectPricing.getByText(/Peste 3 aplicații/)).toHaveCount(1);
-  const timeline = page.getByRole('region', { name: 'Cum decurge', exact: true });
+  const timeline = page.getByRole('region', { name: 'Ce urmează după ce ne scrii', exact: true });
   await expect(timeline.locator('.pkg-timeline > li')).toHaveCount(4);
   await expect(timeline.locator('h3')).toHaveText(['Analiză', 'Harta procesului', 'Implementare', 'Lansare și suport']);
   await expect(strip).toBeVisible();

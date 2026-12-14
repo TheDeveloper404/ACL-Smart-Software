@@ -20,7 +20,7 @@ function appReviewPricing(locale: 'ro' | 'en'): FaqItem[] {
 export const FAQ: Record<'ro' | 'en', FaqTopic[]> = {
   ro: [
     {
-      id: 'ai', title: 'AI în firma ta', href: '/servicii/ai',
+      id: 'ai', title: 'AI în firma ta', href: '/servicii#solution-ai',
       items: [
         { q: 'Chiar am nevoie de AI sau e doar o modă?', a: 'Nu orice proces are nevoie de AI. Pașii cu reguli clare funcționează prin integrări și automatizări simple. Folosim AI doar unde trebuie înțeles un mesaj, o cerere sau o conversație. Dacă AI nu merită pentru tine, îți spunem, iar recomandarea poate fi o soluție fără AI, mai simplă și mai ieftină.' },
         { q: 'Cum aflu dacă AI merită pentru firma mea?', a: 'Prin Evaluarea AI: analizăm 1–2 procese și datele pe care le folosești și îți spunem clar unde ajută AI, cât costă lunar și ce construim mai întâi. Costă de la 2.499 lei și durează 1–2 săptămâni.' },
@@ -55,7 +55,7 @@ export const FAQ: Record<'ro' | 'en', FaqTopic[]> = {
       ],
     },
     {
-      id: 'proiecte', title: 'Site-uri, aplicații și SaaS', href: '/servicii/produse',
+      id: 'proiecte', title: 'Site-uri, aplicații și SaaS', href: '/servicii#solution-produse',
       items: [
         { q: 'Cât durează să îmi faceți aplicația?', a: 'Orientativ, 5–8 săptămâni pentru o aplicație web sau un portal și 6–10 săptămâni pentru prima versiune a unui produs SaaS. Un site de prezentare durează 2–3 săptămâni. Termenul exact apare în ofertă.' },
         { q: 'Care e diferența dintre un site și un portal?', a: 'Un site prezintă informații publice. Un portal le dă utilizatorilor conturi și acces la funcții sau materiale, în funcție de rol.' },
@@ -79,7 +79,7 @@ export const FAQ: Record<'ro' | 'en', FaqTopic[]> = {
       ],
     },
     {
-      id: 'securitate', title: 'Audit de securitate', href: '/servicii/consultanta',
+      id: 'securitate', title: 'Audit de securitate', href: '/servicii#solution-consultanta',
       items: [
         { q: 'Auditul îmi garantează că aplicația e sigură?', a: 'Nu. Raportul descrie verificările făcute și problemele găsite în perimetrul și intervalul agreat. Nu este o garanție că aplicația nu are alte vulnerabilități.' },
         { q: 'Ce acord trebuie să vă dau pentru audit?', a: 'Autorizarea pentru sistemele verificate și un perimetru stabilit înainte de începere. Nu testăm sisteme fără autorizare.' },
@@ -94,7 +94,7 @@ export const FAQ: Record<'ro' | 'en', FaqTopic[]> = {
   ],
   en: [
     {
-      id: 'ai', title: 'AI in your business', href: '/servicii/ai',
+      id: 'ai', title: 'AI in your business', href: '/servicii#solution-ai',
       items: [
         { q: 'Do I really need AI, or is it just a trend?', a: 'Not every process needs AI. Steps with clear rules work with plain integrations and automation. We use AI only where a message, a request or a conversation has to be understood. If AI is not worth it for you, we tell you, and the recommendation can be a simpler, cheaper solution without AI.' },
         { q: 'How do I find out whether AI is worth it for my business?', a: 'Through the AI assessment: we analyse 1–2 processes and the data you use and tell you clearly where AI helps, what it costs per month and what to build first. It starts at €499 and takes 1–2 weeks.' },
@@ -129,7 +129,7 @@ export const FAQ: Record<'ro' | 'en', FaqTopic[]> = {
       ],
     },
     {
-      id: 'proiecte', title: 'Websites, applications and SaaS', href: '/servicii/produse',
+      id: 'proiecte', title: 'Websites, applications and SaaS', href: '/servicii#solution-produse',
       items: [
         { q: 'How long will it take to build my application?', a: 'As a guide, 5–8 weeks for a web application or portal and 6–10 weeks for the first version of a SaaS product. A presentation website takes 2–3 weeks. The exact timeline is in the quote.' },
         { q: 'What is the difference between a website and a portal?', a: 'A website presents public information. A portal gives users accounts and access to features or materials based on their role.' },
@@ -153,7 +153,7 @@ export const FAQ: Record<'ro' | 'en', FaqTopic[]> = {
       ],
     },
     {
-      id: 'securitate', title: 'Security audit', href: '/servicii/consultanta',
+      id: 'securitate', title: 'Security audit', href: '/servicii#solution-consultanta',
       items: [
         { q: 'Does the audit guarantee that my application is secure?', a: 'No. The report describes the checks performed and the issues found within the agreed scope and time frame. It is not a guarantee that the application has no other vulnerabilities.' },
         { q: 'What authorisation do you need for an audit?', a: 'Authorisation for the systems we check and a scope agreed before we start. We do not test systems without authorisation.' },

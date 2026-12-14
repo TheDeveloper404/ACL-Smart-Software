@@ -68,5 +68,10 @@ export function packageDetailPath(service: string, pkgId: string): string | unde
  * mereu la începutul paginii, fără ancoră (ancorele între pagini aterizau la mijloc sau sub meniu).
  */
 export function packageHref(service: string, pkg: { id: string }): string {
-  return packagePage(service, pkg.id) ?? packageDetailPath(service, pkg.id) ?? `/servicii/${service}`;
+  return packagePage(service, pkg.id) ?? packageDetailPath(service, pkg.id) ?? solutionHref(service);
+}
+
+/** Categoria pe /servicii (paginile de categorie au fost scoase 2026-12-14): ancora `#solution-<slug>` din ServicesExplorer. */
+export function solutionHref(service: string): string {
+  return `/servicii#solution-${service}`;
 }

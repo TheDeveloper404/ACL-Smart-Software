@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter_Tight } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { ViewTransition } from 'react';
 import '../globals.css';
 import '../rebrand.css';
 import Nav from '@/components/layout/Nav';
@@ -12,6 +13,7 @@ import RouteTransition from '@/components/ui/RouteTransition';
 import ConsentAnalytics from '@/components/layout/ConsentAnalytics';
 import { routing, type AppLocale } from '@/i18n/routing';
 import { BASE, socialMetadata } from '@/lib/seo';
+import { LOCALE_SWITCH_TYPE } from '@/lib/locale-switch';
 
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-grotesk',
@@ -62,6 +64,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+const LOCALE_FADE = { [LOCALE_SWITCH_TYPE]: 'locale-fade', default: 'none' };
+
 export async function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -82,12 +86,15 @@ export default async function RootLayout({ children, params }: { children: React
             din next-intl 4, care altfel aruncă "No messages found" neavând un i18n/request.ts
             care să returneze `messages`. */}
         <NextIntlClientProvider locale={locale} messages={null}>
-            <a href="#main-content" className="skip-link">{locale === 'en' ? 'Skip to content' : 'Sari la conținut'}</a>
-            <Nav />
-            <main id="main-content">
-              <RouteTransition>{children}</RouteTransition>
-            </main>
-            <Footer />
+            {/* Crossfade doar la schimbarea limbii (RO ↔ EN remontează layout-ul); celelalte navigări rămân neschimbate. */}
+            <ViewTransition name="site-shell" share={LOCALE_FADE} enter={LOCALE_FADE} exit={LOCALE_FADE} default="none">
+              <a href="#main-content" className="skip-link">{locale === 'en' ? 'Skip to content' : 'Sari la conținut'}</a>
+              <Nav />
+              <main id="main-content">
+                <RouteTransition>{children}</RouteTransition>
+              </main>
+              <Footer />
+            </ViewTransition>
             <ClientOnly />
             <ConsentAnalytics />
         </NextIntlClientProvider>

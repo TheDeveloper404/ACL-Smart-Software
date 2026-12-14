@@ -51,16 +51,6 @@ test.describe('Pagini detaliu servicii', () => {
     });
   }
 
-  test('/servicii/ai — un singur flux vizibil, celelalte pe taburi', async ({ page }) => {
-    await page.goto('/servicii/ai');
-    const flows = page.locator('.flow-tabs .flow-strip');
-    const tab = page.locator('.flow-tab').nth(1);
-    await expect(page.locator('.flow-tabs .flow-strip:visible')).toHaveCount(1);
-    await expect(flows.first().locator('li')).toHaveCount(3);
-    await tab.click();
-    await expect(tab).toHaveAttribute('aria-selected', 'true');
-    await expect(flows.nth(1)).toBeVisible();
-  });
 });
 
 test.describe('Slug invalid', () => {
@@ -72,32 +62,22 @@ test.describe('Slug invalid', () => {
 });
 
 for (const prefix of ['', '/en']) {
-  // User: "eventual uneste cele doua pagini intr-una, chiar daca sunt mai putine servicii, important e sa fie ce putem livra. Dar cumva sa se deosebeasca ce ineamna integrare API si AI"
-  test('pagina comuna explica API si AI si duce spre servicii si portofoliu ' + (prefix || 'ro'), async ({ page }) => {
+  // User (2026-12-14): paginile de categorie scoase; pachetele sunt pe /servicii, iar adresele vechi duc la ancora categoriei.
+  test('fara pagini de categorie: /servicii are pachetele, adresele vechi redirectioneaza ' + (prefix || 'ro'), async ({ page, request }) => {
     await page.goto(prefix + '/servicii');
     await expect(page.locator('.services-index-card')).toHaveCount(3);
-    await page.locator('#solution-ai .service-detail-link').click();
-    await expect(page).toHaveURL(prefix + '/servicii/ai');
-    await expect(page.locator('h1')).toContainText(prefix ? 'API integrations' : 'Integrări API');
-    await expect(page.locator('.integration-chips li')).toHaveCount(18);
-    await expect(page.locator('.flow-tabs .flow-strip')).toHaveCount(3);
-    // User: "Carduri de pret + tabel comparativ" -> grupurile AI devin etichete pe card.
-    // 2026-12-06: pachetele sunt celule bento; celula mare = Smart Connect (integration).
-    await expect(page.locator('.pkg-card')).toHaveCount(4);
-    await expect(page.locator('.pkg-card').first()).toHaveAttribute('id', 'integration');
-    for (const id of ['integration', 'customer-assistant', 'shop-assistant', 'ai-readiness']) {
-      await expect(page.locator('#' + id)).toBeVisible();
+    await expect(page.locator('.service-detail-link')).toHaveCount(0);
+    for (const slug of ['ai', 'produse', 'consultanta']) {
+      const response = await request.get(prefix + '/servicii/' + slug, { maxRedirects: 0 });
+      expect(response.status()).toBe(308);
+      expect(response.headers().location).toBe(prefix + '/servicii#solution-' + slug);
     }
-    // 2026-12-06: fără proiecte livrate pe paginile de servicii.
-    await expect(page.locator('main a[href*="/portofoliu"]')).toHaveCount(0);
-    await page.locator('.svc-back').click();
-    await expect(page).toHaveURL(prefix + '/servicii');
   });
 
   test('vechea pagina de integrari redirectioneaza permanent ' + (prefix || 'ro'), async ({ request }) => {
     const response = await request.get(prefix + '/servicii/infrastructura', { maxRedirects: 0 });
     expect(response.status()).toBe(308);
-    expect(response.headers().location).toBe(prefix + '/servicii/ai');
+    expect(response.headers().location).toBe(prefix + '/servicii#solution-ai');
   });
 }
 
@@ -109,10 +89,6 @@ for (const prefix of ['', '/en']) {
     await expect(page).toHaveURL(prefix + '/servicii/produse/site-de-prezentare');
     await expect(page.locator('h1')).toHaveText(prefix ? 'Company website' : 'Site de prezentare');
     await expect(page.locator('main form, .pkg-page-hero .split-cta')).toHaveCount(0);
-    await page.goto(prefix + '/servicii/produse');
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await expect(page.locator('.pkg-compare thead th')).toHaveCount(5);
-    await expect(page.locator('.pkg-compare tbody tr')).toHaveCount(8);
     // User (2026-11-24): "scoate linkul de instagram" — în footer rămâne doar LinkedIn.
     await expect(page.locator('footer').getByRole('link', { name: 'Instagram' })).toHaveCount(0);
     await expect(page.locator('footer').getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/company/acl-smartsoftware/');

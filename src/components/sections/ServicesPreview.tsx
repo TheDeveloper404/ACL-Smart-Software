@@ -4,7 +4,7 @@ import { getServices } from '@/data';
 import MotionSurface from '@/components/ui/MotionSurface';
 import ServiceIcon from '@/components/ui/ServiceIcon';
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
-import { offerPrice, packageHref } from '@/lib/offer';
+import { offerPrice, packageHref, solutionHref } from '@/lib/offer';
 
 const NEEDS: Record<'ro' | 'en', Record<string, string>> = {
   ro: {
@@ -50,7 +50,7 @@ export default async function ServicesPreview() {
                 <span className="solution-index">0{index + 1}</span>
               </div>
               <p className="solution-need">{needs[service.slug] ?? service.need}</p>
-              <h3 id={`solution-title-${service.slug}`}><Link href={`/servicii/${service.slug}`}>{service.title}</Link></h3>
+              <h3 id={`solution-title-${service.slug}`}><Link href={solutionHref(service.slug)}>{service.title}</Link></h3>
               <ul className="solution-preview-packages">{service.packages.slice(0, HOME_PACKAGES).map(pkg => <li key={pkg.id}>
                 <Link href={packageHref(service.slug, pkg)}>
                   <span className="solution-preview-pkg-name">{pkg.name}</span>
@@ -58,7 +58,7 @@ export default async function ServicesPreview() {
                   <span className="solution-preview-pkg-price">{offerPrice(pkg.from) ? <>{en ? 'starting from ' : 'începând de la '}<strong>{pkg.from}</strong></> : <strong>{pkg.from}</strong>}</span>
                 </Link>
               </li>)}</ul>
-              <Link href={`/servicii/${service.slug}`} className="solution-preview-link">
+              <Link href={solutionHref(service.slug)} className="solution-preview-link">
                 {en ? `See all ${service.packages.length} packages` : `Vezi toate cele ${service.packages.length} pachete`} <ArrowUpRightIcon size={18} aria-hidden="true" />
               </Link>
             </article>

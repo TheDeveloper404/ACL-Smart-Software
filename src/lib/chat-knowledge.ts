@@ -5,7 +5,7 @@ import { PACKAGE_DETAILS } from '../data/package-details';
 import { getCases, getSteps } from '../data/index';
 import { CONNECT, CONNECT_SLUG } from '../data/connect';
 import { LANDINGS } from '../data/landings';
-import { packageHref } from './offer';
+import { packageHref, solutionHref } from './offer';
 
 // Baza de cunostinte a asistentului AI de pe site: doar continut deja publicat (Smart Connect din `connect.ts`,
 // servicii si pachete din `services.ts` / `services.en.ts`, paginile de pachet din `package-details.ts`,
@@ -40,7 +40,7 @@ export function buildKnowledge(locale: ChatLocale): string {
   lines.push(`  ${en ? 'Steps' : 'Pași'}: ${connect.steps.map(step => step.title).join(' → ')}`);
 
   for (const service of services) {
-    lines.push(`## ${service.title} (${localePath(locale, `/servicii/${service.slug}`)})`);
+    lines.push(`## ${service.title} (${localePath(locale, solutionHref(service.slug))})`);
     lines.push(service.short);
     for (const pkg of service.packages) {
       lines.push(`- ${pkg.name} | ${pkg.from} | ${pkg.duration} | ${localePath(locale, packageHref(service.slug, pkg))}`);

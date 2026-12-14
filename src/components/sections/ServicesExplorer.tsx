@@ -34,7 +34,6 @@ export default function ServicesExplorer({ services, locale }: { services: Servi
       <div className="solution-overview-head">
         <div className="solution-overview-top" aria-hidden="true"><span className="solution-index">0{i + 1}</span><ServiceIcon slug={service.slug} size={48} /></div>
         <div className="solution-overview-copy"><p className="solution-overview-kicker">{service.title}</p><h2>{service.need}</h2><p>{service.short}</p></div>
-        <Link href={'/servicii/' + service.slug} className="text-link service-detail-link">{en ? 'Explore this service' : 'Vezi detaliile'} <ArrowRightIcon size={20} aria-hidden="true" /></Link>
       </div>
       {/* Exemplul ca un singur rând de text, fără cutii, ca să nu se confunde cu cardurile pachetelor (cerere proprietar 2026-12-06). */}
       {flows[service.slug] && <p className="solution-example">

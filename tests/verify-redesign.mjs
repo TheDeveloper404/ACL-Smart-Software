@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const base = process.env.ACL_VERIFY_URL || 'http://localhost:3000';
-const routes = ['', '/despre-noi', '/servicii', '/portofoliu', '/servicii/ai', '/servicii/produse', '/servicii/consultanta', '/politica-confidentialitate', '/termeni', '/cookies'];
+const routes = ['', '/despre-noi', '/servicii', '/portofoliu', '/politica-confidentialitate', '/termeni', '/cookies'];
 const packageCounts = { ai: 4, produse: 5, consultanta: 6 };
 const reports = [];
 function readable(html) {
@@ -180,10 +180,12 @@ async function page(route) {
     assert.match(about, locale === 'en' ? /the same client, two projects/ : /același client, două proiecte/);
     assert.doesNotMatch(about, /studio|independent|În proiectele noastre|In our projects/i);
     assert.match(about, locale === 'en' ? /IT Custom and FlotaPro/ : /IT Custom și FlotaPro/);
+    // 2026-12-14: fără pagini de categorie; pachetele fiecărei categorii sunt pe /servicii.
     for (const [slug, count] of Object.entries(packageCounts)) {
-      assert.equal((texts.get('/servicii/' + slug).match(/class="pkg-card rise"/g) || []).length, count, slug);
+      const section = texts.get('/servicii').split('id="solution-' + slug + '"')[1]?.split('id="solution-')[0] ?? '';
+      assert.equal((section.match(/class="solution-package-name"/g) || []).length, count, slug);
     }
-    assert.match(texts.get('/servicii/ai'), locale === 'en' ? /€379/ : /1\.899 lei/);
+    assert.match(texts.get('/servicii'), locale === 'en' ? /€379/ : /1\.899 lei/);
     assert.match(about, locale === 'en' ? /Who we work with/ : /Cu cine lucrăm/);
     assert.match(about, /industry-map/);
     assert.doesNotMatch(about, /industry-orbit/);
@@ -194,8 +196,7 @@ async function page(route) {
     const glyphs = about.match(/<pre[^>]*class="hero-glyphs"[^>]*>([\s\S]*?)<\/pre>/);
     assert.ok(glyphs);
     assert.match(glyphs[1], /^[01\s]+$/);
-    assert.match(texts.get('/servicii/produse'), locale === 'en' ? /€2,999/ : /14\.999 lei/);
-    assert.match(texts.get('/servicii/ai'), locale === 'en' ? /€379/ : /1\.899 lei/);
+    assert.match(texts.get('/servicii'), locale === 'en' ? /€2,999/ : /14\.999 lei/);
     assert.doesNotMatch(texts.get('/servicii'), /FinOps|Kubernetes|DevOps retainer/);
     assert.match(texts.get('/cookies'), /acl-a11y-v1/);
     if (locale === 'en') {
@@ -203,33 +204,7 @@ async function page(route) {
       assert.match(texts.get('/termeni'), /Terms and conditions/);
       assert.match(texts.get('/cookies'), /Cookie policy/);
     }
-    // User: "eventual uneste cele doua pagini intr-una, chiar daca sunt mai putine servicii, important e sa fie ce putem livra. Dar cumva sa se deosebeasca ce ineamna integrare API si AI"
-    for (const slug of ['ai', 'produse', 'consultanta']) {
-      const backLink = texts.get('/servicii/' + slug).match(/<a\b[^>]*class="svc-back"[^>]*>/)?.[0];
-      assert.ok(backLink?.includes('href="' + prefix + '/servicii"'), 'Back link opens /servicii at the top (2026-12-06)');
-      assert.ok(solutions.includes('href="' + prefix + '/servicii/' + slug + '"'), 'Overview must link to its detail page');
-    }
-    assert.doesNotMatch(solutions, /role="tabpanel"|solution-tab-|servicii\/infrastructura/);
-    const combined = texts.get('/servicii/ai');
-    assert.match(combined, /id="integration-explainer-title"/);
-    assert.ok(combined.indexOf('id="integration"') < combined.indexOf('id="integration-explainer-title"'), 'Show the actual offer before the explanation');
-    // User: "poti face si cele 2 pagini neatinse".
-    for (const slug of ['ai', 'produse', 'consultanta']) {
-      const detail = texts.get('/servicii/' + slug);
-      assert.doesNotMatch(detail, /class="wtb-layout"|class="audience-list"/);
-      assert.equal((detail.match(/class="flow-strip"/g) || []).length, slug === 'ai' ? 3 : 0, slug);
-    }
-    assert.match(texts.get('/servicii/produse'), /id="stack-title"/);
-    assert.match(combined, /class="integration-chips"/);
-    assert.equal((combined.match(/class="flow-strip"/g) || []).length, 3);
-    assert.match(combined, locale === 'en' ? /API integrations and automation/ : /Integrări API și automatizări/);
-    assert.match(combined, locale === 'en' ? /AI assistants/ : /Asistenți AI/);
-    for (const id of ['integration', 'customer-assistant', 'shop-assistant', 'ai-readiness']) assert.ok(combined.includes('id="' + id + '"'));
-    assert.equal((combined.match(/class="pkg-card rise"/g) || []).length, 4);
-    // User: "Carduri de pret + tabel comparativ": tabelul apare doar pe produse.
-    assert.match(texts.get('/servicii/produse'), /class="pkg-compare"/);
-    assert.doesNotMatch(combined + texts.get('/servicii/consultanta'), /class="pkg-compare"/);
-    assert.doesNotMatch(combined, /id="(?:document-processing|automation-agent|ai-assessment|ai-feature)"/);
+    assert.doesNotMatch(solutions, /role="tabpanel"|solution-tab-|servicii\/infrastructura|service-detail-link/);
     for (const project of ['flotapro', 'itcustom']) {
       assert.ok(texts.get('/portofoliu').includes('id="proiect-' + project + '"'));
     }
@@ -238,7 +213,8 @@ async function page(route) {
     for (const old of retiredSlugs) {
       const response = await fetch(base + prefix + '/servicii/' + old, { redirect: 'manual' });
       assert.equal(response.status, 308, 'Permanent redirect: ' + prefix + '/' + old);
-      assert.equal(new URL(response.headers.get('location'), base).pathname, prefix + '/servicii/ai');
+      const location = new URL(response.headers.get('location'), base);
+      assert.equal(location.pathname + location.hash, prefix + '/servicii#solution-ai');
     }
     for (const route of ['/servicii', '/despre-noi', '']) {
       const html = texts.get(route);
@@ -258,8 +234,8 @@ async function page(route) {
   assert.ok(xml.includes('https://acl-smartsoftware.ro/portofoliu'));
   assert.ok(xml.includes('https://acl-smartsoftware.ro/en/portofoliu'));
   assert.ok(!xml.includes('/servicii/infrastructura'));
-  assert.ok(xml.includes('https://acl-smartsoftware.ro/servicii/ai'));
-  assert.ok(xml.includes('https://acl-smartsoftware.ro/en/servicii/ai'));
+  assert.ok(!xml.includes('https://acl-smartsoftware.ro/servicii/ai<'));
+  assert.ok(xml.includes('https://acl-smartsoftware.ro/servicii/ai/evaluare-ai'));
   assert.doesNotMatch(xml, /\/ghiduri/);
   const formerGuides = {
     '': '/servicii',

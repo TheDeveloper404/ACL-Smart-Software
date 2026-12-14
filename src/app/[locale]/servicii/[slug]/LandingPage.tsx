@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { getServiceBySlug } from '@/data';
-import { offerPrice, offerPriceFields, packageHref, packagePage } from '@/lib/offer';
+import { offerPrice, offerPriceFields, packageHref, packagePage, solutionHref } from '@/lib/offer';
 import type { Landing, ServicePackage } from '@/types';
 import Contact from '@/components/sections/Contact';
 import QuoteButton from '@/components/ui/QuoteButton';
@@ -61,7 +61,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
         <div className="grid-bg" aria-hidden="true" />
         <GlyphField />
         <div className="wrap">
-          <Link href={`/servicii/${landing.hub}`} className="svc-back">← {hub?.title ?? 'Soluții'}</Link>
+          <Link href={solutionHref(landing.hub)} className="svc-back">← {hub?.title ?? 'Soluții'}</Link>
           <div className="svc-hero-grid">
             <div>
               <p className="eyebrow">{landing.eyebrow}</p>

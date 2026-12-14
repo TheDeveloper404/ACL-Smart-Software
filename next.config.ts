@@ -68,8 +68,13 @@ const nextConfig: NextConfig = {
         { guide: '/cat-costa-mentenanta-unei-aplicatii-web', path: '/servicii/consultanta/mentenanta' },
         { guide: '/aplicatie-facuta-cu-ai-este-sigura', path: '/servicii/consultanta/verificare-aplicatie-ai' },
       ].map(({ guide, path }) => ({ source: `/ghiduri${guide}`, destination: path, permanent: true })),
-      { source: '/servicii/infrastructura', destination: '/servicii/ai', permanent: true },
-      { source: '/en/servicii/infrastructura', destination: '/en/servicii/ai', permanent: true },
+      // Paginile de categorie au fost scoase (proprietar, 2026-12-14): pachetele sunt pe /servicii, fiecare categorie cu ancora ei.
+      ...['ai', 'produse', 'consultanta'].flatMap(slug => [
+        { source: `/servicii/${slug}`, destination: `/servicii#solution-${slug}`, permanent: true },
+        { source: `/en/servicii/${slug}`, destination: `/en/servicii#solution-${slug}`, permanent: true },
+      ]),
+      { source: '/servicii/infrastructura', destination: '/servicii#solution-ai', permanent: true },
+      { source: '/en/servicii/infrastructura', destination: '/en/servicii#solution-ai', permanent: true },
       // Restructurare servicii: 8 pagini individuale → 4 arii cu pachete productizate.
       // Vechile slug-uri rămân în indexul Google; le pliem 301 spre aria corespunzătoare
       // (RO neprefixat + varianta /en).
@@ -79,8 +84,8 @@ const nextConfig: NextConfig = {
         { from: 'cloud-devops', to: 'ai' },
         { from: 'consultanta-it', to: 'consultanta' },
       ].flatMap(({ from, to }) => [
-        { source: `/servicii/${from}`, destination: `/servicii/${to}`, permanent: true },
-        { source: `/en/servicii/${from}`, destination: `/en/servicii/${to}`, permanent: true },
+        { source: `/servicii/${from}`, destination: `/servicii#solution-${to}`, permanent: true },
+        { source: `/en/servicii/${from}`, destination: `/en/servicii#solution-${to}`, permanent: true },
       ]),
       // Slug-uri istorice redevenite pagini RO dedicate (src/data/landings.ts). `aplicatii-web`
       // are aceeași intenție ca `software-custom`. Landing-urile sunt doar RO: variantele /en
@@ -91,7 +96,7 @@ const nextConfig: NextConfig = {
         { from: 'aplicatii-web', to: 'produse' },
         { from: 'integrari-api', to: 'ai' },
         { from: 'mentenanta-suport', to: 'consultanta' },
-      ].map(({ from, to }) => ({ source: `/en/servicii/${from}`, destination: `/en/servicii/${to}`, permanent: true })),
+      ].map(({ from, to }) => ({ source: `/en/servicii/${from}`, destination: `/en/servicii#solution-${to}`, permanent: true })),
     ];
   },
 };

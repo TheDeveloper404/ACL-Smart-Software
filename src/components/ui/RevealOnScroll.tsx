@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import { isLocaleSwitching } from '@/lib/locale-switch';
 
 interface RevealOnScrollProps {
   children: ReactNode;
@@ -17,6 +18,8 @@ export default function RevealOnScroll({ children, className = '' }: RevealOnScr
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          // După schimbarea limbii, secțiunea era deja pe ecran: apare direct, fără animație.
+          if (isLocaleSwitching()) el.classList.add('is-instant');
           el.classList.add('in');
           io.disconnect();
         }

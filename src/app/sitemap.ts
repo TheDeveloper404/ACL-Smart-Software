@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bilingualEntry('/portofoliu', { changeFrequency: 'monthly', priority: 0.8 }),
     ...bilingualEntry('/intrebari-frecvente', { changeFrequency: 'monthly', priority: 0.7 }, CONTENT_UPDATE),
     ...bilingualEntry(`/servicii/${CONNECT_SLUG}`, { changeFrequency: 'monthly', priority: 0.9 }, CONTENT_UPDATE),
-    ...SERVICES.flatMap((s) => bilingualEntry(`/servicii/${s.slug}`, { changeFrequency: 'monthly', priority: 0.85 }, CONTENT_UPDATE)),
+    // Paginile de categorie au fost scoase (2026-12-14); /servicii/<categorie> redirecționează la /servicii#solution-<categorie>.
     // Paginile separate ale pachetelor (2026-12-06); `integration` are /servicii/connect.
     ...SERVICES.flatMap((s) => s.packages.flatMap(pkg => {
       const path = packageDetailPath(s.slug, pkg.id);

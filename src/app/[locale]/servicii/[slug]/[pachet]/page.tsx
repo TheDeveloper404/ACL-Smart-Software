@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { SERVICES, getServiceBySlug } from '@/data';
 import { PACKAGE_DETAILS, PACKAGE_SLUGS, PACKAGES_WITH_SUPPORT } from '@/data/package-details';
 import { PACKAGE_SUPPORT } from '@/data/package-guidance';
-import { offerPrice, offerPriceFields, packageDetailPath, packageTitle } from '@/lib/offer';
+import { offerPrice, offerPriceFields, packageDetailPath, packageTitle, solutionHref } from '@/lib/offer';
 import { BASE, ORG_ID, ORGANIZATION_NODE, breadcrumbJsonLd, localeAlternates, localePath, socialMetadata } from '@/lib/seo';
 import Contact from '@/components/sections/Contact';
 import ContactStrip from '@/components/sections/ContactStrip';
@@ -66,7 +66,6 @@ export default async function PackagePage({ params }: Props) {
       breadcrumbJsonLd([
         { name: en ? 'Home' : 'Acasă', path: localePath(locale, '/') },
         { name: en ? 'Solutions' : 'Soluții', path: localePath(locale, '/servicii') },
-        { name: service.title, path: localePath(locale, `/servicii/${slug}`) },
         { name: pkg.name, path: localePath(locale, `/servicii/${slug}/${pachet}`) },
       ]),
     ],
@@ -74,15 +73,16 @@ export default async function PackagePage({ params }: Props) {
 
   return <div className="service-detail-page svc-compact pkg-page">
     <JsonLd data={jsonLd} />
-    <PackageHero locale={locale} back={{ href: `/servicii/${slug}`, label: service.title }}
+    <PackageHero locale={locale} back={{ href: solutionHref(slug), label: service.title }}
       kicker={service.need} title={pkg.name} intro={detail.intro} price={hasPublishedPrice ? pkg.from : undefined}
       duration={pkg.duration} scope={{ label: 'Model', value: pkg.model }} note={pkg.priceNote}>
       {!hasPublishedPrice && <QuoteButton pkg={pkg.name} className="split-cta" service={slug}>{en ? 'Request a quote' : 'Cere ofertă'}</QuoteButton>}
     </PackageHero>
 
-    <PackageSummary pkgId={pkg.id} locale={locale} title={detail.outcomeTitle}
+    <PackageSummary pkgId={pkg.id} locale={locale} title={detail.outcomeTitle} showTitle={false}
       includes={pkg.includes} excludes={detail.excludes} forWho={detail.forWho}
-      support={PACKAGES_WITH_SUPPORT.has(pkg.id) ? PACKAGE_SUPPORT[en ? 'en' : 'ro'] : undefined} />
+      support={PACKAGES_WITH_SUPPORT.has(pkg.id) ? PACKAGE_SUPPORT[en ? 'en' : 'ro'] : undefined}
+      price={hasPublishedPrice ? pkg.from : undefined} />
 
     <PackageTimeline locale={locale} steps={detail.steps} />
 

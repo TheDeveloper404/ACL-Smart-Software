@@ -23,9 +23,9 @@ export default function Footer() {
   ];
   const solutions = [
     { href: '/servicii/connect', label: 'Smart Connect' },
-    { href: '/servicii/ai', label: en ? 'API integrations and AI assistants' : 'Integrări API și asistenți AI' },
-    { href: '/servicii/produse', label: en ? 'Websites, portals and SaaS' : 'Site-uri, portaluri și SaaS' },
-    { href: '/servicii/consultanta', label: en ? 'Consultation, audit and maintenance' : 'Consultanță, audit și mentenanță' },
+    { href: '/servicii#solution-ai', label: en ? 'API integrations and AI assistants' : 'Integrări API și asistenți AI' },
+    { href: '/servicii#solution-produse', label: en ? 'Websites, portals and SaaS' : 'Site-uri, portaluri și SaaS' },
+    { href: '/servicii#solution-consultanta', label: en ? 'Consultation, audit and maintenance' : 'Consultanță, audit și mentenanță' },
     // Landing-urile există doar în RO; aici primesc link intern de pe fiecare pagină.
     // Scrise direct, ca footerul (componentă client) să nu încarce datele din landings.ts.
     ...(en ? [] : [

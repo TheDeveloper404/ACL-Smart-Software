@@ -126,6 +126,8 @@ export interface ConnectContent {
   /** `manual` = ce face clientul azi, de mână; `steps` = același proces conectat. */
   processes: { title: string; manual: string; steps: { tool: string; text: string }[] }[];
   includes: string[];
+  /** „Te regăsești?”: cui îi folosește Smart Connect (proprietar, 2026-12-14). */
+  forWho: string[];
   support: string;
   excludes: string[];
   steps: { title: string; text: string }[];

@@ -238,16 +238,14 @@ export const SERVICES: Service[] = [
         "name": "Verificare aplicație făcută cu AI",
         "from": "999 lei",
         "duration": "2–3 zile lucrătoare",
-        "model": "Verificare fixă, fără acces la producție",
+        "model": "Verificare fixă, fără acces la aplicația live",
         "includes": [
-          "Chei și parole lăsate în cod sau vizibile în browser",
-          "Reguli de acces la baza de date: un client poate vedea datele altui client?",
-          "Conturi și roluri: cine are voie să vadă și să modifice ce",
-          "Plăți și date personale (GDPR)",
-          "Backup: ce se întâmplă dacă aplicația pică sau se șterg date",
-          "Costuri lunare care cresc odată cu utilizatorii: consum AI și găzduire"
+          "Un verdict clar: gata de lansare, de reparat înainte sau riscant",
+          "Datele clienților",
+          "Conturi și plăți",
+          "Costuri și copii de siguranță"
         ],
-        "deliverable": "O listă cu problemele găsite, ordonate după gravitate, și ce recomandăm să repari mai întâi.",
+        "deliverable": "Afli dacă aplicația e gata de lansare și ce repari întâi.",
         "priceNote": "De la 999 lei pentru verificarea aplicației. Remedierea se ofertează separat; dacă alegi apoi auditul complet sau remedierea, suma se scade din ofertă."
       },
       {

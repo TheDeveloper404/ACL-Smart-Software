@@ -57,6 +57,11 @@ export const CONNECT: Record<'ro' | 'en', ConnectContent> = {
       'Un asistent AI, doar în pașii în care chiar ajută',
       'Verificarea de securitate a integrării: accesuri, chei și datele transmise',
     ],
+    forWho: [
+      'Firme care copiază de mână datele dintr-o aplicație în alta',
+      'Afaceri care fac o factură sau o ofertă după fiecare plată ori cerere',
+      'Magazine care trimit comenzile la curier de mână',
+    ],
     support: 'Un an de suport gratuit pentru utilizare și remedierea erorilor',
     excludes: [
       'Peste 3 aplicații sau mai mult de un proces primesc o ofertă separată.',
@@ -126,6 +131,11 @@ export const CONNECT: Record<'ro' | 'en', ConnectContent> = {
       'The applications connected in the agreed workflow',
       'An AI assistant, only in the steps where it actually helps',
       'A security check of the integration: access, keys and transferred data',
+    ],
+    forWho: [
+      'Businesses that copy data from one app to another by hand',
+      'Businesses that issue an invoice or a quote after every payment or request',
+      'Stores that send orders to the courier by hand',
     ],
     support: 'One year of free support for usage help and bug fixes',
     excludes: [
