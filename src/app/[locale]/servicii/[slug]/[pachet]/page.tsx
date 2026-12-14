@@ -1,25 +1,18 @@
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { Link } from '@/i18n/navigation';
 import { SERVICES, getServiceBySlug } from '@/data';
 import { PACKAGE_DETAILS, PACKAGE_SLUGS, PACKAGES_WITH_SUPPORT } from '@/data/package-details';
-import { offerPrice, packageDetailPath } from '@/lib/offer';
+import { PACKAGE_SUPPORT } from '@/data/package-guidance';
+import { offerPrice, offerPriceFields, packageDetailPath, packageTitle } from '@/lib/offer';
 import { BASE, ORG_ID, ORGANIZATION_NODE, breadcrumbJsonLd, localeAlternates, localePath, socialMetadata } from '@/lib/seo';
 import Contact from '@/components/sections/Contact';
+import ContactStrip from '@/components/sections/ContactStrip';
 import QuoteButton from '@/components/ui/QuoteButton';
-import GlyphField from '@/components/ui/GlyphField';
 import JsonLd from '@/components/seo/JsonLd';
-import PackageCompare from './PackageCompare';
-import { XIcon } from '@phosphor-icons/react/dist/ssr/X';
-import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check';
-import { ArrowRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowRight';
-import { BuildingsIcon } from '@phosphor-icons/react/dist/ssr/Buildings';
-import { UsersThreeIcon } from '@phosphor-icons/react/dist/ssr/UsersThree';
-import { TargetIcon } from '@phosphor-icons/react/dist/ssr/Target';
-
-// Iconițe generice pentru „Pentru cine este” (firme, echipe, obiectiv), în ordine.
-const WHO_ICONS = [BuildingsIcon, UsersThreeIcon, TargetIcon];
+import PackageHero from '../PackageHero';
+import PackageSummary from '../PackageSummary';
+import PackageTimeline from '../PackageTimeline';
 
 type Props = { params: Promise<{ locale: string; slug: string; pachet: string }> };
 
@@ -41,11 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return {};
   const path = `/servicii/${slug}/${pachet}`;
   const { seo } = found.detail;
+  const title = packageTitle(seo.title, found.pkg.name, found.pkg.from, locale === 'en');
   return {
-    title: { absolute: `${seo.title} | ACL Smart Software` },
+    title: { absolute: title },
     description: seo.description,
     alternates: localeAlternates(path, locale),
-    ...socialMetadata(locale, `${seo.title} — ACL Smart Software`, seo.description, path),
+    ...socialMetadata(locale, title, seo.description, path),
   };
 }
 
@@ -56,8 +50,7 @@ export default async function PackagePage({ params }: Props) {
   if (!found) notFound();
   const { service, pkg, detail } = found;
   const en = locale === 'en';
-  const price = offerPrice(pkg.from);
-  const story = service.problems.find(item => item.pkg === pkg.id);
+  const hasPublishedPrice = offerPrice(pkg.from) !== undefined;
   const url = `${BASE}${localePath(locale, packageDetailPath(slug, pkg.id)!)}`;
 
   const jsonLd = {
@@ -68,7 +61,7 @@ export default async function PackagePage({ params }: Props) {
         '@type': 'Service', '@id': `${url}#service`, name: pkg.name, description: detail.intro, url,
         serviceType: pkg.name, provider: { '@id': ORG_ID }, areaServed: { '@type': 'Country', name: en ? 'Romania' : 'România' },
         // Prețul apare doar pentru pachetele cu sumă publicată; „Cere ofertă” nu primește preț gol.
-        offers: { '@type': 'Offer', name: pkg.name, url, ...(price ? { priceCurrency: 'EUR', price } : {}) },
+        offers: { '@type': 'Offer', name: pkg.name, url, ...offerPriceFields(pkg.from) },
       },
       breadcrumbJsonLd([
         { name: en ? 'Home' : 'Acasă', path: localePath(locale, '/') },
@@ -81,57 +74,19 @@ export default async function PackagePage({ params }: Props) {
 
   return <div className="service-detail-page svc-compact pkg-page">
     <JsonLd data={jsonLd} />
-    <header className="svc-detail-hero pkg-page-hero">
-      <GlyphField />
-      <div className="wrap">
-        <Link href={`/servicii/${slug}`} className="svc-back">← {service.title}</Link>
-        <p className="pkg-page-kicker">{service.need}</p>
-        <h1>{pkg.name}</h1>
-        <p className="pkg-page-intro">{detail.intro}</p>
-        <dl className="pkg-page-facts">
-          {price && <div><dt>{en ? 'Price' : 'Preț'}</dt><dd>{en ? 'from ' : 'de la '}<strong>{pkg.from}</strong></dd></div>}
-          <div><dt>{en ? 'Timeline' : 'Durată'}</dt><dd>{pkg.duration}</dd></div>
-          <div><dt>{en ? 'Model' : 'Model'}</dt><dd>{pkg.model}</dd></div>
-        </dl>
-        <QuoteButton pkg={pkg.name} className="split-cta" service={slug}>{en ? 'Request a quote' : 'Cere ofertă'}</QuoteButton>
-        <p className="svc-price-note">{pkg.priceNote}</p>
-      </div>
-    </header>
+    <PackageHero locale={locale} back={{ href: `/servicii/${slug}`, label: service.title }}
+      kicker={service.need} title={pkg.name} intro={detail.intro} price={hasPublishedPrice ? pkg.from : undefined}
+      duration={pkg.duration} scope={{ label: 'Model', value: pkg.model }} note={pkg.priceNote}>
+      {!hasPublishedPrice && <QuoteButton pkg={pkg.name} className="split-cta" service={slug}>{en ? 'Request a quote' : 'Cere ofertă'}</QuoteButton>}
+    </PackageHero>
 
-    {/* Secțiunile de sub hero, ca un traseu vizual: problemă → soluție, pentru cine, ce primești, pași (cerere proprietar 2026-12-07). */}
-    {story && <section className="pkg-page-section"><div className="wrap">
-      <p className="pkg-flow-eyebrow">{en ? 'The problem → the solution' : 'Problema → soluția'}</p>
-      <div className="pkg-flow">
-        <div className="pkg-flow-card is-before">
-          <p className="pkg-flow-tag"><span className="pkg-flow-icon" aria-hidden="true"><XIcon size={14} weight="bold" /></span>{en ? 'Today' : 'Azi'}</p>
-          <p className="pkg-flow-text">{story.before}</p>
-        </div>
-        <span className="pkg-flow-arrow" aria-hidden="true"><ArrowRightIcon size={20} /></span>
-        <div className="pkg-flow-card is-after">
-          <p className="pkg-flow-tag"><span className="pkg-flow-icon" aria-hidden="true"><CheckIcon size={14} weight="bold" /></span>{en ? 'With ACL' : 'Cu ACL'}</p>
-          <p className="pkg-flow-text">{story.after}</p>
-          <p className="pkg-flow-get"><span>{en ? 'You get' : 'Primești'}</span>{pkg.deliverable}</p>
-        </div>
-      </div>
-    </div></section>}
+    <PackageSummary pkgId={pkg.id} locale={locale} title={detail.outcomeTitle}
+      includes={pkg.includes} excludes={detail.excludes} forWho={detail.forWho}
+      support={PACKAGES_WITH_SUPPORT.has(pkg.id) ? PACKAGE_SUPPORT[en ? 'en' : 'ro'] : undefined} />
 
-    <section className="pkg-page-section"><div className="wrap">
-      <h2 className="pkg-page-title">{en ? 'Who it is for' : 'Pentru cine este'}</h2>
-      <ul className="pkg-who">{detail.forWho.map((item, i) => {
-        const Icon = WHO_ICONS[i % WHO_ICONS.length];
-        return <li key={item}><span className="pkg-who-icon" aria-hidden="true"><Icon size={24} weight="light" /></span><span>{item}</span></li>;
-      })}</ul>
-    </div></section>
+    <PackageTimeline locale={locale} steps={detail.steps} />
 
-    <PackageCompare includes={pkg.includes} excludes={detail.excludes} support={PACKAGES_WITH_SUPPORT.has(pkg.id)} locale={locale} />
-
-    <section className="pkg-page-section"><div className="wrap">
-      <h2 className="pkg-page-title">{en ? 'How it works' : 'Cum decurge'}</h2>
-      <ol className="pkg-timeline">{detail.steps.map((step, i) => <li key={step.title}>
-        <span className="pkg-timeline-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p>
-      </li>)}</ol>
-    </div></section>
-
-    <Contact idx={null} />
+    {!hasPublishedPrice && <Contact idx={null} />}
+    <ContactStrip />
   </div>;
 }

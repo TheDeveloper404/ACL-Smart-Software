@@ -7,7 +7,7 @@ export interface ServicePackage {
   /** Slug local, unic în cadrul ariei — folosit ca ancoră (#) și cheie de listă. */
   id: string;
   name: string;
-  /** Preț de pornire formatat, ex. „€3.500", „€500 / lună", sau „La ofertă". */
+  /** Preț de pornire formatat: RO în lei („13.999 lei”, „1.750 lei / lună”), EN în euro („€2,799”), sau „Cere ofertă” / „Request a quote”. */
   from: string;
   /** Explains the starting scope or why a tailored quote is required. */
   priceNote: string;
@@ -46,6 +46,7 @@ export interface Service {
 /** Conținutul paginii separate a unui pachet (`/servicii/<categorie>/<slug>`). */
 export interface PackageDetail {
   intro: string;
+  outcomeTitle?: string;
   forWho: string[];
   steps: { title: string; text: string }[];
   excludes: string[];
@@ -116,7 +117,7 @@ export interface ConnectContent {
   title: string;
   tagline: string;
   intro: string;
-  /** Afișat în locul prețului; fără sumă (decizie proprietar). */
+  /** Prețul de pornire afișat, în moneda localei. */
   price: string;
   term: string;
   limit: string;
@@ -125,6 +126,7 @@ export interface ConnectContent {
   /** `manual` = ce face clientul azi, de mână; `steps` = același proces conectat. */
   processes: { title: string; manual: string; steps: { tool: string; text: string }[] }[];
   includes: string[];
+  support: string;
   excludes: string[];
   steps: { title: string; text: string }[];
   seo: { title: string; description: string };

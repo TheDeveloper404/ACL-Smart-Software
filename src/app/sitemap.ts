@@ -6,9 +6,9 @@ import { BASE } from '@/lib/seo';
 import { packageDetailPath } from '@/lib/offer';
 
 const SITE_LAUNCH = new Date('2026-10-20');
-// Ultima modificare de conținut (2026-12-07): meta AI/local, industrii, Smart Connect „Azi / Cu Smart Connect”,
-// pachetul „Migrare de date”, secțiunile vizuale ale pachetelor, FAQ mutat pe pagina dedicată.
-const CONTENT_UPDATE = new Date('2026-12-07');
+// Ultima modificare de conținut (2026-12-14): prețuri în lei, pachete noi și prețuri pentru toate pachetele
+// (în afară de MVP), întrebări pe pagina pachetului, banda pentru aplicațiile făcute cu AI, Despre noi cu fondatorul.
+const CONTENT_UPDATE = new Date('2026-12-14');
 
 /**
  * Pentru fiecare path tradus (RO + EN), generăm DOUĂ intrări — una per limbă — fiecare cu

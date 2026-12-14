@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { BOOKING_URL } from '@/lib/booking';
 import { useLocale } from 'next-intl';
 import MotionSurface from '@/components/ui/MotionSurface';
 import { Link } from '@/i18n/navigation';
@@ -26,10 +27,10 @@ const COPY = {
     eyebrow: 'Spune-ne despre proiect', h2: <>Hai să <em>vorbim</em>.</>,
     intro: 'Ai o idee, un proces de automatizat sau o aplicație de îmbunătățit? Spune-ne ce vrei să rezolvi. Răspundem în 24 de ore lucrătoare.',
     formTitle: 'Povestește-ne despre proiect', formNote: 'Câteva detalii sunt suficiente pentru a începe discuția.',
-    email: 'Email', phone: 'Telefon',
+    email: 'Email', call: 'Apel online', callLink: 'Programează un apel',
     name: 'Nume', namePh: 'Andrei Popescu', emailPh: 'andrei@firma.ro',
     company: 'Companie', companyPh: 'Numele firmei (opțional)',
-    budget: 'Buget estimat', budgets: ['Sub 1.200 €', '1.200–2.500 €', '2.500–5.000 €', '5.000–10.000 €', '10.000+ €', 'Discutăm'],
+    budget: 'Buget estimat', budgets: ['Sub 6.000 lei', '6.000–12.500 lei', '12.500–25.000 lei', '25.000–50.000 lei', '50.000+ lei', 'Discutăm'],
     interest: 'Pachet ales', clearInterest: 'Șterge pachetul ales',
     message: 'Despre proiect', messagePh: 'Ce vrei să construiești? Care e problema reală?',
     hint: '↵ Răspuns în 24h', submit: 'Trimite mesaj',
@@ -41,7 +42,7 @@ const COPY = {
     eyebrow: 'Tell us about your project', h2: <>Let’s <em>talk</em>.</>,
     intro: 'Have an idea, a process to automate or an application to improve? Tell us what you need to solve. We reply within 24 business hours.',
     formTitle: 'Tell us about your project', formNote: 'A few details are enough to start the conversation.',
-    email: 'Email', phone: 'Phone',
+    email: 'Email', call: 'Online call', callLink: 'Book a call',
     name: 'Name', namePh: 'John Smith', emailPh: 'john@company.com',
     company: 'Company', companyPh: 'Company name (optional)',
     budget: 'Estimated budget', budgets: ['Under €1,200', '€1,200–2,500', '€2,500–5,000', '€5,000–10,000', '€10,000+', 'Let’s discuss'],
@@ -179,8 +180,8 @@ export default function Contact({ idx = 'CONTACT' }: { idx?: string | null }) {
                 <dd><a href="mailto:office@acl-smartsoftware.ro">office@acl-smartsoftware.ro<ArrowUpRightIcon size={18} aria-hidden="true" /></a></dd>
               </div>
               <div>
-                <dt>{t.phone}</dt>
-                <dd><a href="tel:+40758154490">0758 154 490<ArrowUpRightIcon size={18} aria-hidden="true" /></a></dd>
+                <dt>{t.call}</dt>
+                <dd><a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="contact-book-link">{t.callLink}<ArrowUpRightIcon size={18} aria-hidden="true" /></a></dd>
               </div>
             </dl></div>
           </form>

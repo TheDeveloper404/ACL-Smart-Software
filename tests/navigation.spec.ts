@@ -18,6 +18,16 @@ test.describe('Navigare desktop', () => {
     await expect(page).toHaveURL('/');
   });
 
+  test('Acasă apare înainte de Despre noi și duce la homepage', async ({ page }) => {
+    await page.goto('/despre-noi');
+    const links = page.locator('.nav-links').getByRole('link');
+    await expect(links.nth(0)).toHaveAccessibleName('Acasă');
+    await expect(links.nth(1)).toHaveAccessibleName('Despre noi');
+    await links.nth(0).click();
+    await expect(page).toHaveURL('/');
+    await expect(links.nth(0)).toHaveClass('is-active');
+  });
+
   for (const link of NAV_LINKS) {
     test(`link "${link.label}" duce la ${link.href}`, async ({ page }) => {
       await page.click(`nav a[href="${link.href}"]`);

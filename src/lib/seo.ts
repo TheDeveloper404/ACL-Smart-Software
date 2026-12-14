@@ -4,6 +4,9 @@ export const BASE = 'https://acl-smartsoftware.ro';
 
 export const ORG_ID = `${BASE}/#organization`;
 
+/** Profilul Google al firmei (Maps CID): link stabil, fără parametri de sesiune sau de urmărire. Folosit în `sameAs` și la recenzii. */
+export const GOOGLE_PROFILE_URL = 'https://maps.google.com/?cid=8923279300927910444';
+
 /**
  * Nod Organization minimal, de inclus în graful FIECĂREI pagini care îl referențiază.
  *

@@ -5,7 +5,7 @@ import ContactStrip from '@/components/sections/ContactStrip';
 import ClientReviews from '@/components/sections/ClientReviews';
 import MotionSurface from '@/components/ui/MotionSurface';
 import JsonLd from '@/components/seo/JsonLd';
-import { breadcrumbDocument, localeAlternates, localePath, socialMetadata } from '@/lib/seo';
+import { breadcrumbDocument, GOOGLE_PROFILE_URL, localeAlternates, localePath, socialMetadata } from '@/lib/seo';
 import { REVIEWS } from '@/data/reviews';
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr/ArrowUpRight';
 import { ChatCircleTextIcon } from '@phosphor-icons/react/dist/ssr/ChatCircleText';
@@ -25,7 +25,7 @@ const COPY = {
     idx: 'DESPRE NOI', hero: <>Spunem ce construim.<br /><em>Și construim ce spunem.</em></>,
     sub: 'ACL Smart Software construiește aplicații, integrează AI și automatizează procese pentru firme. Discuți direct cu cine scrie codul, de la prima idee până după lansare.',
     storyLabel: 'Cine suntem', storyTitle: <>Lucrăm aproape<br />de <em>problema ta.</em></>,
-    story: ["ACL Smart Software ajută companiile să își eficientizeze operațiunile prin aplicații web, portaluri, produse SaaS și automatizări bazate pe AI.","Dezvoltăm software adaptat fluxurilor tale reale și integrăm inteligența artificială acolo unde aduce valoare concretă: mai puțină muncă manuală, procese mai rapide și productivitate mai bună.","Punem accent pe transparență la fiecare pas: pornim de la problema reală, stabilim clar funcționalitățile și bugetul, îți arătăm progresul pe parcurs și, la final, îți predăm integral codul, accesurile și ghidul de administrare."],
+    story: ["ACL Smart Software ajută companiile să își eficientizeze operațiunile prin aplicații web, portaluri, produse SaaS și automatizări bazate pe AI.","Sunt Liviu, fondatorul ACL Smart Software. Am peste 7 ani de experiență în dezvoltarea software: proiectez arhitectura aplicațiilor, scriu codul și le duc până în producție. Lucrezi direct cu mine, de la prima discuție până după lansare.","Dezvolt software adaptat fluxurilor tale reale și integrez inteligența artificială acolo unde aduce valoare concretă: mai puțină muncă manuală, procese mai rapide și productivitate mai bună.","Pun accent pe transparență la fiecare pas: pornesc de la problema reală, stabilim împreună funcționalitățile și bugetul, îți arăt progresul pe parcurs și, la final, îți predau integral codul, accesurile și ghidul de administrare."],
     workTitle: 'Cu cine lucrăm', workIntro: 'Lucrăm cu persoane fizice și juridice. Proiectele noastre includ companii, organizații și instituții din aceste domenii:', industries: ['Construcții', 'Educație', 'Transport', 'Servicii IT', 'Medical', 'Instituții publice'],
     principlesLabel: 'Colaborarea, explicată', principlesTitle: <>Ce înseamnă asta<br /><em>pentru tine.</em></>,
     principles: [
@@ -40,7 +40,7 @@ const COPY = {
     idx: 'ABOUT US', hero: <>We say what we build.<br /><em>And we build what we say.</em></>,
     sub: 'ACL Smart Software builds applications, integrates AI and automates processes for businesses. You talk directly to the person who writes the code, from the first idea to after launch.',
     storyLabel: 'Who we are', storyTitle: <>Close to the problem<br /><em>you need to solve.</em></>,
-    story: ["ACL Smart Software helps businesses streamline their operations through web applications, portals, SaaS products and AI-powered automation.","We build software around your real workflows and integrate artificial intelligence where it adds concrete value: less manual work, faster processes and better productivity.","We focus on transparency at every step: we start from the real problem, clearly agree on features and budget, show you progress along the way and, at the end, hand over all the code, access and the administration guide."],
+    story: ["ACL Smart Software helps businesses streamline their operations through web applications, portals, SaaS products and AI-powered automation.","I am Liviu, the founder of ACL Smart Software. I have more than 7 years of experience in software development: I design the application architecture, write the code and take it all the way to production. You work directly with me, from the first conversation until after launch.","I build software around your real workflows and integrate artificial intelligence where it adds concrete value: less manual work, faster processes and better productivity.","I focus on transparency at every step: I start from the real problem, we agree together on features and budget, I show you progress along the way and, at the end, I hand over all the code, access and the administration guide."],
     workTitle: 'Who we work with', workIntro: 'We work with individuals and legal entities. Our projects include businesses, organisations and institutions in these fields:', industries: ['Construction', 'Education', 'Transport', 'IT services', 'Healthcare', 'Public institutions'],
     principlesLabel: 'Working together, explained', principlesTitle: <>What this means<br /><em>for you.</em></>,
     principles: [
@@ -105,7 +105,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </article>; })}</MotionSurface>
     </div></section>
     <section className="section reviews-section"><div className="wrap">
-      <div className="section-heading"><div><p className="eyebrow">{t.reviewLabel}</p><h2>{t.reviewTitle}</h2></div></div>
+      <div className="section-heading"><div><p className="eyebrow">{t.reviewLabel}</p><h2>{t.reviewTitle}</h2></div>
+        {/* Link spre recenziile de pe profilul Google (proprietar, 2026-12-14). Fără notă sau număr scris de mână: s-ar învechi. */}
+        <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="text-link">{locale === 'en' ? 'Our reviews on Google' : 'Recenziile noastre pe Google'}<ArrowUpRightIcon size={18} aria-hidden="true" /></a></div>
       <ClientReviews reviews={REVIEWS[locale === 'en' ? 'en' : 'ro']} locale={locale} />
     </div></section>
     <ContactStrip />

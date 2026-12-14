@@ -3,6 +3,7 @@
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
 import { Fragment, useState, useEffect, useRef } from 'react';
+import SantaHat from '@/components/ui/SantaHat';
 
 // `raw: true` = ancoră `<a>` simplă în loc de `Link` din i18n/navigation (pentru rute care
 // nu au variantă de locale). Momentan nefolosit, dar păstrat pentru rute RO-only viitoare.
@@ -57,6 +58,14 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  // Fundalul care urmărește linkul de sub mouse (desktop). `jump` = prima apariție, fără alunecare din poziția veche.
+  const [pill, setPill] = useState({ x: 0, y: 0, w: 0, h: 0, on: false, jump: true });
+  const movePill = (event: React.PointerEvent<HTMLAnchorElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const link = event.currentTarget;
+    setPill(prev => ({ x: link.offsetLeft, y: link.offsetTop, w: link.offsetWidth, h: link.offsetHeight, on: true, jump: !prev.on }));
+  };
+  const hidePill = () => setPill(prev => ({ ...prev, on: false }));
 
   // Meniul mobil se închide abia când pagina nouă e afișată (s-a schimbat ruta sau limba), nu la tap:
   // închis la tap, lăsa vizibilă pagina veche până se încărca cea nouă (cerere proprietar 2026-12-06).
@@ -126,16 +135,24 @@ export default function Nav() {
       <nav className={`nav${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-menu-open' : ''}`} aria-label={t.nav}>
         <div className="nav-inner">
           <Link href="/" className="brand" aria-label={t.brand} onClick={goTop}>
-            <div className="brand-mark" aria-hidden="true">&gt;_</div>
+            <div className="brand-mark" aria-hidden="true">&gt;_<SantaHat /></div>
             <div className="brand-name"><span className="brand-acl">ACL</span> <span className="sub">Smart Software</span></div>
           </Link>
 
-          <div className="nav-links">
+          <div className="nav-links" onPointerLeave={hidePill}>
+            <span
+              className="nav-pill"
+              aria-hidden="true"
+              data-on={pill.on || undefined}
+              data-jump={pill.jump || undefined}
+              style={{ width: pill.w, height: pill.h, transform: `translate(${pill.x}px, ${pill.y}px)` }}
+            />
             {items.map(item => item.raw ? (
               <a
                 key={item.id}
                 href={item.href}
                 className={isActive(item.href) ? 'is-active' : ''}
+                onPointerEnter={movePill}
               >
                 {item.label}
               </a>
@@ -144,6 +161,7 @@ export default function Nav() {
                 key={item.id}
                 href={item.href}
                 className={isActive(item.href) ? 'is-active' : ''}
+                onPointerEnter={movePill}
               >
                 {item.short ?? item.label}
               </Link>

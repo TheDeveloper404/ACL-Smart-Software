@@ -80,7 +80,7 @@ export const LANDINGS: Landing[] = [
     short: 'Preluăm aplicații construite de alții, le stabilizăm, le actualizăm și le întreținem.',
     seo: {
       title: 'Mentenanță aplicații web și preluare proiecte existente',
-      description: 'Preluăm aplicații web construite de alți dezvoltatori: evaluare inițială, remedieri, actualizări, mutare pe alt hosting și mentenanță lunară de la €500.',
+      description: 'Preluăm aplicații web construite de alți dezvoltatori: evaluare inițială, remedieri, actualizări, mutare pe alt hosting și mentenanță lunară de la 1.499 lei.',
     },
     eyebrow: 'MENTENANȚĂ ȘI PRELUARE',
     h1: 'Mentenanță și preluare',

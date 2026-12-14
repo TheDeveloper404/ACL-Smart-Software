@@ -24,8 +24,8 @@ export const SERVICES_EN: Service[] = [
     "packages": [
       {
         "id": "integration",
-        "name": "Integration between applications (API, n8n, Make)",
-        "from": "Request a quote",
+        "name": "Automation between applications",
+        "from": "€379",
         "duration": "Estimated after checking the applications",
         "model": "API integrations and automation",
         "includes": [
@@ -34,12 +34,12 @@ export const SERVICES_EN: Service[] = [
           "We test the workflow end to end, including errors: failed payment, missing data"
         ],
         "deliverable": "A workflow that runs on its own. Example: a confirmed Stripe payment issues the invoice in SmartBill and emails it to the customer.",
-        "priceNote": "External service subscriptions (n8n, Make, invoicing) are discussed separately."
+        "priceNote": "From €379 for the agreed scope. External service subscriptions (n8n, Make, invoicing) are discussed separately."
       },
       {
         "id": "customer-assistant",
-        "name": "AI assistant for enquiries and appointments",
-        "from": "Request a quote",
+        "name": "AI assistant on WhatsApp and your website",
+        "from": "€699",
         "duration": "Estimated after defining the workflow",
         "model": "AI assistants",
         "includes": [
@@ -48,12 +48,12 @@ export const SERVICES_EN: Service[] = [
           "Hands the conversation over to a person in the agreed situations"
         ],
         "deliverable": "An assistant that takes the enquiry, asks for the details and books the appointment — including evenings and weekends.",
-        "priceNote": "AI platform and WhatsApp Business costs are estimated separately."
+        "priceNote": "From €699 for the agreed workflow. AI platform and WhatsApp Business costs are estimated separately."
       },
       {
         "id": "shop-assistant",
         "name": "AI assistant for your online store",
-        "from": "Request a quote",
+        "from": "€799",
         "duration": "Estimated after checking the store",
         "model": "AI assistants",
         "includes": [
@@ -62,12 +62,12 @@ export const SERVICES_EN: Service[] = [
           "Customers only see their own order data; exceptions go to your team"
         ],
         "deliverable": "An assistant that helps shoppers choose the right product and tells them where their order is.",
-        "priceNote": "Subscriptions and AI usage are discussed separately."
+        "priceNote": "From €799 for the agreed store and features. Subscriptions and AI usage are discussed separately."
       },
       {
         "id": "ai-readiness",
         "name": "AI assessment for your business",
-        "from": "€800",
+        "from": "€499",
         "duration": "1–2 weeks",
         "model": "Assessment before implementation",
         "includes": [
@@ -76,11 +76,11 @@ export const SERVICES_EN: Service[] = [
           "A clear recommendation: whether it is worth it and what to build first"
         ],
         "deliverable": "A report with the processes suited to AI, estimated costs and next steps.",
-        "priceNote": "From €800 for 1–2 processes. If you continue with implementation, the amount is deducted from the quote."
+        "priceNote": "From €499 for 1–2 processes. If you continue with implementation, the amount is deducted from the quote."
       }
     ],
     "pricing": {
-      "from": "Request a quote",
+      "from": "€379",
       "duration": "After checking applications and the workflow",
       "model": "Implementation with an agreed scope"
     },
@@ -115,7 +115,7 @@ export const SERVICES_EN: Service[] = [
       {
         "id": "website",
         "name": "Company website",
-        "from": "€1,200",
+        "from": "€439",
         "duration": "2–3 weeks",
         "model": "Agreed pages and content",
         "includes": [
@@ -124,12 +124,12 @@ export const SERVICES_EN: Service[] = [
           "Launch on your domain, with code access"
         ],
         "deliverable": "A public website that clearly explains what you do and how to contact you.",
-        "priceNote": "From €1,200 for a presentation website with agreed pages. Shop, portal and application features are estimated separately."
+        "priceNote": "From €439 for a presentation website with agreed pages. Shop, portal and application features are estimated separately."
       },
       {
         "id": "online-store",
         "name": "Online store",
-        "from": "Request a quote",
+        "from": "€699",
         "duration": "Estimated after defining the catalogue and payments",
         "model": "Selling online, with payments and delivery",
         "includes": [
@@ -138,12 +138,12 @@ export const SERVICES_EN: Service[] = [
           "Panel for products, stock and orders"
         ],
         "deliverable": "An online store where customers choose products, pay by card and receive their order, while you manage everything from one panel.",
-        "priceNote": "The price depends on the number of products, payment methods and connected applications (invoicing, courier). Payment processor fees are paid separately."
+        "priceNote": "From €699 for the agreed catalogue, payment methods and connected applications (invoicing, courier). Payment processor fees are paid separately."
       },
       {
         "id": "app-web",
         "name": "Web application or portal",
-        "from": "€3,500",
+        "from": "€2,799",
         "duration": "5–8 weeks",
         "model": "Agreed workflows and features",
         "includes": [
@@ -152,12 +152,12 @@ export const SERVICES_EN: Service[] = [
           "Tests, launch and administration instructions"
         ],
         "deliverable": "An application or portal for customers, your team, students or teachers.",
-        "priceNote": "From €3,500 for agreed main workflows and roles. Additional features and integrations are quoted separately."
+        "priceNote": "From €2,799 for agreed main workflows and roles. Additional features and integrations are quoted separately."
       },
       {
         "id": "mvp-saas",
         "name": "SaaS product",
-        "from": "€4,500",
+        "from": "€2,999",
         "duration": "6–10 weeks",
         "model": "First version with agreed scope",
         "includes": [
@@ -166,7 +166,7 @@ export const SERVICES_EN: Service[] = [
           "Admin panel, tests and launch"
         ],
         "deliverable": "A first version of your SaaS product, ready for customers to use.",
-        "priceNote": "From €4,500 for the first SaaS version with agreed essential features. Expansion after validation is estimated separately."
+        "priceNote": "From €2,999 for the first SaaS version with agreed essential features. Expansion after validation is estimated separately."
       },
       {
         "id": "product-mvp",
@@ -184,14 +184,14 @@ export const SERVICES_EN: Service[] = [
       }
     ],
     "pricing": {
-      "from": "€1,200",
+      "from": "€439",
       "duration": "Website: 2–3 weeks; portal or SaaS: 5–10",
       "model": "Agreed project scope"
     },
     "timeline": "2–10 weeks, indicative",
     "seo": {
       "title": "Company websites, web portals and SaaS development",
-      "description": "Company website from €1,200, web app or portal from €3,500, SaaS product from €4,500. Demos about every two weeks, and the code is yours."
+      "description": "Company website from €439, web app or portal from €2,799, SaaS product from €2,999. Demos about every two weeks, and the code is yours."
     }
   },
   {
@@ -201,6 +201,7 @@ export const SERVICES_EN: Service[] = [
     "feature": "security-audit",
     "problems": [
       { "pkg": "security-audit", "before": "You are launching an application and don't know whether customer data is protected.", "after": "A report with the issues found, evidence for each one and the order in which to fix them." },
+      { "pkg": "ai-app-review", "before": "You built your app yourself, with AI, and don't know whether it is safe for customers.", "after": "A list of the issues found, ordered by severity, and what to fix first." },
       { "pkg": "maintenance", "before": "Nobody is left to update and fix the application you were handed.", "after": "Periodic updates and checks, with bugs fixed within the package." },
       { "pkg": "modernization", "before": "The application runs on old technology, and every change is slow and risky.", "after": "A staged plan: what to modernise first, with tests and a rollback option." },
       { "pkg": "data-migration", "before": "You are changing systems, but your data sits in spreadsheets and an old application, and moving it by hand is slow and error-prone.", "after": "Your data reaches the new system clean and checked, with a rollback option." },
@@ -219,7 +220,7 @@ export const SERVICES_EN: Service[] = [
       {
         "id": "security-audit",
         "name": "Security audit and code review",
-        "from": "€1,500",
+        "from": "€799",
         "duration": "1 day–1 week",
         "model": "Authorised and agreed scope",
         "includes": [
@@ -229,12 +230,29 @@ export const SERVICES_EN: Service[] = [
           "Report with impact and remediation order"
         ],
         "deliverable": "An audit report with documented issues and remediation recommendations.",
-        "priceNote": "From €1,500 for the agreed scope and audit report. Remediation is quoted separately."
+        "priceNote": "From €799 for the agreed scope and audit report. Remediation is quoted separately."
+      },
+      {
+        "id": "ai-app-review",
+        "name": "AI-built app check",
+        "from": "€199",
+        "duration": "2–3 business days",
+        "model": "Fixed check, no production access",
+        "includes": [
+          "Keys and passwords left in the code or visible in the browser",
+          "Database access rules: can one customer see another customer's data?",
+          "Accounts and roles: who may see and change what",
+          "Payments and personal data (GDPR)",
+          "Backup: what happens if the app goes down or data is deleted",
+          "Monthly costs that grow with your users: AI usage and hosting"
+        ],
+        "deliverable": "A list of the issues found, ordered by severity, and what we recommend fixing first.",
+        "priceNote": "From €199 for the app check. Fixes are quoted separately; if you then choose the full audit or the fixes, the amount is deducted from the quote."
       },
       {
         "id": "maintenance",
         "name": "Application maintenance",
-        "from": "€500 / month",
+        "from": "€299 / month",
         "duration": "Monthly collaboration",
         "model": "Agreed work and availability",
         "includes": [
@@ -243,12 +261,12 @@ export const SERVICES_EN: Service[] = [
           "Usage support and progress reporting"
         ],
         "deliverable": "A maintenance plan with clear activities and conditions.",
-        "priceNote": "From €500 per month. Tasks, allocated time and availability are agreed in the quote; interventions are not unlimited."
+        "priceNote": "From €299 per month. Tasks, allocated time and availability are agreed in the quote; interventions are not unlimited."
       },
       {
         "id": "modernization",
         "name": "Application modernisation assessment",
-        "from": "€1,500",
+        "from": "€599",
         "duration": "1–2 weeks",
         "model": "Assessment before migration",
         "includes": [
@@ -257,12 +275,12 @@ export const SERVICES_EN: Service[] = [
           "A staged modernisation plan, with tests and a rollback option"
         ],
         "deliverable": "A staged modernisation plan, with risks and estimates for each stage.",
-        "priceNote": "From €1,500 for the assessment. The migration is quoted separately, after the assessment."
+        "priceNote": "From €599 for the assessment. The migration is quoted separately, after the assessment."
       },
       {
         "id": "data-migration",
         "name": "Data migration",
-        "from": "Request a quote",
+        "from": "€499",
         "duration": "Estimated after reviewing the data",
         "model": "Checked transfer, with a rollback option",
         "includes": [
@@ -272,12 +290,12 @@ export const SERVICES_EN: Service[] = [
           "The full migration, with checks and a rollback option"
         ],
         "deliverable": "Your data moved to the new system and checked, plus a report of what was moved.",
-        "priceNote": "The price depends on the data volume, the number of sources and how clean the data is. We set it after reviewing the data."
+        "priceNote": "From €499 for the agreed data sources and volume. The final price depends on how clean the data is."
       },
       {
         "id": "project-consultation",
         "name": "Consultation for your project",
-        "from": "Request a quote",
+        "from": "€49 / hour",
         "duration": "Agreed sessions and deliverables",
         "model": "Planning or reviewing an existing product",
         "includes": [
@@ -286,18 +304,18 @@ export const SERVICES_EN: Service[] = [
           "Staged implementation plan, with priorities"
         ],
         "deliverable": "A clear recommendation and plan for what to build or improve.",
-        "priceNote": "The required analysis, number of sessions and agreed deliverables determine the price."
+        "priceNote": "From €49 per hour. The number of hours and the deliverables are agreed together."
       }
     ],
     "pricing": {
-      "from": "€1,500",
+      "from": "€799",
       "duration": "Audit estimate follows scope definition",
       "model": "Fixed audit; optional monthly maintenance"
     },
     "timeline": "Audit: 1 day–1 week, indicative",
     "seo": {
       "title": "Web security audit, maintenance and IT consulting",
-      "description": "Web and API security audit based on OWASP from €1,500, monthly maintenance from €500 and consulting for new projects or existing applications."
+      "description": "Web and API security audit based on OWASP from €799, monthly maintenance from €299 and consulting for new projects or existing applications."
     }
   }
 ];

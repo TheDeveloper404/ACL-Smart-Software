@@ -33,18 +33,7 @@ test.describe('Pagini detaliu servicii', () => {
       await expect(page).not.toHaveURL('/404');
       await expect(page.locator('h1')).toBeVisible();
       await expect(page.locator('.svc-pricing-card')).toBeVisible();
-    });
-
-    // User: "poti face si cele 2 pagini neatinse" — exemple concrete (fluxuri) in locul textului general.
-    test(`/servicii/${slug} — arata trei fluxuri concrete`, async ({ page }) => {
-      await page.goto(`/servicii/${slug}`);
-      // User: „un singur flux vizibil, celelalte pe taburi”.
-      await expect(page.locator('.flow-tabs .flow-strip')).toHaveCount(3);
-      await expect(page.locator('.flow-tabs .flow-strip:visible')).toHaveCount(1);
-      await expect(page.locator('.flow-tabs .flow-strip').first().locator('li')).toHaveCount(3);
-      await page.locator('.flow-tab').nth(1).click();
-      await expect(page.locator('.flow-tab').nth(1)).toHaveAttribute('aria-selected', 'true');
-      await expect(page.locator('.flow-tabs .flow-strip').nth(1)).toBeVisible();
+      await expect(page.locator('.flow-tabs .flow-strip')).toHaveCount(slug === 'ai' ? 3 : 0);
       await expect(page.locator('.wtb-layout, .audience-list')).toHaveCount(0);
     });
 
@@ -61,6 +50,17 @@ test.describe('Pagini detaliu servicii', () => {
       await expect(page.locator('h1')).toBeInViewport();
     });
   }
+
+  test('/servicii/ai — un singur flux vizibil, celelalte pe taburi', async ({ page }) => {
+    await page.goto('/servicii/ai');
+    const flows = page.locator('.flow-tabs .flow-strip');
+    const tab = page.locator('.flow-tab').nth(1);
+    await expect(page.locator('.flow-tabs .flow-strip:visible')).toHaveCount(1);
+    await expect(flows.first().locator('li')).toHaveCount(3);
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    await expect(flows.nth(1)).toBeVisible();
+  });
 });
 
 test.describe('Slug invalid', () => {
@@ -105,18 +105,14 @@ for (const prefix of ['', '/en']) {
   // User: "serviciile nu sunt clare"; "https://diffco.us/services/".
   test('lista de servicii duce direct la oferta selectata ' + (prefix || 'ro'), async ({ page }) => {
     await page.goto(prefix + '/servicii');
-    // 2026-12-06: „Cere ofertă” din bento precompletează formularul din aceeași pagină, fără să schimbe URL-ul.
-    // 2026-12-06: fiecare pachet are pagina lui; „Cere ofertă” de acolo precompletează formularul.
     await page.locator(`#solution-produse a[href="${prefix}/servicii/produse/site-de-prezentare"]`).click();
     await expect(page).toHaveURL(prefix + '/servicii/produse/site-de-prezentare');
     await expect(page.locator('h1')).toHaveText(prefix ? 'Company website' : 'Site de prezentare');
-    await page.locator('.pkg-page-hero .split-cta').click();
-    await expect(page).toHaveURL(prefix + '/servicii/produse/site-de-prezentare');
-    await expect(page.locator('.interest-chip strong')).toHaveText(prefix ? 'Company website' : 'Site de prezentare');
+    await expect(page.locator('main form, .pkg-page-hero .split-cta')).toHaveCount(0);
     await page.goto(prefix + '/servicii/produse');
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(page.locator('.pkg-compare thead th')).toHaveCount(5);
-    await expect(page.locator('.pkg-compare tbody tr')).toHaveCount(7);
+    await expect(page.locator('.pkg-compare tbody tr')).toHaveCount(8);
     // User (2026-11-24): "scoate linkul de instagram" — în footer rămâne doar LinkedIn.
     await expect(page.locator('footer').getByRole('link', { name: 'Instagram' })).toHaveCount(0);
     await expect(page.locator('footer').getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/company/acl-smartsoftware/');

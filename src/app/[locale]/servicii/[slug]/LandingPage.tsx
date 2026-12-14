@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { getServiceBySlug } from '@/data';
-import { offerPrice, packageHref, packagePage } from '@/lib/offer';
+import { offerPrice, offerPriceFields, packageHref, packagePage } from '@/lib/offer';
 import type { Landing, ServicePackage } from '@/types';
 import Contact from '@/components/sections/Contact';
 import QuoteButton from '@/components/ui/QuoteButton';
@@ -41,7 +41,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
             '@type': 'Offer',
             name: pkg.name,
             description: pkg.deliverable,
-            ...(offerPrice(pkg.from) ? { priceCurrency: 'EUR', price: offerPrice(pkg.from) } : {}),
+            ...offerPriceFields(pkg.from),
             url: `${BASE}${href}`,
           })),
         },
@@ -69,7 +69,7 @@ export default function LandingPage({ landing }: { landing: Landing }) {
               <p className="svc-hero-desc">{landing.intro}</p>
             </div>
             {lead && <div className="svc-pricing-card">
-              <div className="from">{offerPrice(lead.from) ? 'Preț de pornire' : lead.name}</div>
+              <div className="from">{offerPrice(lead.from) ? 'Începând de la' : lead.name}</div>
               <div className="price">{lead.from}</div>
               <QuoteButton className="cta" service={landing.slug}>Discutăm proiectul →</QuoteButton>
               <p className="svc-price-note">{lead.priceNote}</p>
@@ -115,11 +115,11 @@ function OfferRow({ service, pkg, href, slug }: { service: string; pkg: ServiceP
       <p>{pkg.deliverable}</p>
     </div>
     <div className="landing-offer-price">
-      {(priced || page) && <>{priced && <span className="pkg-from">de la</span>} {pkg.from}</>}
+      {(priced || page) && <>{priced && <span className="pkg-from">începând de la</span>} {pkg.from}</>}
       <small>{priced ? pkg.duration : 'Estimare după discuție'}</small>
     </div>
-    {page
-      ? <Link href={page} className="pkg-cta">Vezi Smart Connect <span aria-hidden="true">→</span></Link>
+    {priced || page
+      ? <Link href={href} className="pkg-cta">{page ? 'Vezi Smart Connect' : 'Află mai mult'} <span aria-hidden="true">→</span></Link>
       : <QuoteButton pkg={pkg.name} className="pkg-cta" service={slug}>Cere ofertă <span aria-hidden="true">→</span></QuoteButton>}
   </li>;
 }

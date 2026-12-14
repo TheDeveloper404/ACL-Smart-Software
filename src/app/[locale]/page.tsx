@@ -2,12 +2,13 @@ import { setRequestLocale } from 'next-intl/server';
 import Hero from '@/components/sections/Hero';
 import HomeProblem from '@/components/sections/HomeProblem';
 import ServicesPreview from '@/components/sections/ServicesPreview';
+import AiBuiltCheck from '@/components/sections/AiBuiltCheck';
 import Process from '@/components/sections/Process';
 import Contact from '@/components/sections/Contact';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import JsonLd from '@/components/seo/JsonLd';
 import type { Metadata } from 'next';
-import { BASE, localeAlternates, socialMetadata } from '@/lib/seo';
+import { BASE, GOOGLE_PROFILE_URL, localeAlternates, socialMetadata } from '@/lib/seo';
 
 // Snippet-ul din Google pentru Acasă: ce facem, cu Smart Connect (≤60 / ≤160 caractere).
 // Titlul rămâne fără oraș. Descrierea (vizibilă doar în rezultatele Google, nu pe pagină) e axată pe AI
@@ -54,7 +55,7 @@ function buildJsonLd(locale: string) {
           ? 'Software company based in Romania. We build custom software, web apps, AI features, automation and security audits.'
           : 'Firmă de software din Petroșani. Construim software la comandă, aplicații web, AI, automatizări și audituri de securitate.',
         // Profilul Google (Maps CID, din fișa „ACL Smart Software S.R.L.”) — URL stabil, fără parametri de sesiune.
-        sameAs: ['https://www.linkedin.com/company/acl-smartsoftware/', 'https://maps.google.com/?cid=8923279300927910444'],
+        sameAs: ['https://www.linkedin.com/company/acl-smartsoftware/', GOOGLE_PROFILE_URL],
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Str. Horea 2',
@@ -104,6 +105,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </RevealOnScroll>
       <RevealOnScroll>
         <ServicesPreview />
+      </RevealOnScroll>
+      <RevealOnScroll>
+        <AiBuiltCheck />
       </RevealOnScroll>
       <RevealOnScroll>
         <Process />

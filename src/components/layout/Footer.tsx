@@ -4,11 +4,13 @@ import { Link } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
 import { LinkedinLogoIcon } from '@phosphor-icons/react/dist/ssr/LinkedinLogo';
 import { EnvelopeSimpleIcon } from '@phosphor-icons/react/dist/ssr/EnvelopeSimple';
-import { PhoneIcon } from '@phosphor-icons/react/dist/ssr/Phone';
 import { MapPinIcon } from '@phosphor-icons/react/dist/ssr/MapPin';
+import { PhoneIcon } from '@phosphor-icons/react/dist/ssr/Phone';
+import { BuildingsIcon } from '@phosphor-icons/react/dist/ssr/Buildings';
 import CookieSettingsButton from './CookieSettingsButton';
 import AccessibilityButton from './AccessibilityButton';
 import GlyphField from '@/components/ui/GlyphField';
+import SantaHat from '@/components/ui/SantaHat';
 
 export default function Footer() {
   const en = useLocale() === 'en';
@@ -36,7 +38,7 @@ export default function Footer() {
     <div className="footer-grid">
       <div className="footer-brand">
         <Link href="/" className="brand" aria-label={en ? 'ACL Smart Software — home' : 'ACL Smart Software — acasă'}>
-          <div className="brand-mark" aria-hidden="true">&gt;_</div>
+          <div className="brand-mark" aria-hidden="true">&gt;_<SantaHat /></div>
           <div className="brand-name"><span className="brand-acl">ACL</span> <span className="sub">Smart Software</span></div>
         </Link>
         <p>{en ? 'Smart software. Simple business.' : 'Software smart. Afaceri simple.'}</p>
@@ -46,14 +48,15 @@ export default function Footer() {
       <div className="footer-col footer-contact"><h2>Contact</h2><ul>
         <li><a href="mailto:office@acl-smartsoftware.ro"><EnvelopeSimpleIcon size={15} aria-hidden="true" />office@acl-smartsoftware.ro</a></li>
         <li><a href="tel:+40758154490"><PhoneIcon size={15} aria-hidden="true" />0758 154 490</a></li>
-        <li><span className="footer-contact-item"><MapPinIcon size={15} aria-hidden="true" />Petroșani, Hunedoara</span></li><li>CUI 51219715</li>
+        <li><span className="footer-contact-item"><MapPinIcon size={15} aria-hidden="true" />Petroșani, Hunedoara</span></li>
+        <li><span className="footer-contact-item"><BuildingsIcon size={15} aria-hidden="true" />CUI 51219715 · J2025007081009</span></li>
       </ul></div>
       <div className="footer-col footer-social"><h2>{en ? 'Follow us' : 'Urmărește-ne'}</h2><ul className="footer-socials">
         <li><a href="https://www.linkedin.com/company/acl-smartsoftware/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinLogoIcon size={22} aria-hidden="true" /></a></li>
       </ul></div>
     </div>
     <div className="footer-bottom">
-      <span>© 2026 ACL SMART SOFTWARE SRL · {en ? 'All rights reserved' : 'Toate drepturile rezervate'}</span>
+      <span>© 2026 <strong>ACL SMART SOFTWARE SRL</strong> · {en ? 'All rights reserved' : 'Toate drepturile rezervate'}</span>
       <div className="legal">
         <Link href="/politica-confidentialitate">{en ? 'Privacy policy' : 'Confidențialitate'}</Link>
         <Link href="/termeni">{en ? 'Terms and conditions' : 'Termeni și condiții'}</Link>

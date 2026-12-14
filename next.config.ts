@@ -57,6 +57,17 @@ const nextConfig: NextConfig = {
       { source: '/insights/:slug*', destination: '/', permanent: true },
       { source: '/en/insights', destination: '/en', permanent: true },
       { source: '/en/insights/:slug*', destination: '/en', permanent: true },
+      // Conținutul ghidurilor a fost mutat în paginile pachetelor.
+      ...[
+        { guide: '', path: '/servicii' },
+        { guide: '/cat-costa-un-site-de-prezentare', path: '/servicii/produse/site-de-prezentare' },
+        { guide: '/cat-costa-un-magazin-online', path: '/servicii/produse/magazin-online' },
+        { guide: '/cat-costa-o-aplicatie-web-sau-un-portal', path: '/servicii/produse/aplicatie-web-portal' },
+        { guide: '/cat-costa-un-asistent-ai-pentru-firma', path: '/servicii/ai/asistent-ai-programari' },
+        { guide: '/cat-costa-automatizarea-intre-aplicatii', path: '/servicii/connect' },
+        { guide: '/cat-costa-mentenanta-unei-aplicatii-web', path: '/servicii/consultanta/mentenanta' },
+        { guide: '/aplicatie-facuta-cu-ai-este-sigura', path: '/servicii/consultanta/verificare-aplicatie-ai' },
+      ].map(({ guide, path }) => ({ source: `/ghiduri${guide}`, destination: path, permanent: true })),
       { source: '/servicii/infrastructura', destination: '/servicii/ai', permanent: true },
       { source: '/en/servicii/infrastructura', destination: '/en/servicii/ai', permanent: true },
       // Restructurare servicii: 8 pagini individuale → 4 arii cu pachete productizate.

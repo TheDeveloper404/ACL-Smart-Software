@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import PageHero from '@/components/sections/PageHero';
-import Contact from '@/components/sections/Contact';
+import ContactStrip from '@/components/sections/ContactStrip';
 import JsonLd from '@/components/seo/JsonLd';
 import FaqAccordion from '../servicii/[slug]/FaqAccordion';
 import { getFaqGroups } from '@/lib/faq';
@@ -57,9 +57,12 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
           <h2 id={`faq-group-${group.id}`}>{group.title}</h2>
           {group.href && <Link href={group.href} className="text-link">{t.service} <ArrowRightIcon size={16} aria-hidden="true" /></Link>}
         </div>
-        <FaqAccordion items={group.items} idPrefix={`faq-${group.id}`} />
+        <div>
+          <FaqAccordion items={group.items} idPrefix={`faq-${group.id}`} />
+        </div>
       </div>
     </section>)}
-    <Contact idx={null} />
+    {/* Aceeași bandă ca pe Portofoliu și Despre noi, în locul formularului (proprietar, 2026-12-14). */}
+    <ContactStrip variant="faq" />
   </>;
 }

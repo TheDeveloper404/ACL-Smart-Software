@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const base = process.env.ACL_VERIFY_URL || 'http://localhost:3000';
 const routes = ['', '/despre-noi', '/servicii', '/portofoliu', '/servicii/ai', '/servicii/produse', '/servicii/consultanta', '/politica-confidentialitate', '/termeni', '/cookies'];
+const packageCounts = { ai: 4, produse: 5, consultanta: 6 };
 const reports = [];
 function readable(html) {
   return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
@@ -23,7 +24,7 @@ async function page(route) {
   assert.equal(metadata.get('twitter:card'), 'summary_large_image');
   for (const key of ['og:image', 'twitter:image']) {
     const url = new URL(metadata.get(key));
-    assert.equal(url.origin, process.env.ACL_VERIFY_SHARE_ORIGIN || new URL(base).origin);
+    assert.equal(url.origin, process.env.ACL_VERIFY_SHARE_ORIGIN || 'https://acl-smartsoftware.ro');
     assert.ok([(locale === 'en' ? '/en' : '') + '/opengraph-image', '/' + locale + '/opengraph-image'].includes(url.pathname));
   }
   assert.equal(metadata.get('og:locale'), locale === 'en' ? 'en_US' : 'ro_RO');
@@ -33,13 +34,16 @@ async function page(route) {
   if (route.includes('/servicii/')) {
     const scripts = Array.from(raw.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g), match => JSON.parse(match[1]));
     const offers = scripts.flatMap(document => (document['@graph'] || []).flatMap(node => node.hasOfferCatalog?.itemListElement || []));
-    assert.ok(offers.length >= 3 && offers.length <= 4, route + ' package count');
-    for (const offer of offers) { if (Object.hasOwn(offer, 'price')) assert.match(offer.price, /^\d+$/); }
+    assert.equal(offers.length, packageCounts[route.split('/').at(-1)], route + ' package count');
+    for (const offer of offers) {
+      const pricing = offer.priceSpecification ?? offer;
+      if (Object.hasOwn(pricing, 'price')) assert.match(pricing.price, /^\d+$/);
+    }
   }
   const html = readable(raw);
   assert.match(html, /<h1[ >]/, route);
   assert.match(html, /CUI 51219715/, route);
-  assert.match(html, /0758 154 490/, route);
+  assert.match(html, /0758 154 490/, route); // telefonul e din nou în footer (proprietar, 2026-12-14)
   return html;
 }
 (async () => {
@@ -56,19 +60,57 @@ async function page(route) {
       reports.push({ route: prefix + (route || '/'), status: 200, locale });
     }
     const solutions = texts.get('/servicii');
+    const solutionsMain = solutions.match(/<main id="main-content">([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(solutionsMain);
     // User: "PE LANGA faptul ca e greu de citit si sunt 100 de mii de carduri".
     assert.equal((solutions.match(/class="services-index-card solution-overview"/g) || []).length, 3);
-    assert.doesNotMatch(solutions, /\/portofoliu/);
+    assert.doesNotMatch(solutionsMain, /\/portofoliu/);
     assert.doesNotMatch(solutions, /solutions-guide-section|integration-map/);
     // User: "animatia aia din partea de sus, nu prea are sens" -> carusel de logo-uri.
     assert.match(solutions, /class="motion-surface logo-marquee"/);
     assert.match(solutions, /class="brand-icon"/);
     // Every offer linked from the overview must have a real destination on its detail page.
-    const offerLinks = Array.from(solutions.matchAll(/href="([^"#]*\/servicii\/(ai|produse|consultanta)#([^"#]+))"/g));
-    assert.equal(offerLinks.length, 10);
-    for (const [, , slug, id] of offerLinks) {
-      assert.ok(texts.get('/servicii/' + slug).includes('id="' + id + '"'), 'Missing offer destination: ' + slug + '#' + id);
+    const offerLinks = [...solutionsMain.matchAll(/<ul class="solution-packages"[^>]*>([\s\S]*?)<\/ul>/g)]
+      .flatMap(([, list]) => [...list.matchAll(/href="([^"]+)"/g)].map(([, href]) => href));
+    assert.equal(new Set(offerLinks).size, Object.values(packageCounts).reduce((sum, count) => sum + count, 0));
+    for (const href of offerLinks) {
+      assert.match(href, new RegExp(`^${prefix}/servicii/(?:connect|(?:ai|produse|consultanta)/[a-z-]+)$`));
     }
+    await Promise.all(offerLinks.map(async href => {
+      const response = await fetch(base + href, { redirect: 'manual', signal: AbortSignal.timeout(60000) });
+      assert.equal(response.status, 200, 'Package destination: ' + href);
+      const raw = await response.text();
+      const html = readable(raw);
+      assert.match(html, /class="svc-detail-hero pkg-page-hero"/, href);
+      assert.match(html, /class="pkg-facts-included"[^>]*>[\s\S]*class="pkg-facts-pricing"/, href);
+      assert.match(html, locale === 'en' ? /Price and limits/ : /Preț și limite/, href);
+      if (href.endsWith('/verificare-aplicatie-ai')) {
+        assert.match(html, locale === 'en' ? /What you get from the review/ : /Ce primești din verificarea ACL/, href);
+      }
+      if (href.endsWith('/connect')) {
+        // Smart Connect is the linked destination of the integration package, so it publishes the same starting price.
+        const label = locale === 'en' ? '€379' : '1.899 lei';
+        const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+        assert.ok(title?.includes(label) && title.length <= 60, href + ' title with starting price');
+        assert.ok(html.includes(`<meta property="og:title" content="${title}"`), href + ' social title');
+        const graph = [...raw.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+          .flatMap(([, script]) => JSON.parse(script)['@graph'] ?? []);
+        const offer = graph.find(node => node['@type'] === 'Service')?.offers;
+        assert.equal(offer?.price, locale === 'en' ? '379' : '1899', href + ' structured price');
+        assert.equal(offer?.priceCurrency, locale === 'en' ? 'EUR' : 'RON', href + ' currency');
+      }
+      assert.match(html, /class="contact-strip"/, href);
+      assert.match(html, /class="pkg-timeline"/, href);
+      assert.doesNotMatch(html, /href="[^"]*\/ghiduri|class="faq-item\b|class="pkg-example-play"/, href);
+      const quoteForm = /<form\b[^>]*class="contact-form\b/;
+      if (href.endsWith('/mvp')) {
+        assert.match(html, /class="split-cta"/, href);
+        assert.match(html, quoteForm, href);
+      } else {
+        assert.doesNotMatch(html, /class="split-cta"/, href);
+        assert.doesNotMatch(html, quoteForm, href);
+      }
+    }));
     // User: "https://www.linkedin.com/company/acl-smartsoftware/?viewAsMember=true"; Instagram scos la cererea din 2026-11-24.
     assert.doesNotMatch(solutions, /instagram\.com/);
     for (const url of ['https://www.linkedin.com/company/acl-smartsoftware/']) {
@@ -138,20 +180,22 @@ async function page(route) {
     assert.match(about, locale === 'en' ? /the same client, two projects/ : /același client, două proiecte/);
     assert.doesNotMatch(about, /studio|independent|În proiectele noastre|In our projects/i);
     assert.match(about, locale === 'en' ? /IT Custom and FlotaPro/ : /IT Custom și FlotaPro/);
-    assert.equal(['ai', 'produse', 'consultanta'].reduce((count, slug) => count + (texts.get("/servicii/" + slug).match(/class="pkg-card rise"/g) || []).length, 0), 14);
-    assert.match(texts.get('/servicii/ai'), locale === 'en' ? /Request a quote/ : /Cere ofertă/);
+    for (const [slug, count] of Object.entries(packageCounts)) {
+      assert.equal((texts.get('/servicii/' + slug).match(/class="pkg-card rise"/g) || []).length, count, slug);
+    }
+    assert.match(texts.get('/servicii/ai'), locale === 'en' ? /€379/ : /1\.899 lei/);
     assert.match(about, locale === 'en' ? /Who we work with/ : /Cu cine lucrăm/);
     assert.match(about, /industry-map/);
     assert.doesNotMatch(about, /industry-orbit/);
     assert.equal((about.match(/class="industry-node-icon"/g) || []).length, 6);
     assert.match(about, /class="industry-hub"[^>]*><strong>ACL<\/strong>/);
     assert.match(about, locale === 'en' ? /individuals and legal entities/ : /persoane fizice și juridice/);
-    assert.match(about, locale === 'en' ? /specialising in AI integration/ : /specializată în integrarea AI/);
+    assert.match(about, locale === 'en' ? /integrates AI and automates processes/ : /integrează AI și automatizează procese/);
     const glyphs = about.match(/<pre[^>]*class="hero-glyphs"[^>]*>([\s\S]*?)<\/pre>/);
     assert.ok(glyphs);
     assert.match(glyphs[1], /^[01\s]+$/);
-    assert.match(texts.get('/servicii/produse'), locale === 'en' ? /€4,500/ : /€4\.500/);
-    assert.match(texts.get('/servicii/ai'), locale === 'en' ? /Request a quote/ : /Cere ofertă/);
+    assert.match(texts.get('/servicii/produse'), locale === 'en' ? /€2,999/ : /14\.999 lei/);
+    assert.match(texts.get('/servicii/ai'), locale === 'en' ? /€379/ : /1\.899 lei/);
     assert.doesNotMatch(texts.get('/servicii'), /FinOps|Kubernetes|DevOps retainer/);
     assert.match(texts.get('/cookies'), /acl-a11y-v1/);
     if (locale === 'en') {
@@ -173,7 +217,7 @@ async function page(route) {
     for (const slug of ['ai', 'produse', 'consultanta']) {
       const detail = texts.get('/servicii/' + slug);
       assert.doesNotMatch(detail, /class="wtb-layout"|class="audience-list"/);
-      assert.equal((detail.match(/class="flow-strip"/g) || []).length, 3, slug);
+      assert.equal((detail.match(/class="flow-strip"/g) || []).length, slug === 'ai' ? 3 : 0, slug);
     }
     assert.match(texts.get('/servicii/produse'), /id="stack-title"/);
     assert.match(combined, /class="integration-chips"/);
@@ -187,10 +231,11 @@ async function page(route) {
     assert.doesNotMatch(combined + texts.get('/servicii/consultanta'), /class="pkg-compare"/);
     assert.doesNotMatch(combined, /id="(?:document-processing|automation-agent|ai-assessment|ai-feature)"/);
     for (const project of ['flotapro', 'itcustom']) {
-      assert.ok(combined.includes('href="' + prefix + '/portofoliu#proiect-' + project + '"'));
       assert.ok(texts.get('/portofoliu').includes('id="proiect-' + project + '"'));
     }
-    for (const old of ['infrastructura', 'integrari-api', 'cloud-devops', 'ai-ml']) {
+    const retiredSlugs = ['infrastructura', 'cloud-devops', 'ai-ml'];
+    if (locale === 'en') retiredSlugs.push('integrari-api');
+    for (const old of retiredSlugs) {
       const response = await fetch(base + prefix + '/servicii/' + old, { redirect: 'manual' });
       assert.equal(response.status, 308, 'Permanent redirect: ' + prefix + '/' + old);
       assert.equal(new URL(response.headers.get('location'), base).pathname, prefix + '/servicii/ai');
@@ -198,7 +243,11 @@ async function page(route) {
     for (const route of ['/servicii', '/despre-noi', '']) {
       const html = texts.get(route);
       const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]));
-      for (const match of html.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(ids.has(match[1]), 'Missing controlled panel: ' + match[1]);
+      // Tab panels are present in server HTML. On-demand dialogs mount only after activation.
+      for (const [tab] of html.matchAll(/<button\b[^>]*role="tab"[^>]*>/g)) {
+        const panel = tab.match(/aria-controls="([^"]+)"/)?.[1];
+        assert.ok(panel && ids.has(panel), 'Missing tab panel: ' + panel);
+      }
     }
   }
   const sitemap = await fetch(base + '/sitemap.xml');
@@ -211,7 +260,23 @@ async function page(route) {
   assert.ok(!xml.includes('/servicii/infrastructura'));
   assert.ok(xml.includes('https://acl-smartsoftware.ro/servicii/ai'));
   assert.ok(xml.includes('https://acl-smartsoftware.ro/en/servicii/ai'));
+  assert.doesNotMatch(xml, /\/ghiduri/);
+  const formerGuides = {
+    '': '/servicii',
+    '/cat-costa-un-site-de-prezentare': '/servicii/produse/site-de-prezentare',
+    '/cat-costa-un-magazin-online': '/servicii/produse/magazin-online',
+    '/cat-costa-o-aplicatie-web-sau-un-portal': '/servicii/produse/aplicatie-web-portal',
+    '/cat-costa-un-asistent-ai-pentru-firma': '/servicii/ai/asistent-ai-programari',
+    '/cat-costa-automatizarea-intre-aplicatii': '/servicii/connect',
+    '/cat-costa-mentenanta-unei-aplicatii-web': '/servicii/consultanta/mentenanta',
+    '/aplicatie-facuta-cu-ai-este-sigura': '/servicii/consultanta/verificare-aplicatie-ai',
+  };
+  for (const [slug, destination] of Object.entries(formerGuides)) {
+    const response = await fetch(`${base}/ghiduri${slug}`, { redirect: 'manual' });
+    assert.equal(response.status, 308, slug);
+    assert.equal(new URL(response.headers.get('location'), base).pathname, destination);
+  }
   fs.mkdirSync('.remember/redesign-2026-10-10', { recursive: true });
   fs.writeFileSync('.remember/redesign-2026-10-10/http-verification.json', JSON.stringify({ at: new Date().toISOString(), reports, checks: 'HTTP and server-rendered content only; no browser or Playwright' }, null, 2));
-  console.log('PASS: 20 RO/EN pages, three visible solution categories, merged API/AI page with three offers and real portfolio links, eight permanent redirects, localized back links, metadata and sitemap. Existing product and consultation prices, portfolio and process checks passed. No browser used.');
+  console.log('PASS: 20 RO/EN pages, 15 package pages per language, price and quote rules, 15 permanent redirects, localized navigation, metadata, portfolio, process and sitemap.');
 })().catch(error => { console.error(error.message.split('Input:')[0]); process.exitCode = 1; });

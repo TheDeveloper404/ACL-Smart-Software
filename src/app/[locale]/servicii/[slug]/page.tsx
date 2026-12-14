@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { offerPrice, packageHref, packagePage } from '@/lib/offer';
+import { offerPrice, offerPriceFields, packageHref, packagePage, packageTitle } from '@/lib/offer';
 import { Link } from '@/i18n/navigation';
 import type { ReactNode } from 'react';
 import { SERVICES, getServiceBySlug, getSteps } from '@/data';
@@ -36,18 +36,18 @@ const TITLE_DISPLAY: Record<string, Record<string, ReactNode>> = {
 
 const COPY = {
   ro: {
-    back: '← Soluții', startingPrice: 'Preț de pornire', timeline: 'Durată estimată', model: 'Colaborare', term: 'Estimare',
+    back: '← Soluții', startingPrice: 'Începând de la', timeline: 'Durată estimată', model: 'Colaborare', term: 'Estimare',
     cta: 'Discutăm proiectul →', pkgCta: 'Cere ofertă', build: 'Cu ce', buildEm: 'construim',
     area: 'România',
-    packages: 'Pachete', packagesEm: 'și livrabile', from: 'de la',
+    packages: 'Pachete', packagesEm: 'și livrabile', from: 'începând de la',
     quoteNote: 'Prețul se stabilește în funcție de complexitate, după ce clarificăm câteva detalii.',
     compareCaption: 'Comparația pachetelor', included: 'Inclus', notIncluded: 'Nu este inclus',
   },
   en: {
-    back: '← Solutions', startingPrice: 'Starting price', timeline: 'Timeline', model: 'Model', term: 'Term',
+    back: '← Solutions', startingPrice: 'Starting from', timeline: 'Timeline', model: 'Model', term: 'Term',
     cta: 'Let’s talk about your project →', pkgCta: 'Request a quote', build: 'What we', buildEm: 'build with',
     area: 'Romania',
-    packages: 'Packages', packagesEm: '& deliverables', from: 'from',
+    packages: 'Packages', packagesEm: '& deliverables', from: 'starting from',
     quoteNote: 'The price depends on complexity and is set once we clarify a few details.',
     compareCaption: 'Package comparison', included: 'Included', notIncluded: 'Not included',
   },
@@ -108,12 +108,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (slug === CONNECT_SLUG) {
-    const { seo } = locale === 'en' ? CONNECT.en : CONNECT.ro;
+    const en = locale === 'en';
+    const { seo, title: name, price } = en ? CONNECT.en : CONNECT.ro;
+    const title = packageTitle(seo.title, name, price, en);
     return {
-      title: { absolute: `${seo.title} | ACL Smart Software` },
+      title: { absolute: title },
       description: seo.description,
       alternates: localeAlternates(`/servicii/${slug}`, locale),
-      ...socialMetadata(locale, `${seo.title} — ACL Smart Software`, seo.description, `/servicii/${slug}`),
+      ...socialMetadata(locale, title, seo.description, `/servicii/${slug}`),
     };
   }
   const landing = locale === 'ro' ? LANDING_BY_SLUG[slug] : undefined;
@@ -175,7 +177,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             '@type': 'Offer',
             name: pkg.name,
             description: pkg.deliverable,
-            ...(offerPrice(pkg.from) ? { priceCurrency: 'EUR', price: offerPrice(pkg.from) } : {}),
+            ...offerPriceFields(pkg.from),
             url: `${BASE}${localePath(locale, packageHref(slug, pkg))}`,
           })),
         },
@@ -206,7 +208,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <p className="svc-hero-desc">{svc.longDesc}</p>
             </div>
             <div className="svc-pricing-card">
-              <div className="from">{slug === 'ai' ? (en ? 'Implementation' : 'Implementare') : slug === 'consultanta' ? (en ? 'Security audit from' : 'Audit de securitate de la') : copy.startingPrice}</div>
+              <div className="from">{slug === 'ai' ? (en ? 'Implementation, starting from' : 'Implementare, începând de la') : slug === 'consultanta' ? (en ? 'Security audit, starting from' : 'Audit de securitate, începând de la') : copy.startingPrice}</div>
               <div className="price">{slug === 'consultanta' ? svc.packages[0].from : svc.pricing.from}</div>
               {slug !== 'ai' && <div className="meta">
                 <div className="meta-row">
@@ -225,7 +227,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <QuoteButton className="cta" service={slug}>
                 {copy.cta}
               </QuoteButton>
-              <p className="svc-price-note">{slug === 'ai' ? copy.quoteNote : en ? 'Indicative starting price. Final scope and recurring costs are agreed separately.' : 'Preț de pornire orientativ. Scopul final și costurile recurente se stabilesc separat.'}</p>
+              <p className="svc-price-note">{en ? 'Indicative starting price. Final scope and recurring costs are agreed separately.' : 'Preț de pornire orientativ. Scopul final și costurile recurente se stabilesc separat.'}</p>
             </div>
           </div>
         </div>
@@ -255,8 +257,11 @@ export default async function ServiceDetailPage({ params }: Props) {
                   ? <ul className="pkg-includes pkg-compare-list">{compareRows.filter(row => row.values[column]).map(row => <li key={row.label}>{row.label}</li>)}</ul>
                   : <ul className="pkg-includes">{pkg.includes.map((it) => <li key={it}>{it}</li>)}</ul>}
                 {!compareRows && <p className="pkg-price-scope">{pkg.priceNote}</p>}
-                {page
-                  ? <Link href={page} className="pkg-cta">{en ? 'Explore Smart Connect' : 'Vezi Smart Connect'} <span aria-hidden="true">→</span></Link>
+                {price || page
+                  ? <Link href={packageHref(slug, pkg)} className="pkg-cta pkg-card-link"
+                    aria-label={page ? undefined : `${en ? 'Learn more about' : 'Află mai mult despre'} ${pkg.name}`}>
+                    {page ? (en ? 'Explore Smart Connect' : 'Vezi Smart Connect') : (en ? 'Learn more' : 'Află mai mult')} <span aria-hidden="true">→</span>
+                  </Link>
                   : <>
                     <QuoteButton pkg={pkg.name} className="pkg-cta" service={slug}>{copy.pkgCta} <span aria-hidden="true">→</span></QuoteButton>
                     <Link href={packageHref(slug, pkg)} className="pkg-more">{en ? 'Learn more' : 'Află mai mult'}</Link>

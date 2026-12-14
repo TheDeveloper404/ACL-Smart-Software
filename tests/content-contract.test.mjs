@@ -32,20 +32,25 @@ const { CASES, STEPS, getServices, getServiceBySlug } = loadTs('src/data/index.t
 const { CASES_EN } = loadTs('src/data/portfolio.en.ts');
 const { LEGAL } = loadTs('src/data/legal.ts');
 const { REVIEWS } = loadTs('src/data/reviews.ts');
-const { offerPrice } = loadTs('src/lib/offer.ts');
+const { offerPrice, offerCurrency, offerPriceFields } = loadTs('src/lib/offer.ts');
 const { solutionIndex, solutionUrl } = loadTs('src/lib/solution-selection.ts');
 const numeric = value => { const match = value.match(/[\d.,]+/); return match ? Number(match[0].replace(/[.,]/g, '')) : null; }
 
 test('Public offers retain the approved prices in both languages', () => {
   // User: "paginile cele doua tirmise in link, alea nu trebuie schimbate, ca ce ofera"
-  for (const services of [SERVICES, SERVICES_EN]) {
+  // User (2026-12-14): „pune preturile astea … toate in lei”. EN = lei / 5, rotunjit în jos (€439 pentru 2.199 lei).
+  const approved = {
+    'ai-readiness': [2499, 499], website: [2199, 439], 'online-store': [3499, 699], 'app-web': [13999, 2799], 'mvp-saas': [14999, 2999], // User (2026-12-14): 13999 / 14999
+    integration: [1899, 379], 'customer-assistant': [3499, 699], 'shop-assistant': [3999, 799],
+    'ai-app-review': [999, 199], // User (2026-12-14): „pune pretul pt noul pachet la 999 lei”
+    'security-audit': [3999, 799], maintenance: [1499, 299], modernization: [2999, 599], 'data-migration': [2499, 499], 'project-consultation': [249, 49],
+  };
+  for (const [services, column] of [[SERVICES, 0], [SERVICES_EN, 1]]) {
     const offers = services.flatMap(service => service.packages);
-    for (const [id, amount] of [['mvp-saas', 4500], ['security-audit', 1500], ['maintenance', 500]]) {
-      assert.equal(numeric(offers.find(offer => offer.id === id).from), amount, id);
-    }
-    assert.equal(numeric(offers.find(offer => offer.id === 'website').from), 1200);
-    assert.equal(numeric(offers.find(offer => offer.id === 'app-web').from), 3500);
+    for (const [id, amounts] of Object.entries(approved)) assert.equal(numeric(offers.find(offer => offer.id === id).from), amounts[column], id);
   }
+  assert.match(SERVICES.flatMap(s => s.packages).find(p => p.id === 'maintenance').from, / lei \/ lună$/);
+  assert.match(SERVICES.flatMap(s => s.packages).find(p => p.id === 'project-consultation').from, / lei \/ oră$/);
 });
 
 test('Every solution and package has matching RO/EN identity and numeric prices', () => {
@@ -55,7 +60,10 @@ test('Every solution and package has matching RO/EN identity and numeric prices'
     const en = SERVICES_EN.find(service => service.slug === ro.slug);
     assert.deepEqual(Array.from(ro.packages, offer => offer.id), Array.from(en.packages, offer => offer.id));
     assert.equal(new Set(ro.packages.map(offer => offer.id)).size, ro.packages.length);
-    for (const offer of ro.packages) assert.equal(numeric(offer.from), numeric(en.packages.find(item => item.id === offer.id).from));
+    for (const offer of ro.packages) {
+      const enPrice = numeric(en.packages.find(item => item.id === offer.id).from);
+      assert.equal(enPrice, numeric(offer.from) === null ? null : Math.floor(numeric(offer.from) / 5), offer.id);
+    }
     for (const item of [ro, en]) {
       assert.ok(item.packages.length > 0);
       assert.ok(item.packages.every(offer => offer.includes.length > 0 && offer.deliverable && offer.priceNote));
@@ -120,18 +128,16 @@ test('The merged category has one integration offer and the two approved AI assi
   // User (2026-12-06): „Da, aplica” — Evaluare AI de la €800 în AI și Evaluare pentru modernizare de la €1.500 în consultanță.
   // User (2026-12-06): „La 02 la servicii, poti adauga si magazine online” — pachet nou `online-store`, la Cere ofertă.
   // User (2026-12-07): pachet nou „Migrare de date” în consultanță, la Cere ofertă.
-  const counts = { ai: 4, produse: 5, consultanta: 5 };
+  // User (2026-12-14): pachet nou „Verificare aplicație făcută cu AI” în consultanță (planul aprobat, oferta B).
+  const counts = { ai: 4, produse: 5, consultanta: 6 };
   for (const [locale, services] of [['ro', SERVICES], ['en', SERVICES_EN]]) {
     for (const service of services) assert.equal(service.packages.length, counts[service.slug]);
     const combined = services.find(service => service.slug === 'ai');
     assert.deepEqual(Array.from(combined.packages, offer => offer.id), ['integration', 'customer-assistant', 'shop-assistant', 'ai-readiness']);
     assert.notEqual(combined.packages[0].model, combined.packages[1].model);
     assert.equal(combined.packages[1].model, combined.packages[2].model);
-    for (const offer of combined.packages.slice(0, 3)) {
-      // User: "Cere oferta (poti scrie sub -- oferta se face in functie de complexitate)".
-      assert.equal(offer.from, locale === 'ro' ? 'Cere ofertă' : 'Request a quote');
-      assert.equal(offerPrice(offer.from), undefined);
-    }
+    // User (2026-12-14): prețuri și pentru integrare și cei doi asistenți (înainte „Cere ofertă”).
+    assert.deepEqual(Array.from(combined.packages.slice(0, 3), offer => offer.from), locale === 'ro' ? ['1.899 lei', '3.499 lei', '3.999 lei'] : ['€379', '€699', '€799']);
     assert.equal(services.some(service => service.slug === 'infrastructura'), false);
     assert.doesNotMatch(JSON.stringify(combined), /document-processing|automation-agent|ai-assessment|ai-feature|\bvoice\b|\bvocal\b/i);
   }
@@ -145,13 +151,150 @@ test('Portfolio service references point to categories still available after the
   }
 });
 
-test('Structured offers parse public EUR prices and omit unpriced quotes', () => {
+test('RO prices are in lei, without a VAT mention; EN keeps euro', () => {
+  // User (2026-12-14): prețurile RO în lei; apoi „nu scrie ca acl nu e platitor de tva”.
+  const { FAQ } = loadTs('src/data/faq.ts');
+  const { PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
+  const { LANDINGS } = loadTs('src/data/landings.ts');
+  const ro = JSON.stringify([SERVICES, FAQ.ro, PACKAGE_DETAILS.ro, LANDINGS]);
+  assert.doesNotMatch(ro, /€|\bEUR\b/);
+  assert.match(JSON.stringify([SERVICES_EN, FAQ.en, PACKAGE_DETAILS.en]), /€439/);
+  for (const file of ['src/components/sections/ServicesExplorer.tsx', 'src/components/sections/ServicesPreview.tsx', 'src/app/[locale]/servicii/[slug]/page.tsx', 'src/app/[locale]/servicii/[slug]/[pachet]/page.tsx', 'src/app/[locale]/servicii/[slug]/LandingPage.tsx', 'src/app/[locale]/servicii/[slug]/ConnectPage.tsx', 'src/lib/chat-knowledge.ts', 'src/lib/offer.ts']) {
+    assert.doesNotMatch(read(file), /VAT_NOTE|TVA/, file);
+  }
+  assert.doesNotMatch(JSON.stringify(FAQ), /TVA|VAT/);
+  for (const file of ['src/app/[locale]/servicii/[slug]/page.tsx', 'src/app/[locale]/servicii/[slug]/LandingPage.tsx']) {
+    assert.doesNotMatch(read(file), /priceCurrency: 'EUR'/, file);
+  }
+});
+
+test('Home lists packages with what you get and its price; /servicii shows what you get', () => {
+  // User (2026-12-14): „imi place ca si explica in aceeasi pagina ce anume fac” — fa 1 si 2; 3 pe pagina de intrebari, nu pe Acasa.
+  const preview = read('src/components/sections/ServicesPreview.tsx');
+  assert.ok(preview.includes('service.packages.slice(0, HOME_PACKAGES).map') && preview.includes('packageHref(service.slug, pkg)') && preview.includes('pkg.deliverable'), 'home: packages link to their pages');
+  // User (2026-12-14): „pe pagina acasa pune doar cate 3 carduri si restul pune vezi toate pachetele”.
+  assert.ok(preview.includes('const HOME_PACKAGES = 3;') && preview.includes('Vezi toate cele ${service.packages.length} pachete'));
+  for (const service of SERVICES) assert.ok(service.packages.length > 3, service.slug);
+  assert.ok(read('src/components/sections/ServicesExplorer.tsx').includes('solution-package-desc">{pkg.deliverable}'), '/servicii: what you get');
+  const { FAQ } = loadTs('src/data/faq.ts');
+  const costs = FAQ.ro.find(topic => topic.id === 'costuri').items.map(item => item.q + ' ' + item.a).join(' ');
+  for (const text of ['1.899 lei', '3.499 lei', '3.999 lei', '249 lei']) assert.ok(costs.includes(text), text);
+  assert.ok(!read('src/app/[locale]/page.tsx').includes('Faq'), 'no FAQ on home');
+});
+
+test('Package page titles carry the price and fit in 60 characters', () => {
+  // User (2026-12-14): titluri SEO cu preț, ca la snowglobe („…, de la 2.199 lei”).
+  const { PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
+  const { packageTitle } = loadTs('src/lib/offer.ts');
+  const titles = new Set();
+  for (const [locale, services] of [['ro', SERVICES], ['en', SERVICES_EN]]) {
+    for (const pkg of services.flatMap(service => service.packages)) {
+      const detail = PACKAGE_DETAILS[locale][pkg.id];
+      if (!detail) continue;
+      const title = packageTitle(detail.seo.title, pkg.name, pkg.from, locale === 'en');
+      if (offerPrice(pkg.from)) assert.ok(title.includes(pkg.from) && title.length <= 60, title);
+      assert.ok(!titles.has(title), `duplicate: ${title}`); titles.add(title);
+    }
+  }
+  assert.ok(read('src/app/[locale]/servicii/[slug]/[pachet]/page.tsx').includes('packageTitle(seo.title, found.pkg.name, found.pkg.from'));
+});
+
+test('No separate contact page: the form stays, with a cal.com booking link', () => {
+  // User (2026-12-14): fără pagină nouă de contact; formularul rămâne, plus programare prin cal.com.
+  assert.ok(read('src/lib/booking.ts').includes("'https://cal.com/acl-smartsoftware/discovery-call'"));
+  assert.ok(!fs.existsSync('src/app/[locale]/contact'), 'no /contact page');
+  assert.match(read('next.config.ts'), /source: '\/contact',\s*destination: '\/#contact'/, '/contact redirects to the form');
+  assert.ok(!read('src/app/sitemap.ts').includes("'/contact'"), 'not in sitemap');
+  assert.ok(read('src/components/sections/Contact.tsx').includes('href={BOOKING_URL} target="_blank" rel="noopener noreferrer"'), 'booking next to every form');
+  assert.ok(!read('src/components/layout/Footer.tsx').includes("href: '/contact'"), 'no footer link');
+  // User (2026-12-14): telefonul scos de sub formular; în footer pus înapoi, cu CUI și nr. Reg. Com.
+  assert.doesNotMatch(read('src/components/sections/Contact.tsx'), /tel:|0758/, 'no phone under the form');
+  const footer = read('src/components/layout/Footer.tsx');
+  assert.ok(footer.includes('href="tel:+40758154490"') && footer.includes('<BuildingsIcon') && footer.includes('CUI 51219715 · J2025007081009'), 'footer phone + company ids');
+});
+
+test('Former guide content lives on the relevant RO and EN package pages', () => {
+  const { PACKAGE_COSTS_RO, PACKAGE_COSTS_EN, APP_REVIEW_RO, APP_REVIEW_EN } = loadTs('src/data/package-guidance.ts');
+  const ids = new Set(SERVICES.flatMap(service => service.packages.map(pkg => pkg.id)));
+  assert.deepEqual(Object.keys(PACKAGE_COSTS_RO).sort(), Object.keys(PACKAGE_COSTS_EN).sort());
+  for (const [id, costs] of Object.entries(PACKAGE_COSTS_RO)) {
+    assert.ok(ids.has(id) && costs.factors.length > 0, id);
+    assert.ok(PACKAGE_COSTS_EN[id].factors.length > 0, id);
+    assert.equal(Boolean(costs.aftercare), Boolean(PACKAGE_COSTS_EN[id].aftercare), id);
+  }
+  assert.equal(APP_REVIEW_RO.sections[0].points.length, 6);
+  assert.equal(APP_REVIEW_EN.sections[0].points.length, 6);
+  assert.equal(APP_REVIEW_RO.delivery.items.length, APP_REVIEW_EN.delivery.items.length);
+  assert.doesNotMatch(JSON.stringify([PACKAGE_COSTS_RO, PACKAGE_COSTS_EN]), /€|\d[\d.]*\s*lei/);
+  assert.doesNotMatch(read('src/app/sitemap.ts'), /ghiduri/);
+  assert.doesNotMatch(read('src/app/[locale]/intrebari-frecvente/page.tsx'), /ghiduri/);
+  const pkgPage = read('src/app/[locale]/servicii/[slug]/[pachet]/page.tsx');
+  assert.match(pkgPage, /<PackageSummary pkgId=\{pkg.id\}/);
+  assert.match(read('src/app/[locale]/servicii/[slug]/ConnectPage.tsx'), /<PackageSummary pkgId="integration"/);
+  const summary = read('src/app/[locale]/servicii/[slug]/PackageSummary.tsx');
+  assert.match(summary, /<PackageGuidance sections=\{review.sections\}/);
+  assert.doesNotMatch(summary + read('src/app/[locale]/servicii/[slug]/PackageGuidance.tsx'), /<(details|select)\b/);
+  assert.ok(read('src/app/[locale]/intrebari-frecvente/page.tsx').includes('<ContactStrip variant="faq" />'));
+});
+
+test('The dedicated FAQ distinguishes the AI app review from a full audit in both languages', () => {
+  const { getFaqGroups } = loadTs('src/lib/faq.ts');
+  for (const locale of ['ro', 'en']) {
+    const packages = getServiceBySlug(locale, 'consultanta').packages;
+    const review = packages.find(pkg => pkg.id === 'ai-app-review');
+    const audit = packages.find(pkg => pkg.id === 'security-audit');
+    const questions = getFaqGroups(locale).find(group => group.id === 'securitate').items;
+    const priceAnswer = questions.find(item => item.a.includes(review.from) && item.a.includes(review.duration));
+    assert.ok(priceAnswer && !priceAnswer.a.includes(audit.from), locale);
+  }
+});
+
+test('AI-built app band on home: title 1, offer B read from the package', () => {
+  // User (2026-12-14): „mergem pe varianta titlu 1 si B”.
+  const band = read('src/components/sections/AiBuiltCheck.tsx');
+  assert.ok(band.includes('Ți-ai făcut aplicația cu AI? Bravo.') && band.includes('Acum hai să vedem dacă e și sigură.'), 'title 1');
+  assert.ok(band.includes("find(item => item.id === 'ai-app-review')") && band.includes('pkg.includes.map') && band.includes("packageHref('consultanta', pkg)"), 'checks, price and link from the package');
+  assert.ok(band.includes('href={BOOKING_URL}'), 'booking');
+  const pkg = SERVICES.find(s => s.slug === 'consultanta').packages;
+  assert.equal(pkg[0].id, 'security-audit', 'audit stays first');
+  assert.equal(pkg[1].id, 'ai-app-review', 'new package second, so home shows it');
+  assert.equal(pkg[1].includes.length, 6);
+});
+
+test('Booking links are visible: hero, contact page and the outlined link under the form', () => {
+  assert.ok(read('src/components/sections/Hero.tsx').includes('href={BOOKING_URL}'), 'hero');
+  assert.ok(read('src/components/sections/Contact.tsx').includes('className="contact-book-link"'), 'outlined link under the form');
+  assert.ok(read('src/app/rebrand.css').includes('a.contact-book-link { display: inline-flex'), 'pill style');
+});
+
+test('Structured offers parse public RON/EUR prices and omit unpriced quotes', () => {
+  // User (2026-12-14): prețurile RO în lei, EN rămâne în euro.
   assert.equal(offerPrice('€4.500'), '4500');
   assert.equal(offerPrice('€4,500'), '4500');
-  assert.equal(offerPrice('€500 / lună'), '500');
+  assert.equal(offerPrice('€500 / month'), '500');
+  assert.equal(offerPrice('22.500 lei'), '22500');
+  assert.equal(offerPrice('2.500 lei / lună'), '2500');
+  assert.equal(offerCurrency('22.500 lei'), 'RON');
+  assert.equal(offerCurrency('2.500 lei / lună'), 'RON');
+  assert.equal(offerCurrency('€4,500'), 'EUR');
   assert.equal(offerPrice('Cere ofertă'), undefined);
   assert.equal(offerPrice('Request a quote'), undefined);
   assert.equal(offerPrice(''), undefined);
+  const flat = offerPriceFields('999 lei');
+  assert.equal(flat.price, '999');
+  assert.equal(flat.priceCurrency, 'RON');
+  assert.equal(Object.keys(offerPriceFields('Cere ofertă')).length, 0);
+  for (const [label, currency, amount, unit] of [
+    ['249 lei / oră', 'RON', '249', 'HUR'], ['€49 / hour', 'EUR', '49', 'HUR'],
+    ['1.499 lei / lună', 'RON', '1499', 'MON'], ['€299 / month', 'EUR', '299', 'MON'],
+  ]) {
+    const fields = offerPriceFields(label);
+    assert.equal(fields.price, undefined, label);
+    assert.equal(fields.priceSpecification.price, amount, label);
+    assert.equal(fields.priceSpecification.priceCurrency, currency, label);
+    assert.equal(fields.priceSpecification.referenceQuantity.value, 1, label);
+    assert.equal(fields.priceSpecification.referenceQuantity.unitCode, unit, label);
+  }
 });
 
 test('Dani attribution includes IT Custom and FlotaPro without altering his quote', () => {
@@ -265,14 +408,21 @@ test('SEO titles and descriptions are unique across service and landing pages', 
   }
 });
 
-test('Service pages omit recommendations and use one package quote action', () => {
+test('Paid packages show the shared hero without a quote form', () => {
   const serviceDirectory = 'src/app/[locale]/servicii/[slug]';
   for (const filename of ['page.tsx', 'ConnectPage.tsx', 'LandingPage.tsx', '[pachet]/page.tsx']) {
     assert.doesNotMatch(read(`${serviceDirectory}/${filename}`), /RecommendedPackages|Discutăm detaliile|Let’s discuss the details/, filename);
   }
   const detail = read(`${serviceDirectory}/[pachet]/page.tsx`);
   assert.equal(Array.from(detail.matchAll(/<QuoteButton pkg=\{pkg\.name\}/g)).length, 1);
-  assert.doesNotMatch(detail, /Preț și durată|Price and timeline/);
+  assert.match(detail, /!hasPublishedPrice && <Contact/);
+  assert.match(detail, /!hasPublishedPrice && <QuoteButton/);
+  assert.match(detail, /<PackageHero/);
+  const connect = read(`${serviceDirectory}/ConnectPage.tsx`);
+  assert.match(connect, /<PackageHero/);
+  assert.doesNotMatch(connect, /<(?:Contact|QuoteButton)\b/);
+  assert.match(connect, /<ContactStrip\s*\/>/);
+  assert.match(detail, /<ContactStrip\s*\/>/);
 });
 
 test('Smart Connect keeps the owner decisions and matches between RO and EN', () => {
@@ -280,8 +430,10 @@ test('Smart Connect keeps the owner decisions and matches between RO and EN', ()
   assert.ok(!SERVICES.some(service => service.slug === CONNECT_SLUG), 'Connect stays outside the 3 categories');
   for (const key of ['processes', 'includes', 'excludes', 'steps']) assert.equal(CONNECT.ro[key].length, CONNECT.en[key].length, key);
   assert.equal(CONNECT.ro.processes.length, 4);
+  // User (2026-12-14): integrarea „incepand de la 1899”; toate linkurile pachetului duc la Smart Connect, deci același preț.
+  assert.equal(CONNECT.ro.price, SERVICES.flatMap(s => s.packages).find(p => p.id === 'integration').from);
+  assert.equal(CONNECT.en.price, SERVICES_EN.flatMap(s => s.packages).find(p => p.id === 'integration').from);
   for (const c of [CONNECT.ro, CONNECT.en]) {
-    assert.doesNotMatch(c.price, /€|\d/, 'no amount shown');
     assert.match(c.term, /^3-4 /);
     assert.match(c.limit, /\b3\b/);
     for (const process of c.processes) assert.equal(process.steps.length, 3, process.title);
@@ -318,7 +470,7 @@ test('Every package except integration has its own complete RO/EN page, in the s
   const sitemap = read('src/app/sitemap.ts');
   assert.ok(sitemap.includes('packageDetailPath(s.slug, pkg.id)'), 'package pages in sitemap');
   const page = read('src/app/[locale]/servicii/[slug]/[pachet]/page.tsx');
-  assert.ok(page.includes("...(price ? { priceCurrency: 'EUR', price } : {})"), 'no empty price in JSON-LD');
+  assert.ok(page.includes('...offerPriceFields(pkg.from)'), 'structured price from the package');
   assert.ok(page.includes('notFound()') && page.includes('<QuoteButton pkg={pkg.name}'), 'invalid combos 404; quote preselects the package');
 });
 
@@ -333,7 +485,9 @@ test('Legal pages are noindex and left out of the sitemap; home snippet fits Goo
   for (const [, field, value] of home.matchAll(/(title|description): '([^']+)',\n/g)) {
     assert.ok(value.length <= (field === 'title' ? 60 : 160), `${field}: ${value.length}`);
   }
-  assert.ok(home.includes('https://maps.google.com/?cid=8923279300927910444'));
+  assert.ok(read('src/lib/seo.ts').includes("GOOGLE_PROFILE_URL = 'https://maps.google.com/?cid=8923279300927910444'") && home.includes('GOOGLE_PROFILE_URL]'));
+  // User (2026-12-14): link spre recenziile Google pe site (Despre noi, lângă recenzii), fără notă scrisă de mână.
+  assert.ok(read('src/app/[locale]/despre-noi/page.tsx').includes('href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer"'));
 });
 
 test('Footer links to every RO landing page', () => {
@@ -363,7 +517,7 @@ test('Structured data no longer emits FAQPage and home declares one Professional
 
 test('Contact form offers a small-budget option and analytics events carry no form data', () => {
   const contact = read('src/components/sections/Contact.tsx');
-  assert.ok(contact.includes("'Sub 1.200 €'") && contact.includes("'Under €1,200'"));
+  assert.ok(contact.includes("'Sub 6.000 lei'") && contact.includes("'Under €1,200'"));
   assert.match(contact, /track\('contact_success', \{ locale \}\)/);
   const clicks = read('src/components/layout/TrackContactClicks.tsx');
   assert.ok(!/track\([^)]*href/.test(clicks), 'href must not be sent');
@@ -401,8 +555,9 @@ test('Solutions are grouped by client need and the two assessments keep the appr
   for (const [locale, services] of [['ro', SERVICES], ['en', SERVICES_EN]]) {
     assert.deepEqual(Array.from(services, service => service.need), needs[locale]);
     const offers = services.flatMap(service => service.packages);
-    assert.equal(numeric(offers.find(offer => offer.id === 'ai-readiness').from), 800);
-    assert.equal(numeric(offers.find(offer => offer.id === 'modernization').from), 1500);
+    // RO în lei, EN în euro (prețuri proprietar 2026-12-14).
+    assert.equal(numeric(offers.find(offer => offer.id === 'ai-readiness').from), locale === 'ro' ? 2499 : 499);
+    assert.equal(numeric(offers.find(offer => offer.id === 'modernization').from), locale === 'ro' ? 2999 : 599);
     assert.match(offers.find(offer => offer.id === 'security-audit').includes.join(' '), locale === 'ro' ? /Review de cod/ : /Code review/);
     assert.equal(services.find(service => service.slug === 'consultanta').packages[0].id, 'security-audit', 'audit stays first: the detail hero reads packages[0]');
   }
@@ -417,7 +572,7 @@ test('Solutions are grouped by client need and the two assessments keep the appr
 
 test('Service pages keep visitors in place: own contact form, in-page quote buttons, anchorless cross-page links', () => {
   // User (2026-12-06): „trebuie sa duca concret undeva, nu in mijloc de pagina sau aiurea”; „Da, varianta A”.
-  const pages = ['src/app/[locale]/servicii/page.tsx', 'src/app/[locale]/servicii/[slug]/page.tsx', 'src/app/[locale]/servicii/[slug]/LandingPage.tsx', 'src/app/[locale]/servicii/[slug]/ConnectPage.tsx'];
+  const pages = ['src/app/[locale]/servicii/page.tsx', 'src/app/[locale]/servicii/[slug]/page.tsx', 'src/app/[locale]/servicii/[slug]/LandingPage.tsx'];
   for (const file of pages) {
     const source = read(file);
     assert.ok(source.includes('<Contact idx={null} />'), `${file} has its own contact form`);
@@ -437,7 +592,8 @@ test('Products include the online store, and every comparison row covers each co
   for (const services of [SERVICES, SERVICES_EN]) {
     const products = services.find(service => service.slug === 'produse').packages;
     assert.deepEqual(Array.from(products, offer => offer.id), ['website', 'online-store', 'app-web', 'mvp-saas', 'product-mvp']);
-    assert.equal(offerPrice(products[1].from), undefined, 'online store has no invented price');
+    // User (2026-12-14): „magazin online - incepand de la 3499 lei”.
+    assert.equal(offerPrice(products[1].from), services === SERVICES ? '3499' : '699', 'online store price set by the owner');
   }
   const detail = read('src/app/[locale]/servicii/[slug]/page.tsx');
   const ids = JSON.parse(detail.match(/const COMPARE_IDS = (\[[^\]]+\])/)[1].replace(/'/g, '"'));
@@ -484,7 +640,7 @@ test('Projects live in the portfolio; home shows solutions after the hero', () =
   assert.ok(grid.includes('{c.problem}') && grid.includes('c.how.map') && grid.includes('id={projectAnchor(c.slug)}'), 'portfolio rows: problem, built, how, stable anchors');
   // 2026-12-07: între hero și Soluții vine secțiunea cu problema de după lansare.
   assert.match(home, /<Hero \/>\s*<RevealOnScroll>\s*<HomeProblem \/>\s*<\/RevealOnScroll>\s*<RevealOnScroll>\s*<ServicesPreview \/>/);
-  assert.match(home, /<ServicesPreview \/>\s*<\/RevealOnScroll>\s*<RevealOnScroll>\s*<Process \/>/);
+  assert.match(home, /<ServicesPreview \/>\s*<\/RevealOnScroll>\s*<RevealOnScroll>\s*<AiBuiltCheck \/>\s*<\/RevealOnScroll>\s*<RevealOnScroll>\s*<Process \/>/);
   const about = read('src/app/[locale]/despre-noi/page.tsx');
   assert.ok(about.includes('href="/#proces"'));
   const process = read('src/components/sections/Process.tsx');
@@ -538,23 +694,30 @@ test('FAQ page is the only place with questions, in the header, grouped by topic
   });
   // Prețurile din răspunsuri sunt cele publicate la pachete.
   const answers = FAQ.ro.flatMap(topic => topic.items.map(item => item.a)).join(' ');
-  for (const price of ['€800', '€1.200', '€3.500', '€4.500', '€500', '€1.500']) assert.ok(answers.includes(price), price);
+  for (const price of ['2.499 lei', '2.199 lei', '13.999 lei', '14.999 lei', '1.499 lei', '3.999 lei']) assert.ok(answers.includes(price), price);
   const prices = new Set(SERVICES.flatMap(service => service.packages.map(pkg => pkg.from)));
-  for (const price of ['€800', '€1.200', '€3.500', '€4.500', '€500 / lună', '€1.500']) assert.ok(prices.has(price), `package price ${price}`);
+  for (const price of ['2.499 lei', '2.199 lei', '13.999 lei', '14.999 lei', '1.499 lei / lună', '3.999 lei', '2.999 lei']) assert.ok(prices.has(price), `package price ${price}`);
 });
 
-test('Package pages show the visual sections and the free year of support only for built packages', () => {
-  // User (2026-12-07): secțiunile de sub hero pe paginile de pachet, „mai catchy” (machetă aprobată).
+test('Package pages show visible facts and a free year of support only for built packages', () => {
   const page = read('src/app/[locale]/servicii/[slug]/[pachet]/page.tsx');
-  for (const cls of ['pkg-flow-card is-before', 'pkg-flow-card is-after', 'pkg-flow-get', 'pkg-who', 'pkg-timeline']) assert.ok(page.includes(cls), cls);
-  const compare = read('src/app/[locale]/servicii/[slug]/[pachet]/PackageCompare.tsx');
-  assert.ok(compare.includes('pkg-get-yes') && compare.includes('pkg-get-no') && compare.includes('{support &&'), 'includes, excludes, conditional support');
+  const connect = read('src/app/[locale]/servicii/[slug]/ConnectPage.tsx');
+  const timeline = read('src/app/[locale]/servicii/[slug]/PackageTimeline.tsx');
+  assert.match(page, /<PackageTimeline locale=\{locale\} steps=\{detail.steps\}/);
+  assert.match(connect, /<PackageTimeline locale=\{locale\} steps=\{c.steps\}/);
+  assert.match(timeline, /className="pkg-timeline"/);
+  assert.doesNotMatch(page, /PackageExample/);
+  const summary = read('src/app/[locale]/servicii/[slug]/PackageSummary.tsx');
+  assert.match(summary, /aria-labelledby="package-handover"/);
+  assert.match(page, /support=\{PACKAGES_WITH_SUPPORT.has\(pkg.id\)/);
+  assert.match(connect, /support=\{c.support\}/);
   const { PACKAGES_WITH_SUPPORT, PACKAGE_DETAILS } = loadTs('src/data/package-details.ts');
   for (const id of PACKAGES_WITH_SUPPORT) {
     assert.ok(PACKAGE_DETAILS.ro[id], id);
     assert.ok(PACKAGE_DETAILS.ro[id].steps.some(step => step.text.includes('un an de suport')), `${id} promises support in its steps`);
   }
   for (const id of ['security-audit', 'maintenance', 'modernization', 'project-consultation', 'ai-readiness', 'data-migration']) assert.ok(!PACKAGES_WITH_SUPPORT.has(id), id);
+  for (const locale of ['ro', 'en']) assert.ok(CONNECT[locale].support && !CONNECT[locale].includes.includes(CONNECT[locale].support), locale);
 });
 
 test('Home shows the after-launch problem between the hero and Solutions, both sides in the HTML', () => {

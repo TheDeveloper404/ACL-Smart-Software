@@ -44,9 +44,10 @@ export default function ServicesExplorer({ services, locale }: { services: Servi
           <strong>{step.tool}</strong>
         </span>)}
       </p>}
-      <ul className="solution-packages">{service.packages.map(pkg => <li key={pkg.id}><Link href={packageHref(service.slug, pkg)}>
+      <ul className="solution-packages" style={{ '--pkg-count': service.packages.length } as React.CSSProperties}>{service.packages.map(pkg => <li key={pkg.id}><Link href={packageHref(service.slug, pkg)}>
         <span className="solution-package-name">{pkg.name}</span>
-        <span className="solution-package-price">{offerPrice(pkg.from) ? <>{en ? 'from ' : 'de la '}<strong>{pkg.from}</strong></> : <><strong>{pkg.from}</strong><small>{en ? 'based on complexity' : 'în funcție de complexitate'}</small></>}</span>
+        <span className="solution-package-desc">{pkg.deliverable}</span>
+        <span className="solution-package-price">{offerPrice(pkg.from) ? <>{en ? 'starting from ' : 'începând de la '}<strong>{pkg.from}</strong></> : <><strong>{pkg.from}</strong><small>{en ? 'based on complexity' : 'în funcție de complexitate'}</small></>}</span>
         <ArrowRightIcon size={20} aria-hidden="true" />
       </Link></li>)}</ul>
     </article>)}

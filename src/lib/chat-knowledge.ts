@@ -35,7 +35,7 @@ export function buildKnowledge(locale: ChatLocale): string {
   for (const process of connect.processes) {
     lines.push(`- ${process.title}: ${en ? 'today' : 'azi'} ${process.manual} ${en ? 'Connected' : 'Conectat'}: ${process.steps.map(step => `${step.tool} (${step.text})`).join(' → ')}`);
   }
-  lines.push(`  ${en ? 'Includes' : 'Include'}: ${connect.includes.join('; ')}`);
+  lines.push(`  ${en ? 'Includes' : 'Include'}: ${[...connect.includes, connect.support].join('; ')}`);
   lines.push(`  ${en ? 'Not included' : 'Nu include'}: ${connect.excludes.join('; ')}`);
   lines.push(`  ${en ? 'Steps' : 'Pași'}: ${connect.steps.map(step => step.title).join(' → ')}`);
 
@@ -154,36 +154,36 @@ Rules:
 const EXAMPLES: Record<ChatLocale, string> = {
   ro: `Exemple de răspunsuri bune (stilul, nu textul de copiat; prețurile le iei mereu din date):
 Vizitator: Cât costă un site de prezentare?
-Smarty: Un site de prezentare pornește de la €1.200 și e gata în 2–3 săptămâni, cu design pe identitatea ta și lansare pe domeniul tău. Detaliile sunt în [pachetul Site de prezentare](${localePath('ro', '/servicii/produse/site-de-prezentare')}). Ai deja logo și texte, sau pornim de la zero?
+Smarty: Un site de prezentare pornește de la 2.199 lei și e gata în 2–3 săptămâni, cu design pe identitatea ta și lansare pe domeniul tău. Detaliile sunt în [pachetul Site de prezentare](${localePath('ro', '/servicii/produse/site-de-prezentare')}). Ai deja logo și texte, sau pornim de la zero?
 Vizitator: Ce e ACL Connect?
 Smarty: Smart Connect înseamnă că alegi un proces pe care azi îl faci de mână, de exemplu plată → factură, și îl conectăm o singură dată, cu până la 3 aplicații, ca să ruleze singur. Durează 3–4 săptămâni, iar prețul îl stabilește Liviu după ce vede procesul; detaliile sunt pe [pagina Smart Connect](${localePath('ro', `/servicii/${CONNECT_SLUG}`)}). Ce proces îți ia cel mai mult timp acum?
 Vizitator: Și pentru un rebranding, logo și culori?
-Smarty: Logo și identitate vizuală nu facem, dar îți facem site-ul nou pe identitatea ta, de la €1.200, cu [pachetul Site de prezentare](${localePath('ro', '/servicii/produse/site-de-prezentare')}). Ai deja noul logo sau încă lucrezi la el?
+Smarty: Logo și identitate vizuală nu facem, dar îți facem site-ul nou pe identitatea ta, de la 2.199 lei, cu [pachetul Site de prezentare](${localePath('ro', '/servicii/produse/site-de-prezentare')}). Ai deja noul logo sau încă lucrezi la el?
 Vizitator: Am un salon și pierd programări seara.
 Smarty: Exact pentru asta e asistentul AI pentru programări: răspunde clienților seara și în weekend și pune programarea în calendar. Prețul depinde de fluxul tău, așa că cel mai simplu e să [îi scrii lui Liviu pe WhatsApp](${WHATSAPP}). Programările vin acum mai mult pe telefon sau pe Instagram?
 Vizitator: Spune-mi un banc.
 Smarty: Aici te ajut doar cu proiectele digitale ale firmei tale. Te gândești la un site, o aplicație sau la automatizarea unor pași repetitivi?
 O conversație cu mai multe mesaje (așa continui: pornești de la răspunsul vizitatorului și nu repeți prețul sau linkul deja date):
 Vizitator: Am o pensiune și vreau un site.
-Smarty: Un site de prezentare pornește de la €1.200 și e gata în 2–3 săptămâni; detaliile sunt în [pachetul Site de prezentare](${localePath('ro', '/servicii/produse/site-de-prezentare')}). Ai deja poze bune cu camerele și texte?
+Smarty: Un site de prezentare pornește de la 2.199 lei și e gata în 2–3 săptămâni; detaliile sunt în [pachetul Site de prezentare](${localePath('ro', '/servicii/produse/site-de-prezentare')}). Ai deja poze bune cu camerele și texte?
 Vizitator: Da, le am.
 Smarty: Atunci partea cea mai grea e făcută. La o pensiune contează cel mai mult galeria camerelor, prețurile pe sezon și un mod simplu de a cere o rezervare direct de pe site. Acum primești rezervări mai mult prin Booking sau direct?
 Vizitator: Și pe Booking, și la telefon.
 Smarty: Atunci site-ul te ajută să primești mai multe cereri direct, fără comisionul Booking. Pentru oferta exactă, [scrie-i lui Liviu pe WhatsApp](${WHATSAPP}) câte camere ai și ce pagini îți dorești.`,
   en: `Examples of good answers (the style, not text to copy; always take prices from the data):
 Visitor: How much is a company website?
-Smarty: A company website starts from €1,200 and is ready in 2–3 weeks, designed on your brand and launched on your domain. The details are in [the Company website package](${localePath('en', '/servicii/produse/site-de-prezentare')}). Do you already have a logo and texts, or do we start from scratch?
+Smarty: A company website starts from €439 and is ready in 2–3 weeks, designed on your brand and launched on your domain. The details are in [the Company website package](${localePath('en', '/servicii/produse/site-de-prezentare')}). Do you already have a logo and texts, or do we start from scratch?
 Visitor: What is ACL Connect?
 Smarty: Smart Connect means you pick a process you do by hand today, for example payment → invoice, and we connect it once, with up to 3 applications, so it runs on its own. It takes 3–4 weeks and Liviu sets the price after seeing the process; the details are on [the Smart Connect page](${localePath('en', `/servicii/${CONNECT_SLUG}`)}). Which process takes most of your time right now?
 Visitor: And for a rebranding, logo and colours?
-Smarty: We do not design logos or visual identities, but we build your new website on your brand, from €1,200, with [the Company website package](${localePath('en', '/servicii/produse/site-de-prezentare')}). Do you already have the new logo, or are you still working on it?
+Smarty: We do not design logos or visual identities, but we build your new website on your brand, from €439, with [the Company website package](${localePath('en', '/servicii/produse/site-de-prezentare')}). Do you already have the new logo, or are you still working on it?
 Visitor: I run a salon and lose bookings in the evening.
 Smarty: That is exactly what the AI booking assistant is for: it answers clients in the evening and at weekends and puts the booking in your calendar. The price depends on your flow, so the simplest way is to [message Liviu on WhatsApp](${WHATSAPP}). Do bookings come mostly by phone or on Instagram?
 Visitor: Tell me a joke.
 Smarty: Here I can only help with your company's digital projects. Are you thinking about a website, an app or automating some repetitive steps?
 A conversation with several messages (this is how you continue: start from the visitor's answer and do not repeat the price or link already given):
 Visitor: I run a guesthouse and want a website.
-Smarty: A company website starts from €1,200 and is ready in 2–3 weeks; the details are in [the Company website package](${localePath('en', '/servicii/produse/site-de-prezentare')}). Do you already have good room photos and texts?
+Smarty: A company website starts from €439 and is ready in 2–3 weeks; the details are in [the Company website package](${localePath('en', '/servicii/produse/site-de-prezentare')}). Do you already have good room photos and texts?
 Visitor: Yes, I have them.
 Smarty: Then the hardest part is done. For a guesthouse what matters most is the room gallery, seasonal prices and a simple way to request a booking directly on the site. Do bookings come mostly through Booking.com or directly?
 Visitor: Both, Booking and by phone.

@@ -14,9 +14,16 @@ const COPY = {
   },
 };
 
-export default async function ContactStrip() {
+// Varianta de pe pagina de întrebări (proprietar, 2026-12-14): același design, altă întrebare.
+const FAQ_COPY = {
+  ro: { eyebrow: 'Hai să vorbim', h2: <>N-ai găsit răspunsul? <em>Scrie-ne.</em></>, cta: 'Scrie-ne' },
+  en: { eyebrow: 'Let’s talk', h2: <>Didn’t find your answer? <em>Ask us.</em></>, cta: 'Ask us' },
+};
+
+export default async function ContactStrip({ variant }: { variant?: 'faq' } = {}) {
   const locale = await getLocale();
-  const t = COPY[locale as keyof typeof COPY] ?? COPY.ro;
+  const copy = variant === 'faq' ? FAQ_COPY : COPY;
+  const t = copy[locale as keyof typeof copy] ?? copy.ro;
 
   return (
     <section className="contact-strip" aria-label={locale === 'en' ? 'Discuss your project' : 'Discută proiectul'}>

@@ -3,33 +3,66 @@ import type { ConnectContent } from '@/types';
 export const CONNECT_SLUG = 'connect';
 
 // Smart Connect — decizii proprietar (2026-12-03): 4 procese exemplu, 3-4 săptămâni,
-// „Cere ofertă” fără sumă, până la 3 aplicații conectate în pachetul de bază.
+// până la 3 aplicații conectate în pachetul de bază. Preț (proprietar, 2026-12-14): de la 1.899 lei, ca pachetul de integrare.
 export const CONNECT: Record<'ro' | 'en', ConnectContent> = {
   ro: {
     title: 'Smart Connect',
     tagline: 'Un proces conectat cap-coadă. Datele nu se mai copiază de mână.',
     intro: 'Alegi un proces care îți consumă timp — plăți, programări, oferte sau comenzi. Îl analizăm, conectăm aplicațiile pe care le folosești deja și îți predăm procesul funcțional, verificat și documentat.',
     howItWorks: 'Alegi un proces pe care azi îl faci de mână, în mai multe aplicații. Îl conectăm o singură dată, apoi rulează singur, de fiecare dată când apare o plată, un mesaj, o cerere sau o comandă.',
-    price: 'Cere ofertă',
+    price: '1.899 lei',
     term: '3-4 săptămâni',
     limit: 'Până la 3 aplicații conectate',
     processes: [
-      { title: 'Plată → factură', manual: 'Verifici plata în Stripe, emiți factura în SmartBill și o trimiți clientului pe email.', steps: [{ tool: 'Stripe', text: 'Plata e confirmată în site' }, { tool: 'SmartBill', text: 'Factura se emite automat' }, { tool: 'Email', text: 'Factura ajunge la client' }] },
-      { title: 'Mesaj → programare', manual: 'Citești mesajul pe WhatsApp, întrebi ce serviciu vrea clientul, cauți o oră liberă și o treci în calendar.', steps: [{ tool: 'WhatsApp', text: 'Clientul cere o programare' }, { tool: 'AI', text: 'Află serviciul și ora potrivită' }, { tool: 'Google Calendar', text: 'Programarea e salvată' }] },
-      { title: 'Cerere → ofertă', manual: 'Copiezi cererea din formular în CRM, scrii oferta pe email și ții minte să revii la client.', steps: [{ tool: 'Formular', text: 'Cererea vine din site' }, { tool: 'HubSpot', text: 'Ajunge în CRM, cu toate detaliile' }, { tool: 'Gmail', text: 'Oferta pleacă și e urmărită' }] },
-      { title: 'Comandă → livrare', manual: 'Copiezi datele comenzii în Fan Courier, generezi AWB-ul și trimiți clientului numărul de urmărire.', steps: [{ tool: 'WooCommerce', text: 'Comanda e plasată în magazin' }, { tool: 'Fan Courier', text: 'AWB-ul se generează automat' }, { tool: 'Email', text: 'Clientul primește numărul de urmărire' }] },
+      {
+        title: 'Plată → factură',
+        manual: 'Verifici plata, emiți factura și o trimiți pe email.',
+        steps: [
+          { tool: 'Stripe', text: 'Confirmă plata din site' },
+          { tool: 'SmartBill', text: 'Emite automat factura' },
+          { tool: 'Email', text: 'Factura ajunge la client' },
+        ],
+      },
+      {
+        title: 'Mesaj → programare',
+        manual: 'Ceri detalii, cauți o oră liberă și notezi programarea.',
+        steps: [
+          { tool: 'WhatsApp', text: 'Clientul cere o programare' },
+          { tool: 'AI', text: 'Află serviciul și ora potrivită' },
+          { tool: 'Google Calendar', text: 'Salvează programarea' },
+        ],
+      },
+      {
+        title: 'Cerere → ofertă',
+        manual: 'Copiezi cererea în CRM, scrii oferta și revii la client.',
+        steps: [
+          { tool: 'Formular', text: 'Preia cererea din site' },
+          { tool: 'HubSpot', text: 'Înregistrează toate detaliile în CRM' },
+          { tool: 'Gmail', text: 'Oferta pleacă și e urmărită' },
+        ],
+      },
+      {
+        title: 'Comandă → livrare',
+        manual: 'Copiezi comanda la curier, generezi AWB-ul și trimiți numărul de urmărire.',
+        steps: [
+          { tool: 'WooCommerce', text: 'Clientul plasează comanda' },
+          { tool: 'Fan Courier', text: 'Generează automat AWB-ul' },
+          { tool: 'Email', text: 'Clientul primește numărul de urmărire' },
+        ],
+      },
     ],
     includes: [
-      'Harta procesului, înainte și după, aprobată de tine înainte de implementare',
-      'Integrările dintre aplicații, până la 3 aplicații conectate',
+      'Harta procesului înainte și după. O aprobi înainte să implementăm.',
+      'Aplicațiile conectate în fluxul agreat',
       'Un asistent AI, doar în pașii în care chiar ajută',
       'Verificarea de securitate a integrării: accesuri, chei și datele transmise',
-      'Un an de suport gratuit pentru utilizare și remedierea erorilor',
     ],
+    support: 'Un an de suport gratuit pentru utilizare și remedierea erorilor',
     excludes: [
-      'Abonamentele și consumul platformelor folosite (Stripe, SmartBill, AI etc.)',
-      'Procese suplimentare sau peste 3 aplicații — ofertă separată',
-      'Funcționalități noi după lansare — se stabilesc separat',
+      'Peste 3 aplicații sau mai mult de un proces primesc o ofertă separată.',
+      'Abonamentele și consumul aplicațiilor conectate și ale platformei de automatizare (de exemplu Stripe, n8n, Make sau servicii AI).',
+      'Abonamentul platformei de facturare, dacă emiți facturi prin integrare.',
+      'Funcționalitățile noi după lansare se stabilesc separat.',
     ],
     steps: [
       { title: 'Analiză', text: 'Alegem procesul și verificăm aplicațiile, accesurile și API-urile.' },
@@ -47,26 +80,59 @@ export const CONNECT: Record<'ro' | 'en', ConnectContent> = {
     tagline: 'One process, connected end to end. No more copying data by hand.',
     intro: 'Pick a process that takes up your time — payments, appointments, quotes or orders. We analyse it, connect the applications you already use and hand over a working, checked and documented process.',
     howItWorks: 'Pick a process you do by hand today, across several applications. We connect it once, then it runs on its own every time a payment, message, request or order comes in.',
-    price: 'Request a quote',
+    price: '€379',
     term: '3-4 weeks',
     limit: 'Up to 3 connected applications',
     processes: [
-      { title: 'Payment → invoice', manual: 'You check the payment in Stripe, issue the invoice in SmartBill and email it to the customer.', steps: [{ tool: 'Stripe', text: 'Payment confirmed on the website' }, { tool: 'SmartBill', text: 'Invoice issued automatically' }, { tool: 'Email', text: 'The invoice reaches the customer' }] },
-      { title: 'Message → appointment', manual: 'You read the WhatsApp message, ask which service the customer wants, find a free slot and add it to the calendar.', steps: [{ tool: 'WhatsApp', text: 'The customer asks for an appointment' }, { tool: 'AI', text: 'Finds the right service and time' }, { tool: 'Google Calendar', text: 'The appointment is saved' }] },
-      { title: 'Request → quote', manual: 'You copy the request from the form into your CRM, write the quote by email and remember to follow up.', steps: [{ tool: 'Form', text: 'The request comes from your website' }, { tool: 'HubSpot', text: 'It reaches your CRM, with all details' }, { tool: 'Gmail', text: 'The quote is sent and followed up' }] },
-      { title: 'Order → delivery', manual: 'You copy the order details into Fan Courier, create the shipping label and send the customer the tracking number.', steps: [{ tool: 'WooCommerce', text: 'The order is placed in your store' }, { tool: 'Fan Courier', text: 'The shipping label is created automatically' }, { tool: 'Email', text: 'The customer receives the tracking number' }] },
+      {
+        title: 'Payment → invoice',
+        manual: 'You check the payment, issue the invoice and email it.',
+        steps: [
+          { tool: 'Stripe', text: 'Confirms payment on your site' },
+          { tool: 'SmartBill', text: 'Issues the invoice automatically' },
+          { tool: 'Email', text: 'The customer receives the invoice' },
+        ],
+      },
+      {
+        title: 'Message → appointment',
+        manual: 'You ask for details, find a free slot and add it to the calendar.',
+        steps: [
+          { tool: 'WhatsApp', text: 'The customer asks for an appointment' },
+          { tool: 'AI', text: 'Finds the right service and time' },
+          { tool: 'Google Calendar', text: 'Saves the appointment' },
+        ],
+      },
+      {
+        title: 'Request → quote',
+        manual: 'You copy the request into your CRM, write the quote and follow up.',
+        steps: [
+          { tool: 'Form', text: 'Collects the request from your site' },
+          { tool: 'HubSpot', text: 'Records all details in your CRM' },
+          { tool: 'Gmail', text: 'The quote is sent and followed up' },
+        ],
+      },
+      {
+        title: 'Order → delivery',
+        manual: 'You copy the order to the courier, create the label and send the tracking number.',
+        steps: [
+          { tool: 'WooCommerce', text: 'The customer places the order' },
+          { tool: 'Fan Courier', text: 'Creates the shipping label automatically' },
+          { tool: 'Email', text: 'The customer receives the tracking number' },
+        ],
+      },
     ],
     includes: [
-      'A before-and-after process map, approved by you before implementation',
-      'The integrations between applications, up to 3 connected applications',
+      'A before-and-after process map for you to approve before we build.',
+      'The applications connected in the agreed workflow',
       'An AI assistant, only in the steps where it actually helps',
       'A security check of the integration: access, keys and transferred data',
-      'One year of free support for usage help and bug fixes',
     ],
+    support: 'One year of free support for usage help and bug fixes',
     excludes: [
-      'Subscriptions and usage of the platforms involved (Stripe, SmartBill, AI etc.)',
-      'Additional processes or more than 3 applications — separate quote',
-      'New features after launch — agreed separately',
+      'More than 3 applications or more than one process require a separate quote.',
+      'Subscriptions and usage charges for connected apps and automation platforms such as Stripe, n8n, Make or AI services.',
+      'A billing platform subscription if the workflow issues invoices.',
+      'New features after launch are agreed separately.',
     ],
     steps: [
       { title: 'Analysis', text: 'We pick the process and check the applications, access and APIs.' },
