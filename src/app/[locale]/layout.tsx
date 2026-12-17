@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Space_Grotesk, Inter_Tight } from 'next/font/google';
+import { Space_Grotesk, Inter_Tight, Chakra_Petch } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -26,6 +26,15 @@ const interTight = Inter_Tight({
   variable: '--font-inter',
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
+
+// Font „robotic” pentru numele firmei, etichetele mici si cifre (2026-12-17, ales de proprietar). `latin-ext` pentru ă, ș, ț;
+// 400 pentru „Smart Software” din numele firmei.
+const chakraPetch = Chakra_Petch({
+  variable: '--font-chakra',
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
@@ -78,7 +87,7 @@ export default async function RootLayout({ children, params }: { children: React
   return (
     <html
       lang={locale}
-      className={`${spaceGrotesk.variable} ${interTight.variable}`}
+      className={`${spaceGrotesk.variable} ${interTight.variable} ${chakraPetch.variable}`}
     >
       <body suppressHydrationWarning data-palette="lime" data-mode="dark" data-font="grotesk" data-density="comfortable">
         {/* Fără `messages`: nu folosim cataloage de mesaje (useTranslations) — textul e pe

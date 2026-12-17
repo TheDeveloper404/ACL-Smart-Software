@@ -46,7 +46,7 @@ const LANGS = [{ code: 'ro', name: 'Română' }, { code: 'en', name: 'English' }
 
 const COPY = {
   ro: { brand: 'ACL Smart Software — acasă', cta: 'Discută proiectul →', open: 'Deschide meniu', close: 'Închide meniu', nav: 'Navigare principală', menu: 'Meniu mobil', lang: 'Limba site-ului' },
-  en: { brand: 'ACL Smart Software — home', cta: 'Discuss your project →', open: 'Open menu', close: 'Close menu', nav: 'Main navigation', menu: 'Mobile menu', lang: 'Site language' },
+  en: { brand: 'ACL Smart Software — home', cta: 'Discuss a project →', open: 'Open menu', close: 'Close menu', nav: 'Main navigation', menu: 'Mobile menu', lang: 'Site language' },
 };
 
 export default function Nav() {

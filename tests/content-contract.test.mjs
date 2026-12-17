@@ -734,7 +734,7 @@ test('Package pages show visible facts and a free year of support only for built
 });
 
 test('Home shows the after-launch problem between the hero and Solutions, both sides in the HTML', () => {
-  // User (2026-12-07): problemă înainte de Soluții, „La mulți” / „La ACL”, cardul 3 cu „Răspunde același om”.
+  // User (2026-12-07): problemă înainte de Soluții, „La alte firme” (din 2026-12-17) / „La ACL”, cardul 3 cu „Răspunde același om”.
   const home = read('src/app/[locale]/page.tsx');
   assert.ok(home.indexOf('<Hero />') < home.indexOf('<HomeProblem />') && home.indexOf('<HomeProblem />') < home.indexOf('<ServicesPreview />'), 'order');
   const section = read('src/components/sections/HomeProblem.tsx');

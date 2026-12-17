@@ -4,28 +4,28 @@ import { ArrowDownIcon } from '@phosphor-icons/react/dist/ssr/ArrowDown';
 
 const COPY = {
   ro: {
-    eyebrow: 'După lansare', title: 'Automatizarea merge.', titleEm: 'Până într-o zi.',
-    sub: 'O factură nu mai pleacă. Asistentul AI răspunde greșit. Pe cine suni?',
-    toggle: 'Compară', labels: { many: 'La mulți', acl: 'La ACL' },
+    eyebrow: 'Când ceva se strică', title: 'Site-ul și automatizările merg.', titleEm: 'Până într-o zi.',
+    sub: 'Site-ul cade în plină campanie. Formularul nu mai trimite cereri și afli după o lună. O factură nu mai pleacă. Pe cine suni?',
+    toggle: 'Compară', labels: { many: 'La alte firme', acl: 'La ACL' },
     steps: {
-      many: ['Scrii la firmă și ajungi la un departament de suport', 'Omul care l-a construit lucrează acum la alte proiecte', 'Explici totul de la zero și aștepți zile pentru o reparație'],
-      acl: ['Scrii direct celui care l-a construit', 'Știe deja procesul tău și aplicațiile conectate', 'Nu explici nimic de la zero. Răspunde același om.'],
+      many: ['Deschizi un tichet și primești un răspuns automat', 'Cine ți-a făcut site-ul a plecat sau nu mai răspunde', 'Pierzi clienți cât aștepți, iar reparația vine după zile'],
+      acl: ['Scrii direct omului care l-a construit', 'Știe deja site-ul, procesul tău și aplicațiile conectate', 'Nu explici nimic de la zero. Răspunde același om.'],
     },
     bridge: 'Ce vrei să rezolvi?',
   },
   en: {
-    eyebrow: 'After launch', title: 'The automation works.', titleEm: 'Until one day.',
-    sub: 'An invoice stops going out. The AI assistant gives a wrong answer. Who do you call?',
+    eyebrow: 'When something breaks', title: 'Your site and automations work.', titleEm: 'Until one day.',
+    sub: 'Your site goes down mid-campaign. The contact form stops sending requests and you find out a month later. An invoice stops going out. Who do you call?',
     toggle: 'Compare', labels: { many: 'Elsewhere', acl: 'At ACL' },
     steps: {
-      many: ['You write to the company and reach a support desk', 'The person who built it now works on other projects', 'You explain everything from scratch and wait days for a fix'],
-      acl: ['You write directly to the person who built it', 'They already know your process and the connected applications', 'You explain nothing from scratch. The same person answers.'],
+      many: ['You open a ticket and get an automated reply', 'Whoever built your site has left or stopped answering', 'You lose customers while you wait, and the fix takes days'],
+      acl: ['You write directly to the person who built it', 'They already know your site, your process and the connected apps', 'You explain nothing from scratch. The same person answers.'],
     },
     bridge: 'What would you like to solve?',
   },
 };
 
-/** Acasă, între hero și Soluții: problema de după lansare, „La mulți” față de „La ACL” (cerere proprietar 2026-12-07). */
+/** Acasă, între hero și Soluții: problema de după lansare, „La alte firme” față de „La ACL” (cerere proprietar 2026-12-07; text nou 2026-12-17). */
 export default async function HomeProblem() {
   const t = (await getLocale()) === 'en' ? COPY.en : COPY.ro;
   return <section className="section home-problem" aria-labelledby="home-problem-title">

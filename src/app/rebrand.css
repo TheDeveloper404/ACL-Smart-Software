@@ -12,6 +12,7 @@
   --font-display: var(--font-grotesk), system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-inter), system-ui, sans-serif;
+  --font-tech: var(--font-chakra), var(--font-inter), system-ui, sans-serif; /* etichete mici si cifre (2026-12-17) */
   --maxw: 1760px;
   --pad-x: clamp(22px, 4vw, 60px);
   --section-y: clamp(56px, 6vw, 88px);
@@ -23,13 +24,16 @@ main em, .footer em { font-family: var(--font-display) !important; font-style: n
 button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 section[id], article[id] { scroll-margin-top: 100px; }
-.eyebrow { font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: .19em; }
+.eyebrow { font-family: var(--font-tech); font-size: 11px; font-weight: 500; letter-spacing: .19em; }
 .eyebrow::before { width: 28px; height: 2px; border-radius: 0; }
-.idx { font-family: var(--font-body) !important; }
+.idx { font-family: var(--font-tech) !important; }
+.brand-inline { font-family: var(--font-tech); } /* numele firmei in text, ca in logo (2026-12-17) */
 .nav-inner { min-height: 86px; padding-top: 18px; padding-bottom: 18px; }
 .nav-links { gap: 28px; }
 .nav-links a { font-size: 14px; }
-.nav-cta { border: 1px solid var(--accent) !important; border-radius: 999px !important; background: transparent !important; color: var(--accent) !important; padding: 11px 19px !important; min-height: 44px; }
+/* Buton plin lime (2026-12-17). Header-ul (desktop) e pastila, deci si butonul: inaltime 50px = 70px − 2 × 10px spatiu,
+   raza 25px = 35px − 10px, colturi „concentrice”. Pastila RO | EN si fundalul de sub linkuri sunt tot pastile. */
+.nav-cta { display: inline-flex; align-items: center; border: 1px solid var(--accent) !important; border-radius: 999px !important; background: var(--accent) !important; color: var(--accent-ink) !important; font-weight: 600 !important; padding: 0 20px !important; min-height: 50px; }
 .nav-cta::after { display: none; }
 .nav-mobile-toggle { width: 44px; height: 44px; flex-shrink: 0; }
 .brand-mark { font-family: ui-monospace, monospace; }
@@ -305,7 +309,7 @@ body[data-high-contrast="true"] { --fg-muted: #f4f5f0; --fg-faint: #d2d8d2; --ha
 .solution-package-name { grid-column: 1 / -1; font-size: 17px; line-height: 1.4; font-weight: 500; }
 .solution-overview-copy > .solution-overview-kicker { margin: 0 0 10px; color: var(--accent); font-size: 14px; font-weight: 500; letter-spacing: .02em; }
 .solution-package-price { display: flex; flex-direction: column; gap: 2px; align-self: end; color: var(--fg-muted); font-size: 13px; }
-.solution-package-price strong { color: var(--accent); font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.solution-package-price strong { color: var(--accent); font-family: var(--font-tech); font-size: 22px; font-weight: 600; letter-spacing: 0; }
 .solution-package-price small { font-size: 12px; color: var(--fg-faint); }
 .solution-packages a svg { align-self: end; color: var(--fg-faint); transition: color .2s, transform .2s; }
 .solution-packages a:hover svg { color: var(--accent); transform: translateX(4px); }
@@ -505,7 +509,7 @@ body[data-reduce-motion="true"] .logo-marquee-track li[aria-hidden="true"] { dis
 .service-detail-page .svc-hero-desc { font-size: 17px; line-height: 1.75; color: var(--fg-muted); max-width: 65ch; margin-top: 16px; }
 .service-detail-page .svc-pricing-card { padding: 8px 0 0 32px; border: 0; border-left: 1px solid var(--hairline); border-radius: 0; background: none; box-shadow: none; }
 .service-detail-page .svc-pricing-card .from { font-family: var(--font-body); font-size: 14px; text-transform: none; letter-spacing: 0; }
-.service-detail-page .svc-pricing-card .price { font-family: var(--font-display); font-size: 36px; line-height: 1.2; color: var(--accent); margin-top: 12px; }
+.service-detail-page .svc-pricing-card .price { font-family: var(--font-tech); font-size: 36px; line-height: 1.2; color: var(--accent); margin-top: 12px; }
 .service-detail-page .svc-pricing-card .meta { margin: 24px 0; padding: 0; border: 0; gap: 16px; }
 .service-detail-page .svc-pricing-card .meta-row { grid-template-columns: 1fr; gap: 4px; font-size: 15px; }
 .service-detail-page .svc-pricing-card .meta-row .k { font-family: var(--font-body); font-size: 13px; text-transform: none; letter-spacing: 0; }
@@ -924,8 +928,8 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .industry-connections .industry-wire { stroke: var(--accent); stroke-width: 1; opacity: .4; }
 .industry-connections .industry-packet { stroke: var(--accent); stroke-width: 2.5; opacity: .9; stroke-dasharray: .025 .975; animation: flow-packet-travel 6s linear infinite; filter: drop-shadow(0 0 4px var(--accent)); }
 .industry-hub { position: absolute; top: 50%; left: 50%; translate: -50% -50%; z-index: 1; width: 112px; height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--accent); border-radius: 20px; background: var(--bg-card); color: var(--accent); box-shadow: 0 0 40px -14px var(--accent), inset 0 0 24px #c8f17714; animation: industry-node-glow 6s ease-in-out infinite; }
-.industry-hub strong { font-family: var(--font-display); font-size: 36px; letter-spacing: -.04em; font-weight: 600; }
-.industry-hub > span { font-size: 10px; letter-spacing: .04em; color: var(--fg-muted); }
+.industry-hub strong { font-family: var(--font-tech); font-size: 36px; letter-spacing: 0; font-weight: 600; }
+.industry-hub > span { font-family: var(--font-tech); font-size: 10px; letter-spacing: .04em; color: var(--fg-muted); }
 .industry-card .industry-grid { display: block; position: absolute; inset: 0; list-style: none; padding: 0; margin: 0; }
 .industry-card .industry-grid li { position: absolute; width: 30%; display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; translate: -50% -36px; }
 .industry-card .industry-grid li:nth-child(1) { top: 13%; left: 17.5%; }
@@ -990,7 +994,7 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .process-bento .journey-overview { grid-area: overview; display: flex; flex-direction: column; align-items: flex-start; }
 .process-bento .journey-overview .eyebrow { margin-bottom: 12px; }
 .process-bento .journey-panel .journey-position { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; color: var(--fg-muted); }
-.journey-position strong { font-family: var(--font-display); font-size: clamp(64px, 6vw, 96px); font-weight: 500; line-height: 1; letter-spacing: -.07em; color: var(--accent); }
+.journey-position strong { font-family: var(--font-tech); font-size: clamp(64px, 6vw, 96px); font-weight: 500; line-height: 1; letter-spacing: 0; color: var(--accent); }
 .journey-position span { font-size: 16px; }
 .process-bento .journey-panel h3 { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; }
 .process-bento .journey-panel .journey-description { font-size: 16px; line-height: 1.75; color: var(--fg-muted); }
@@ -999,7 +1003,7 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .journey-next > p { color: var(--fg); font-size: 15px; line-height: 1.5; }
 .process-bento .journey-deliver { grid-area: deliver; padding-left: 32px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .journey-deliver-head { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; }
-.journey-deliver-count { font-family: var(--font-display); font-size: 48px; line-height: 1; letter-spacing: -.06em; font-weight: 500; }
+.journey-deliver-count { font-family: var(--font-tech); font-size: 48px; line-height: 1; letter-spacing: 0; font-weight: 500; }
 .process-bento .journey-panel .journey-deliver-label { margin: 0; color: var(--accent-ink); font-size: 15px; line-height: 1.5; }
 .process-bento .journey-deliver ul { gap: 12px; }
 .process-bento .journey-deliver li { padding-top: 12px; border-top: 1px solid #16200f30; font-size: 15px; line-height: 1.5; align-items: flex-start; }
@@ -1011,7 +1015,7 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .process-bento .journey-client > p:last-child, .process-bento .journey-checkpoint > p:last-child { color: var(--fg-muted); font-size: 14px; line-height: 1.75; }
 .journey-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--hairline); }
 .journey-summary-item { min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.journey-summary-item > strong { font-family: var(--font-display); font-weight: 500; font-size: 40px; line-height: 1.2; letter-spacing: -.04em; }
+.journey-summary-item > strong { font-family: var(--font-tech); font-weight: 500; font-size: 40px; line-height: 1.2; letter-spacing: 0; }
 .journey-summary-item > .journey-stage-count { color: var(--accent); font-size: 40px; line-height: 1.2; }
 .journey-summary-item > p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--fg); }
 .journey-summary-item > p > span { display: block; font-size: 12px; color: var(--fg-muted); margin-top: 4px; }
@@ -1248,7 +1252,7 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
   .work-steps[data-count="4"] { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Acasă, între hero și Soluții: „La mulți” / „La ACL” (2026-12-07). Desktop: două coloane; mobil: comutator. */
+/* Acasă, între hero și Soluții: „La alte firme” / „La ACL” (2026-12-07, text nou 2026-12-17). Desktop: două coloane; mobil: comutator. */
 .home-problem h2 { max-width: 24ch; font-size: clamp(30px, 3.25vw, 50px); line-height: 1.1; }
 .home-problem .eyebrow { margin-bottom: 16px; }
 .home-problem-sub { max-width: 52ch; margin: 18px 0 0; color: var(--fg-muted); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; }
@@ -1298,8 +1302,8 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .nav-inner {
   pointer-events: auto;
   width: min(calc(100% - 2 * max(12px, var(--pad-x) - 16px)), 1240px);
-  max-width: none; margin: 12px auto 0; min-height: 70px; padding: 10px 10px 10px 20px;
-  border: 1px solid var(--hairline-strong); border-radius: 20px;
+  max-width: none; margin: 12px auto 0; min-height: 70px; padding: 10px 10px 10px 26px;
+  border: 1px solid var(--hairline-strong); border-radius: 999px;
   background: color-mix(in oklab, var(--bg) 58%, transparent);
   backdrop-filter: blur(18px) saturate(140%); /* fără -webkit- scris de mână: compilatorul CSS îl adaugă singur, iar perechea scrisă manual pierdea varianta standard */
   box-shadow: 0 10px 30px rgba(0,0,0,.35);
@@ -1315,11 +1319,13 @@ html:has(body[data-reduce-motion="true"]) { scroll-behavior: auto; }
 .nav-links a:not(.nav-cta):not(.is-active):hover::after { transform: scaleX(0); }
 .nav-links .nav-cta { margin-left: 14px; }
 .nav-links .nav-lang { margin-left: 10px; }
-/* Comutator de limbă tip pastilă: RO | EN, limba curentă cu fundal plin (2026-12-14). */
-.nav-lang { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--hairline-strong); border-radius: 999px; background: rgba(240,245,235,.04); }
-.nav-lang button { min-width: 40px; height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--fg-muted); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: background .2s ease, color .2s ease; }
+/* Comutator de limbă ca text simplu „RO / EN” (2026-12-17, varianta 1 aleasă de proprietar; înainte: pastilă cu contur):
+   limba curentă albă, cealaltă gri, fără contur, ca butonul „Discută proiectul” să rămână singurul buton din header. */
+.nav-lang { display: inline-flex; align-items: center; gap: 0; }
+.nav-lang button + button::before { content: '/'; margin-right: 8px; color: var(--fg-faint); font-weight: 400; }
+.nav-lang button { min-width: 0; height: 36px; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; color: var(--fg-muted); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .nav-lang button:hover { color: var(--fg); }
-.nav-lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); cursor: default; }
+.nav-lang button[aria-pressed="true"] { color: var(--fg); cursor: default; }
 .nav-lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nav-pill {
   position: absolute; top: 0; left: 0; z-index: 0; border-radius: 999px; pointer-events: none; opacity: 0;
@@ -1531,7 +1537,7 @@ body[data-reduce-motion="true"] .pkg-facts .pkg-log li { animation: none; }
 /* 3. „Preț și limite” ca bon: prețul sus, ✕ pentru ce nu e inclus, ↑ pentru ce urcă prețul. */
 .pkg-facts .pkg-ticket-price { display: flex; flex-direction: column; gap: 2px; margin: 0 0 18px; padding: 14px 16px; border: 1px dashed var(--hairline-strong); border-radius: 12px; }
 .pkg-ticket-price span { color: var(--fg-muted); font-size: 13px; }
-.pkg-ticket-price strong { color: var(--accent); font-family: var(--font-display); font-size: clamp(26px, 2.4vw, 34px); font-weight: 600; letter-spacing: -.02em; }
+.pkg-ticket-price strong { color: var(--accent); font-family: var(--font-tech); font-size: clamp(26px, 2.4vw, 34px); font-weight: 600; letter-spacing: 0; }
 .pkg-facts .pkg-x, .pkg-facts .pkg-up { gap: 8px; padding: 0; list-style: none; }
 .pkg-facts .pkg-x li, .pkg-facts .pkg-up li { display: flex; align-items: flex-start; gap: 10px; }
 .pkg-x-mark, .pkg-up-mark { display: grid; place-items: center; flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; }

@@ -1,4 +1,5 @@
 import { getLocale } from 'next-intl/server';
+import { BrandName } from '@/components/ui/BrandName';
 
 const COPY = {
   ro: {
@@ -8,7 +9,7 @@ const COPY = {
     h2bPre: 'Cu ',
     h2bEm: 'standarde MARI',
     h2bPost: '.',
-    p1: <><strong className="brand-acl">ACL</strong> Smart Software — implicare directă în fiecare proiect, de la prima discuție până la predare.</>,
+    p1: <><BrandName /> — implicare directă în fiecare proiect, de la prima discuție până la predare.</>,
     p2: 'Lucrăm cu companii, ONG-uri și startup-uri. Proiectele cu constrângeri reale — termene scurte, sisteme legacy, integrări complicate, decizii grele — sunt cele unde contează experiența.',
     p3: 'Suport după lansare, cât timp are sens pentru tine. Fără contracte care te țin captiv.',
     stats: [
@@ -27,7 +28,7 @@ const COPY = {
     h2bPre: 'With ',
     h2bEm: 'HIGH standards',
     h2bPost: '.',
-    p1: <><strong className="brand-acl">ACL</strong> Smart Software — hands-on involvement in every project, from the first conversation to handover.</>,
+    p1: <><BrandName /> — hands-on involvement in every project, from the first conversation to handover.</>,
     p2: 'We work with companies, non-profits, and startups. Projects with real constraints — tight deadlines, legacy systems, tricky integrations, hard decisions — are where experience matters most.',
     p3: 'Support after launch, for as long as it makes sense for you. No contracts that lock you in.',
     stats: [

@@ -139,7 +139,7 @@ p { margin: 0; text-wrap: pretty; }
   letter-spacing: -0.04em;
   border-radius: 6px;
 }
-.brand-name { font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -0.02em; }
+.brand-name { font-family: var(--font-tech); font-weight: 600; font-size: 28px; letter-spacing: 0; } /* Chakra Petch (2026-12-17, proprietar) */
 .brand-name .sub { color: var(--fg-muted); font-weight: 400; }
 .brand-acl { color: var(--accent) !important; }
 

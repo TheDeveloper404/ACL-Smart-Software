@@ -4,7 +4,7 @@ import GlyphField from '@/components/ui/GlyphField';
 interface PageHeroProps {
   idx: string;
   title: ReactNode;
-  sub?: string;
+  sub?: ReactNode;
   /** Conținut suplimentar sub subtitlu (ex.: caruselul de logo-uri de pe /servicii). */
   children?: ReactNode;
 }

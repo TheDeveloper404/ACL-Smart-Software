@@ -1,6 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import PageHero from '@/components/sections/PageHero';
+import { withBrand } from '@/components/ui/BrandName';
 import ContactStrip from '@/components/sections/ContactStrip';
 import ClientReviews from '@/components/sections/ClientReviews';
 import MotionSurface from '@/components/ui/MotionSurface';
@@ -66,11 +67,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const industryIcons = [BuildingsIcon, GraduationCapIcon, TruckIcon, WrenchIcon, FirstAidIcon, BankIcon];
   return <>
     <JsonLd data={breadcrumbDocument([{ name: locale === 'en' ? 'Home' : 'Acasă', path: localePath(locale, '/') }, { name: locale === 'en' ? 'About us' : 'Despre noi', path: localePath(locale, '/despre-noi') }])} />
-    <PageHero idx={t.idx} title={t.hero} sub={t.sub} />
+    <PageHero idx={t.idx} title={t.hero} sub={withBrand(t.sub)} />
     <section className="section about-story"><div className="wrap">
       <div className="about-story-grid"><div>
           <div className="section-heading"><div><p className="eyebrow">{t.storyLabel}</p><h2>{t.storyTitle}</h2></div></div>
-          <div className="story-copy">{t.story.map(p => <p key={p}>{p}</p>)}</div>
+          <div className="story-copy">{t.story.map(p => <p key={p}>{withBrand(p)}</p>)}</div>
         </div>
         <MotionSurface className="industry-surface">
           <aside className="story-work industry-card">

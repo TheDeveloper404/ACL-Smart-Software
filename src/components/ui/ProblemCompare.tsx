@@ -8,7 +8,7 @@ type Side = 'many' | 'acl';
 type Props = { labels: Record<Side, string>; steps: Record<Side, string[]>; toggleLabel: string };
 
 /**
- * „La mulți” / „La ACL”: pe desktop ambele coloane sunt vizibile; pe mobil comutatorul arată una singură,
+ * „La alte firme” / „La ACL”: pe desktop ambele coloane sunt vizibile; pe mobil comutatorul arată una singură,
  * iar cardurile ei apar pe rând (animația pornește când coloana devine vizibilă). Textul ambelor coloane
  * e randat pe server, deci rămâne în HTML.
  */
