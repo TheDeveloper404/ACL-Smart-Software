@@ -2,7 +2,6 @@ import { Link } from '@/i18n/navigation';
 import { getLocale } from 'next-intl/server';
 import CodeToApp from '@/components/ui/CodeToApp';
 import GlyphField from '@/components/ui/GlyphField';
-import Snowfall from '@/components/ui/Snowfall';
 import { BOOKING_URL } from '@/lib/booking';
 
 export default async function Hero() {
@@ -11,7 +10,6 @@ export default async function Hero() {
   return (
     <section className="hero" id="top">
       <GlyphField />
-      <Snowfall />
       <div className="wrap hero-connected">
         <div className="hero-copy">
           <p className="eyebrow">{en ? 'Connected processes. Real outcomes.' : 'Procese conectate. Rezultate reale.'}</p>

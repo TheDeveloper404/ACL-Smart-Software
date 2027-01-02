@@ -3,7 +3,6 @@
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
 import { Fragment, useState, useEffect, useRef } from 'react';
-import SantaHat from '@/components/ui/SantaHat';
 import { LOCALE_SWITCH_TYPE, markLocaleSwitch } from '@/lib/locale-switch';
 
 // `raw: true` = ancoră `<a>` simplă în loc de `Link` din i18n/navigation (pentru rute care
@@ -142,7 +141,7 @@ export default function Nav() {
       <nav className={`nav${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' is-menu-open' : ''}`} aria-label={t.nav}>
         <div className="nav-inner">
           <Link href="/" className="brand" aria-label={t.brand} onClick={goTop}>
-            <div className="brand-mark" aria-hidden="true">&gt;_<SantaHat /></div>
+            <div className="brand-mark" aria-hidden="true">&gt;_</div>
             <div className="brand-name"><span className="brand-acl">ACL</span> <span className="sub">Smart Software</span></div>
           </Link>
 

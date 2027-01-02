@@ -10,7 +10,6 @@ import { BuildingsIcon } from '@phosphor-icons/react/dist/ssr/Buildings';
 import CookieSettingsButton from './CookieSettingsButton';
 import AccessibilityButton from './AccessibilityButton';
 import GlyphField from '@/components/ui/GlyphField';
-import SantaHat from '@/components/ui/SantaHat';
 
 export default function Footer() {
   const en = useLocale() === 'en';
@@ -38,7 +37,7 @@ export default function Footer() {
     <div className="footer-grid">
       <div className="footer-brand">
         <Link href="/" className="brand" aria-label={en ? 'ACL Smart Software — home' : 'ACL Smart Software — acasă'}>
-          <div className="brand-mark" aria-hidden="true">&gt;_<SantaHat /></div>
+          <div className="brand-mark" aria-hidden="true">&gt;_</div>
           <div className="brand-name"><span className="brand-acl">ACL</span> <span className="sub">Smart Software</span></div>
         </Link>
         <p>{en ? 'Smart software. Simple business.' : 'Software smart. Afaceri simple.'}</p>

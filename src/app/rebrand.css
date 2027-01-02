@@ -1502,18 +1502,6 @@ body[data-reduce-motion="true"] .nav-inner, body[data-reduce-motion="true"] .nav
 /* Logo, nume și subtitlu centrate pe verticală în coloana lor, nu lipite sus (proprietar, 2026-12-14). */
 .footer-compact .footer-brand { align-self: center; }
 
-/* Ninsoare de sărbători (Snowfall) — doar hero Acasă, 1 dec – 7 ian. Sub conținut, peste câmpul 0/1. */
-.snowfall { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; container-type: size; mask-image: linear-gradient(#000 75%, transparent); }
-.snowfall span { position: absolute; top: -8px; left: var(--x); width: var(--size); height: var(--size); border-radius: 50%; background: #fff; box-shadow: 0 0 6px #ffffffa0; opacity: var(--opacity); animation: snow-fall var(--duration) linear var(--delay) infinite; will-change: translate; }
-@keyframes snow-fall { to { translate: var(--drift) calc(100cqh + 16px); } }
-@media (max-width: 760px) { .snowfall span:nth-child(2n) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
-body[data-reduce-motion="true"] .snowfall { display: none; }
-
-/* Căciulă de Moș Crăciun (SantaHat) pe pătratul logo-ului din Nav și footer, 1 dec – 7 ian. Statică. */
-.nav .brand-mark, .footer .brand-mark { position: relative; }
-.santa-hat { position: absolute; top: -14px; left: -8px; width: 26px; height: 22px; rotate: -20deg; pointer-events: none; filter: drop-shadow(0 1px 1px #0006); }
-
 /* Secțiunile pachetului ca elemente vizuale (proprietar, 2026-12-14). Copia de dinainte e păstrată pentru undo. */
 /* 1. „Ce primești” ca jurnal de terminal: ✓ verde, rândurile se aprind la scroll (static la reduce-motion). */
 .pkg-facts .pkg-log { gap: 10px; padding: 0; list-style: none; font-family: var(--terminal-font, ui-monospace, monospace); }
